@@ -16,6 +16,14 @@ Before use:
   unless --allow-domain names a host. Put inputs on disk.
 - A git worktree's repository is mounted read-only, so git reads work and the
   worker cannot commit. The coordinator reviews the diff, commits and pushes.
+- `--toolchain mise` (the default) mounts mise's installed tools read-only and runs
+  mise offline with a per-run state folder under /tmp, so mise, bun, java and
+  their child processes work. Install tools before the run; a worker cannot.
+  `--read-only PATH` mounts one more folder (never home, /, or a credentials folder).
+- A worker cannot leave the sandbox: a command that asks to (BypassSandbox) is
+  denied and the run fails. File edits are pre-approved inside --cwd only.
+- Never add agy's --dangerously-skip-permissions: measured on agy 1.5.14, it swaps
+  this sandbox for one that reads and writes all of home and reaches any host.
 - Each --out holds brief.md, prompt.md, input.jsonl, events.jsonl, stderr.log,
   agy.log, last-message.md and receipt.json. Exit codes: 0 done, 2 usage,
   3 blocked, 4 timed_out, 5 failed, 130 interrupted.
@@ -37,6 +45,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 from typing import Optional
 
@@ -72,6 +81,15 @@ ENV_NAMES = ("HOME", "USER", "LOGNAME", "PATH", "SHELL", "TERM", "LANG", "LC_ALL
 SUBSCRIPTION_ROUTE = re.compile(r"\bCCPA\b")
 RESOLVED_MODEL = re.compile(r"Resolving model (\S+)")
 DOMAIN = re.compile(r"^[A-Za-z0-9.-]+$")
+# A read-only grant is written as read_file(PATH); these characters would end or split that rule.
+GRANT_UNSAFE = re.compile(r"[()\x00-\x1f]")
+# Folders under home that hold credentials or agy's own login. A read-only grant may not be one,
+# lie inside one, or contain one.
+PROTECTED_HOME_PATHS = (".ssh", ".gnupg", ".aws", ".config", ".gemini", ".docker", ".kube", ".netrc",
+                        ".git-credentials", ".npmrc", ".pypirc", "Library")
+TOOLCHAINS = ("mise", "none")
+DEFAULT_TOOLCHAIN = "mise"
+MISE_STATE_PREFIX = "gemini-worker-mise-state-"
 
 HANDBACK_RULES = """
 ---
@@ -92,17 +110,30 @@ class UsageError(Exception):
     pass
 
 
-def settings(domains: list[str], read_paths: list[str]) -> dict[str, object]:
-    """Per-run settings, never saved: no paid overage credits; network only to the named domains."""
-    allow = [f"read_url({domain})" for domain in domains] + [f"read_file({path})" for path in read_paths]
-    return {"useG1Credits": False, "permissions": {"allow": allow}}
+def settings(domains: list[str], read_paths: list[str], cwd: Path) -> dict[str, object]:
+    """Per-run settings, never saved. Each choice below was measured on agy 1.5.14.
+
+    - useG1Credits false: no paid overage credits.
+    - agentMode "" (Default): headless runs otherwise start in Auto, where agy's own model approves a
+      command that asks to leave the sandbox (BypassSandbox), so a worker could read outside its folder.
+      In Default a headless worker cannot be asked, so agy denies that command and the run fails.
+      accept-edits is no answer: it gives commands all of home read-write and the worker's folder read-only.
+    - proceed-in-sandbox: sandboxed commands still run without asking.
+    - write_file(cwd): Default asks before every file edit; this pre-approves edits inside the worker's
+      folder only.
+    - read_url(domain) opens the network to a named host; read_file(path) mounts a path read-only.
+    """
+    allow = ([f"read_url({domain})" for domain in domains] + [f"read_file({path})" for path in read_paths]
+             + [f"write_file({cwd})"])
+    return {"useG1Credits": False, "agentMode": "", "toolPermission": "proceed-in-sandbox",
+            "permissions": {"allow": allow}}
 
 
 def agy_argv(agy: str, model: str, timeout_seconds: int, out: Path, domains: list[str],
-             read_paths: list[str]) -> list[str]:
+             read_paths: list[str], cwd: Path) -> list[str]:
     return [agy, "--input-format", "stream-json", "--output-format", "stream-json",
             "--model", model, "--sandbox", "--print-timeout", f"{timeout_seconds}s",
-            "--log-file", str(out / AGY_LOG_FILE), "--settings", json.dumps(settings(domains, read_paths))]
+            "--log-file", str(out / AGY_LOG_FILE), "--settings", json.dumps(settings(domains, read_paths, cwd))]
 
 
 def git_read_paths(cwd: Path) -> list[str]:
@@ -120,6 +151,36 @@ def git_read_paths(cwd: Path) -> list[str]:
     if common is None or common.is_relative_to(cwd.resolve()):
         return []
     return [str(common)]
+
+
+def checked_read_only(raw: str, source: str) -> str:
+    """An absolute existing folder or file that is safe to mount read-only into the sandbox."""
+    path = Path(raw).expanduser()
+    if not path.is_absolute() or GRANT_UNSAFE.search(raw):
+        raise UsageError(f"{source} {raw!r} must be an absolute path without parentheses or control characters")
+    if not path.exists():
+        raise UsageError(f"{source} {raw} does not exist")
+    path = path.resolve()
+    home = Path.home().resolve()
+    protected = [home / name for name in PROTECTED_HOME_PATHS]
+    if path == Path("/") or path == home or home.is_relative_to(path):
+        raise UsageError(f"{source} {path} would expose all of home")
+    for secret in protected:
+        if path.is_relative_to(secret) or secret.is_relative_to(path):
+            raise UsageError(f"{source} {path} would expose {secret}, which holds credentials")
+    return str(path)
+
+
+def toolchain_access(name: str) -> tuple[list[str], dict[str, str]]:
+    """Read-only mounts and worker environment for a named toolchain; the state folder is made by the caller."""
+    if name == "none":
+        return [], {}
+    raw = os.environ.get("MISE_DATA_DIR") or str(Path.home() / ".local" / "share" / "mise")
+    data = Path(raw).expanduser()
+    mounts = [checked_read_only(str(data), "MISE_DATA_DIR")] if data.exists() else []
+    # Offline: mise would otherwise refresh version lists over a network the sandbox does not have.
+    # MISE_STATE_DIR moves mise's trust and tracking links off the read-only home into a /tmp folder.
+    return mounts, {"MISE_DATA_DIR": str(data), "MISE_OFFLINE": "1"}
 
 
 def read_handback(out: Path) -> dict[str, Optional[str]]:
@@ -260,8 +321,8 @@ def compose(brief_arg: str, out_arg: str) -> Path:
     return out
 
 
-def worker_environment() -> dict[str, str]:
-    return {name: os.environ[name] for name in ENV_NAMES if name in os.environ}
+def worker_environment(extra: Optional[dict[str, str]] = None) -> dict[str, str]:
+    return {**{name: os.environ[name] for name in ENV_NAMES if name in os.environ}, **(extra or {})}
 
 
 def agy_version(agy: str) -> Optional[str]:
@@ -293,14 +354,14 @@ def stop(process: subprocess.Popen[bytes]) -> None:
     process.wait()
 
 
-def run_exec(argv: list[str], cwd: Path, out: Path,
-             timeout_seconds: int) -> tuple[bool, Optional[str], Optional[int]]:
+def run_exec(argv: list[str], cwd: Path, out: Path, timeout_seconds: int,
+             extra_env: dict[str, str]) -> tuple[bool, Optional[str], Optional[int]]:
     with (out / EVENTS_FILE).open("wb") as events, (out / STDERR_FILE).open("wb") as log, \
             (out / INPUT_FILE).open("rb") as stdin:
         timed_out, start_error, exit_code = False, None, None
         try:
             process = subprocess.Popen(argv, stdin=stdin, stdout=events, stderr=log, cwd=cwd,
-                                       env=worker_environment(), start_new_session=True)
+                                       env=worker_environment(extra_env), start_new_session=True)
         except OSError as error:
             start_error = error.strerror or type(error).__name__
         else:
@@ -391,12 +452,14 @@ def discover_pid(pid_file: Path, seconds: float) -> Optional[int]:
         time.sleep(PANE_POLL_SECONDS)
 
 
-def pane_script(argv: list[str], out: Path, cwd: Path) -> str:
+def pane_script(argv: list[str], out: Path, cwd: Path, extra_env: dict[str, str]) -> str:
     """The pane's job: agy's stream goes to events.jsonl and through `render` so Nathan can read it."""
     q = shlex.quote
     exit_partial = out / f"{EXIT_CODE_FILE}.partial"
-    # Written as expansions, so no environment value reaches the file.
-    assignments = " ".join(f'${{{name}:+"{name}=${name}"}}' for name in ENV_NAMES)
+    # Inherited names are written as expansions, so no value from the pane's environment reaches the file;
+    # the launcher's own additions are fixed, non-secret settings and are written as values.
+    assignments = " ".join([*(f'${{{name}:+"{name}=${name}"}}' for name in ENV_NAMES),
+                            *(q(f"{name}={value}") for name, value in extra_env.items())])
     render = f"{q(sys.executable)} {q(str(Path(__file__).resolve()))} render"
     return "\n".join((
         "#!/bin/sh",
@@ -412,13 +475,13 @@ def pane_script(argv: list[str], out: Path, cwd: Path) -> str:
     ))
 
 
-def run_in_pane(herdr: Herdr, argv: list[str], out: Path, cwd: Path,
-                timeout_seconds: int) -> tuple[bool, Optional[str], Optional[int], dict[str, object]]:
+def run_in_pane(herdr: Herdr, argv: list[str], out: Path, cwd: Path, timeout_seconds: int,
+                extra_env: dict[str, str]) -> tuple[bool, Optional[str], Optional[int], dict[str, object]]:
     """Run the agy command in a new unfocused Herdr tab; close it once the result is captured."""
     q = shlex.quote
     exit_file, pid_file = out / EXIT_CODE_FILE, out / PID_FILE
     script = out / RUN_SCRIPT
-    script.write_text(pane_script(argv, out, cwd), encoding="utf-8")
+    script.write_text(pane_script(argv, out, cwd, extra_env), encoding="utf-8")
     facts: dict[str, object] = {"session": herdr.session}
     timed_out, start_error, exit_code, pid = False, None, None, None
     started = time.monotonic()
@@ -502,27 +565,42 @@ def run(args: argparse.Namespace) -> int:
     cwd = Path(args.cwd).expanduser()
     if not cwd.is_absolute() or not cwd.is_dir():
         raise UsageError(f"--cwd {cwd} must be an existing absolute directory")
+    if GRANT_UNSAFE.search(str(cwd.resolve())):
+        raise UsageError(f"--cwd {cwd} must not contain parentheses or control characters")
     if args.timeout_seconds <= 0:
         raise UsageError("--timeout-seconds must be positive")
     for domain in args.allow_domain:
         if not DOMAIN.match(domain):
             raise UsageError(f"--allow-domain {domain!r} must be a bare host name such as api.github.com")
+    granted = [checked_read_only(path, "--read-only") for path in args.read_only]
+    toolchain_paths, extra_env = toolchain_access(args.toolchain)
     herdr = Herdr(args.herdr_session) if args.pane else None
     if herdr is not None:
         herdr.require_running()  # refuse before any unit file exists; never fall back to exec
     out = compose(args.brief, args.out)
     agy = shutil.which(AGENT)
-    read_paths = git_read_paths(cwd)
-    argv = agy_argv(agy or AGENT, args.model, args.timeout_seconds, out, args.allow_domain, read_paths)
+    read_paths = list(dict.fromkeys([*git_read_paths(cwd), *toolchain_paths, *granted]))
+    argv = agy_argv(agy or AGENT, args.model, args.timeout_seconds, out, args.allow_domain, read_paths,
+                    cwd.resolve())
     version = agy_version(agy) if agy else None
+    state_dir = None
+    if extra_env:
+        # /tmp, not $TMPDIR: the sandbox writes /tmp but not the per-user temporary folder.
+        state_dir = tempfile.mkdtemp(prefix=MISE_STATE_PREFIX, dir="/tmp")
+        extra_env["MISE_STATE_DIR"] = state_dir
     started = time.monotonic()
     pane_facts: Optional[dict[str, object]] = None
-    if agy is None:
-        timed_out, start_error, exit_code = False, f"{AGENT} is not on PATH", None
-    elif herdr is not None:
-        timed_out, start_error, exit_code, pane_facts = run_in_pane(herdr, argv, out, cwd, args.timeout_seconds)
-    else:
-        timed_out, start_error, exit_code = run_exec(argv, cwd, out, args.timeout_seconds)
+    try:
+        if agy is None:
+            timed_out, start_error, exit_code = False, f"{AGENT} is not on PATH", None
+        elif herdr is not None:
+            timed_out, start_error, exit_code, pane_facts = run_in_pane(herdr, argv, out, cwd, args.timeout_seconds,
+                                                                        extra_env)
+        else:
+            timed_out, start_error, exit_code = run_exec(argv, cwd, out, args.timeout_seconds, extra_env)
+    finally:
+        if state_dir is not None:
+            shutil.rmtree(state_dir, ignore_errors=True)
     if not timed_out:
         write_handback(out)
     launch = {
@@ -532,7 +610,9 @@ def run(args: argparse.Namespace) -> int:
         **({"herdr": pane_facts} if pane_facts is not None else {}),
         "sandbox": "agy terminal sandbox",
         "allow_domains": args.allow_domain,
+        "toolchain": args.toolchain,
         "read_only_paths": read_paths,
+        "worker_env": extra_env,
         "cwd": str(cwd),
         "exit_code": exit_code,
         "start_error": start_error,
@@ -604,6 +684,11 @@ def parser() -> argparse.ArgumentParser:
                              help="agy model slug; effort is part of it (default: %(default)s)")
     run_command.add_argument("--allow-domain", action="append", default=[], metavar="HOST",
                              help="let sandboxed commands reach HOST (repeatable); default: no network")
+    run_command.add_argument("--toolchain", choices=TOOLCHAINS, default=DEFAULT_TOOLCHAIN,
+                             help="tools to mount read-only: mise's installs, run offline (default: %(default)s)")
+    run_command.add_argument("--read-only", action="append", default=[], metavar="PATH",
+                             help="mount absolute PATH read-only in the sandbox (repeatable); never home, / "
+                                  "or a credentials folder")
     run_command.add_argument("--timeout-seconds", type=int, default=DEFAULT_TIMEOUT_SECONDS)
     run_command.add_argument("--pane", action="store_true",
                              help="run in a new unfocused Herdr tab Nathan can watch; refuses without Herdr")

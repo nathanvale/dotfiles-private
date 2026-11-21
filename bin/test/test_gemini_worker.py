@@ -51,8 +51,11 @@ if argv == ['--version']:
     print('1.5.13')
     sys.exit(0)
 stdin = sys.stdin.read()
+state = os.environ.get('MISE_STATE_DIR')
 Path(cfg['WORKER_TEST_LOG']).write_text(json.dumps({
-    'argv': argv, 'stdin': stdin, 'cwd': os.getcwd(), 'env_names': sorted(os.environ)}))
+    'argv': argv, 'stdin': stdin, 'cwd': os.getcwd(), 'env_names': sorted(os.environ),
+    'mise_env': {k: v for k, v in os.environ.items() if k.startswith('MISE_')},
+    'mise_state_dir_existed': bool(state) and os.path.isdir(state)}))
 model = argv[argv.index('--model') + 1]
 log = Path(argv[argv.index('--log-file') + 1])
 lines = []
@@ -150,8 +153,10 @@ class GeminiWorkerTest(unittest.TestCase):
         argv = self.call()["argv"]
         self.assertEqual(argv[argv.index("--model") + 1], "gemini-4-neon-high")
         self.assertIn("--sandbox", argv)
+        # Independent oracle: Default mode (not Auto), sandboxed commands without asking, edits only in --cwd.
         self.assertEqual(json.loads(argv[argv.index("--settings") + 1]),
-                         {"useG1Credits": False, "permissions": {"allow": []}})
+                         {"useG1Credits": False, "agentMode": "", "toolPermission": "proceed-in-sandbox",
+                          "permissions": {"allow": [f"write_file({self.cwd.resolve()})"]}})
         self.assertEqual(argv[argv.index("--print-timeout") + 1], "1800s")
         self.assertEqual(Path(self.call()["cwd"]).resolve(), self.cwd.resolve())
         self.assertEqual(receipt["route"], {"init_model": "gemini-4-neon-high",
@@ -171,7 +176,8 @@ class GeminiWorkerTest(unittest.TestCase):
         self.run_unit("--allow-domain", "api.github.com", "--allow-domain", "registry.npmjs.org")
         argv = self.call()["argv"]
         self.assertEqual(json.loads(argv[argv.index("--settings") + 1])["permissions"]["allow"],
-                         ["read_url(api.github.com)", "read_url(registry.npmjs.org)"])
+                         ["read_url(api.github.com)", "read_url(registry.npmjs.org)",
+                          f"write_file({self.cwd.resolve()})"])
 
     def test_worktree_repository_outside_cwd_is_mounted_read_only(self) -> None:
         main = self.root / "main"
@@ -183,7 +189,75 @@ class GeminiWorkerTest(unittest.TestCase):
         self.worker("run", "--brief", str(self.brief), "--out", str(self.out), "--cwd", str(worktree))
         argv = self.call()["argv"]
         self.assertEqual(json.loads(argv[argv.index("--settings") + 1])["permissions"]["allow"],
-                         [f"read_file({(main / '.git').resolve()})"])
+                         [f"read_file({(main / '.git').resolve()})", f"write_file({worktree.resolve()})"])
+
+    def test_default_toolchain_mounts_mise_installs_read_only_and_runs_mise_offline(self) -> None:
+        mise = self.home / ".local" / "share" / "mise"
+        (mise / "installs").mkdir(parents=True)
+        code, receipt = self.run_unit()
+        self.assertEqual((code, receipt["status"]), (0, "done"))
+        argv = self.call()["argv"]
+        self.assertEqual(json.loads(argv[argv.index("--settings") + 1])["permissions"]["allow"],
+                         [f"read_file({mise.resolve()})", f"write_file({self.cwd.resolve()})"])
+        env = self.call()["mise_env"]
+        self.assertEqual((env["MISE_OFFLINE"], env["MISE_DATA_DIR"]), ("1", str(mise)))
+        state = Path(env["MISE_STATE_DIR"])
+        self.assertTrue(str(state).startswith("/tmp/gemini-worker-mise-state-"))
+        self.assertTrue(self.call()["mise_state_dir_existed"])
+        self.assertFalse(state.exists())  # removed once the worker ends
+        launch = receipt["launch"]
+        self.assertEqual((launch["toolchain"], launch["read_only_paths"]), ("mise", [str(mise.resolve())]))
+        self.assertEqual(launch["worker_env"], {"MISE_DATA_DIR": str(mise), "MISE_OFFLINE": "1",
+                                                "MISE_STATE_DIR": str(state)})
+
+    def test_toolchain_none_mounts_nothing_and_sets_no_mise_environment(self) -> None:
+        (self.home / ".local" / "share" / "mise").mkdir(parents=True)
+        code, receipt = self.run_unit("--toolchain", "none")
+        self.assertEqual(code, 0)
+        argv = self.call()["argv"]
+        self.assertEqual(json.loads(argv[argv.index("--settings") + 1])["permissions"]["allow"],
+                         [f"write_file({self.cwd.resolve()})"])
+        self.assertEqual(self.call()["mise_env"], {})
+        self.assertEqual((receipt["launch"]["toolchain"], receipt["launch"]["worker_env"]), ("none", {}))
+
+    def test_read_only_flag_mounts_each_named_path(self) -> None:
+        tools = self.root / "tools"
+        tools.mkdir()
+        jar = self.root / "tla2tools.jar"
+        jar.write_text("jar")
+        code, receipt = self.run_unit("--toolchain", "none", "--read-only", str(tools), "--read-only", str(jar))
+        self.assertEqual(code, 0)
+        argv = self.call()["argv"]
+        self.assertEqual(json.loads(argv[argv.index("--settings") + 1])["permissions"]["allow"],
+                         [f"read_file({tools.resolve()})", f"read_file({jar.resolve()})",
+                          f"write_file({self.cwd.resolve()})"])
+        self.assertEqual(receipt["launch"]["read_only_paths"], [str(tools.resolve()), str(jar.resolve())])
+
+    def test_read_only_grant_of_home_root_or_a_credentials_folder_is_refused_before_launch(self) -> None:
+        for name in (".ssh", ".config/op", "Library/Keychains", ".gemini"):
+            (self.home / name).mkdir(parents=True)
+        refused = [str(self.home), "/", str(self.root), str(self.home / ".ssh"), str(self.home / ".config"),
+                   str(self.home / ".config" / "op"), str(self.home / "Library" / "Keychains"),
+                   str(self.home / ".gemini"), "relative/tools", str(self.root / "missing"),
+                   str(self.root) + "/x) read_file(/"]
+        for path in refused:
+            with self.subTest(path=path):
+                code, receipt = self.run_unit("--read-only", path)
+                self.assertEqual((code, receipt["status"]), (2, "usage"))
+                self.assertFalse(self.out.exists())
+                self.assertFalse(self.log.exists())
+
+    def test_mise_data_dir_that_would_expose_home_is_refused_before_launch(self) -> None:
+        code, receipt = self.run_unit(caller_env={"MISE_DATA_DIR": str(self.home)})
+        self.assertEqual((code, receipt["status"]), (2, "usage"))
+        self.assertFalse(self.out.exists())
+
+    def test_cwd_that_would_split_its_edit_grant_is_refused_before_launch(self) -> None:
+        odd = self.root / "repo) write_file(x"
+        odd.mkdir()
+        code, receipt = self.worker("run", "--brief", str(self.brief), "--out", str(self.out), "--cwd", str(odd))
+        self.assertEqual((code, receipt["status"]), (2, "usage"))
+        self.assertFalse(self.out.exists())
 
     def test_domain_that_is_not_a_bare_host_is_refused_before_launch(self) -> None:
         code, receipt = self.run_unit("--allow-domain", "evil.com) command(rm")
@@ -229,9 +303,9 @@ class GeminiWorkerTest(unittest.TestCase):
 
     def test_worker_gets_no_api_keys_or_other_caller_environment(self) -> None:
         self.run_unit(caller_env={"GEMINI_API_KEY": "x", "GOOGLE_API_KEY": "y", "CALLER_SECRET": "z",
-                                  "LANG": "en_AU.UTF-8"})
+                                  "LANG": "en_AU.UTF-8", "MISE_GLOBAL_CONFIG_FILE": "/caller/config.toml"})
         self.assertEqual(sorted(set(self.call()["env_names"]) - {"__CF_USER_TEXT_ENCODING", "PWD"}),
-                         ["HOME", "LANG", "PATH"])
+                         ["HOME", "LANG", "MISE_DATA_DIR", "MISE_OFFLINE", "MISE_STATE_DIR", "PATH"])
 
     def test_timeout_stops_the_whole_worker_process_group(self) -> None:
         code, receipt = self.run_unit("--timeout-seconds", "2", extra={"FAKE_MODE": "hang"})
@@ -275,13 +349,17 @@ class GeminiWorkerTest(unittest.TestCase):
         self.run_unit("--pane")
         # Independent oracle: the allowlist restated here, plus what sh and macOS add on their own.
         allowed = {"HOME", "USER", "LOGNAME", "PATH", "SHELL", "TERM", "LANG", "LC_ALL", "LC_CTYPE", "TMPDIR",
-                   "__CF_USER_TEXT_ENCODING", "PWD", "SHLVL", "_"}
+                   "MISE_DATA_DIR", "MISE_OFFLINE", "MISE_STATE_DIR", "__CF_USER_TEXT_ENCODING", "PWD", "SHLVL", "_"}
         names = set(self.call()["env_names"])
         self.assertEqual(names - allowed, set())
         self.assertTrue({"HOME", "PATH"} <= names)
         # The fake pane shell sets these; none may reach the worker or the script.
         self.assertFalse({"PANE_SHELL_SECRET", "SSH_CONNECTION", "HERDR_PANE_ID", "HERDR_SESSION"} & names)
         self.assertNotIn("leak", (self.out / "run.sh").read_text())
+        mise = self.call()["mise_env"]
+        self.assertEqual((mise["MISE_OFFLINE"], mise["MISE_DATA_DIR"]),
+                         ("1", str(self.home / ".local" / "share" / "mise")))
+        self.assertTrue(self.call()["mise_state_dir_existed"])
 
     def test_pane_run_refuses_without_a_running_herdr_session(self) -> None:
         code, receipt = self.run_unit("--pane", extra={"FAKE_HERDR_RUNNING": False})
