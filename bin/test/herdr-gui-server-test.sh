@@ -74,7 +74,7 @@ pass 'agent plist is valid and loads only in the GUI session'
 # Outside the GUI session the launcher refuses and starts nothing.
 home=$(make_home Background stopped)
 status=0
-HOME="$home" bash "$SUBJECT" >"$home/log" 2>&1 || status=$?
+HOME="$home" /bin/bash "$SUBJECT" >"$home/log" 2>&1 || status=$?
 [[ "$status" == 78 ]] || fail 'refuses outside Aqua' "exit status was $status, expected 78"
 [[ ! -e "$home/server-started" ]] || fail 'refuses outside Aqua' 'a server was started'
 grep -Fq "not Aqua" "$home/log" || fail 'refuses outside Aqua' 'log does not name the reason'
@@ -82,7 +82,7 @@ pass 'refuses with EX_CONFIG outside the Aqua session and starts no server'
 
 # In the GUI session with no server, it starts the named session's server.
 home=$(make_home Aqua stopped)
-HOME="$home" HERDR_GUI_SERVER_SESSION=probe bash "$SUBJECT" >"$home/log" 2>&1 ||
+HOME="$home" HERDR_GUI_SERVER_SESSION=probe /bin/bash "$SUBJECT" >"$home/log" 2>&1 ||
   fail 'starts a missing server' "launcher exited non-zero: $(cat "$home/log")"
 [[ "$(cat "$home/server-started")" == "--session probe server" ]] ||
   fail 'starts a missing server' "started with: $(cat "$home/server-started" 2>/dev/null)"
@@ -90,7 +90,7 @@ pass 'starts the selected session server when none is running'
 
 # With a server already running it waits, then starts the replacement after that server exits.
 home=$(make_home Aqua running)
-HOME="$home" HERDR_GUI_SERVER_POLL_SECONDS=0.1 bash "$SUBJECT" >"$home/log" 2>&1 &
+HOME="$home" HERDR_GUI_SERVER_POLL_SECONDS=0.1 /bin/bash "$SUBJECT" >"$home/log" 2>&1 &
 SUBJECT_PID=$!
 wait_for "$home/log" 'already running' || fail 'waits for a running server' "no waiting line: $(cat "$home/log")"
 [[ ! -e "$home/server-started" ]] || fail 'waits for a running server' 'started a second server while one runs'

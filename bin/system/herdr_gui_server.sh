@@ -41,7 +41,7 @@ if ! herdr=$(command -v herdr); then
 fi
 
 server_running() {
-	"$herdr" "${session_args[@]}" status server --json 2>/dev/null | grep -q '"running":true'
+	"$herdr" ${session_args[@]+"${session_args[@]}"} status server --json 2>/dev/null | grep -q '"running":true'
 }
 
 waiting_logged=false
@@ -54,4 +54,4 @@ while server_running; do
 done
 
 log "starting herdr server in the GUI session (${session_args[*]:-default session})"
-exec "$herdr" "${session_args[@]}" server
+exec "$herdr" ${session_args[@]+"${session_args[@]}"} server
