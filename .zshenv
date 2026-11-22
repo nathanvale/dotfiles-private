@@ -35,6 +35,12 @@ setopt NOMATCH
 # compilation in OS-managed temporary storage available to sandboxed workers.
 export CLANG_MODULE_CACHE_PATH="${TMPDIR:-/tmp}/clang-module-cache"
 
+# ESLint 10 calls module.enableCompileCache(), which writes path-keyed V8 cache
+# files into $TMPDIR/node-compile-cache under both Node 26 and Bun 1.4+.
+# Throwaway mkdtemp test runs never reuse those entries and can create millions
+# of orphaned files (~40+ GiB in 48 hours), exhausting disk and slowing reboots.
+export NODE_DISABLE_COMPILE_CACHE=1
+
 # Keep Projects report helpers on local links without starting Tailscale Serve.
 export HERDR_PROJECTS_LINKS=local
 #
