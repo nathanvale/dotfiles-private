@@ -14,7 +14,8 @@ TMP_MAX_AGE_HOURS="${DISK_HYGIENE_TMP_AGE_HOURS:-48}"
 TMPDIR_MAX_AGE_HOURS="${DISK_HYGIENE_TMPDIR_AGE_HOURS:-24}"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/disk-hygiene"
 LOG_FILE="$STATE_DIR/usage.jsonl"
-NOTIFY_STAMP="$STATE_DIR/last-notify.epoch"
+NOTIFY_STATE="$STATE_DIR/last-notify.state"
+LOCK_DIR="$STATE_DIR/sweep.lock"
 NOTIFY_COOLDOWN_SEC=7200
 MAX_LOG_LINES=2000
 
@@ -31,103 +32,257 @@ resolve_tmpdir() {
   if [ -z "$raw" ] && command -v getconf >/dev/null 2>&1; then
     raw="$(getconf DARWIN_USER_TEMP_DIR 2>/dev/null || true)"
   fi
-  raw="${raw%/}"
-  case "$raw" in
-    /var/folders/*/T|/private/var/folders/*/T) printf '%s\n' "$raw" ;;
+  [ -n "$raw" ] && [ -d "$raw" ] || return 0
+  local canon
+  canon="$(cd "$raw" 2>/dev/null && pwd -P)" || return 0
+  canon="${canon%/}"
+  case "$canon" in
+    /private/var/folders/*/*/T) printf '%s\n' "$canon" ;;
     *) printf '' ;;
   esac
 }
 
 disk_stats() {
-  df -k /System/Volumes/Data 2>/dev/null | awk 'NR==2 {
-    printf "%s %s %.1f %d", $4, $6, $4/1048576, $5+0
-  }'
+  local out
+  out="$(df -k /System/Volumes/Data 2>/dev/null | awk 'NR==2 {
+    if ($4 ~ /^[0-9]+$/ && $6 ~ /^[0-9]+$/) {
+      printf "%s %s %.1f %d", $4, $6, $4/1048576, $5+0
+    }
+  }')"
+  if [ -n "$out" ]; then
+    printf '%s\n' "$out"
+  else
+    printf '0 0 0.0 0\n'
+  fi
 }
 
 compile_cache_dir_bytes() {
   local td="$1"
   [ -n "$td" ] && [ -d "$td/node-compile-cache" ] || { echo 0; return; }
-  local sum=0 sz
+  local sum=0 sz sub
   for sub in "$td/node-compile-cache"/*; do
     [ -d "$sub" ] || continue
-    sz="$(stat -f '%z' "$sub" 2>/dev/null || echo 0)"
+    sz="$(/usr/bin/stat -f '%z' "$sub" 2>/dev/null || echo 0)"
+    case "$sz" in ''|*[!0-9]*) sz=0 ;; esac
     sum=$((sum + sz))
   done
   echo "$sum"
 }
 
 if [ "$MODE" = "--hook" ]; then
-  read -r free_kb iused free_gib used_pct <<< "$(disk_stats)"
-  td="$(resolve_tmpdir)"
-  ncc_bytes="$(compile_cache_dir_bytes "$td")"
-  alerts=()
-  if awk -v f="$free_gib" -v w="$WARN_GIB" 'BEGIN {exit !(f < w)}'; then
-    alerts+=("free space is ${free_gib} GiB (${used_pct}% used), below ${WARN_GIB} GiB")
-  fi
-  if [ "$ncc_bytes" -gt 327680 ]; then
-    alerts+=("node-compile-cache index is $((ncc_bytes / 1024)) KiB (~$((ncc_bytes / 32)) files)")
-  fi
-  if [ "${#alerts[@]}" -gt 0 ]; then
-    joined="${alerts[0]}"
-    for ((i = 1; i < ${#alerts[@]}; i++)); do
-      joined="${joined}; ${alerts[$i]}"
-    done
-    printf 'Disk warning: %s. Run disk_hygiene.sh --sweep or check ~/.local/state/disk-hygiene/usage.jsonl.\n' "$joined"
-  fi
+  {
+    set +e
+    [ "$(uname -s)" = "Darwin" ] || exit 0
+    [ -d /System/Volumes/Data ] || exit 0
+    stats_line="$(disk_stats)"
+    read -r free_kb iused free_gib used_pct <<< "$stats_line"
+    [ "${free_kb:-0}" -gt 0 ] || exit 0
+    td="$(resolve_tmpdir)"
+    ncc_bytes="$(compile_cache_dir_bytes "$td")"
+    alerts=()
+    if awk -v kb="$free_kb" -v w="$WARN_GIB" 'BEGIN {exit !(kb < (w * 1048576))}'; then
+      alerts+=("free space is ${free_gib} GiB (${used_pct}% used), below ${WARN_GIB} GiB")
+    fi
+    if [ "${ncc_bytes:-0}" -gt 327680 ]; then
+      alerts+=("node-compile-cache index is $((ncc_bytes / 1024)) KiB (~$((ncc_bytes / 32)) files)")
+    fi
+    if [ "${#alerts[@]}" -gt 0 ]; then
+      joined="${alerts[0]}"
+      for ((i = 1; i < ${#alerts[@]}; i++)); do
+        joined="${joined}; ${alerts[$i]}"
+      done
+      printf 'Disk warning: %s. Run disk_hygiene.sh --sweep or check ~/.local/state/disk-hygiene/usage.jsonl.\n' "$joined"
+    fi
+  } || true
   exit 0
 fi
 
 mkdir -p "$STATE_DIR"
 USER_TMPDIR="$(resolve_tmpdir)"
+UID_NUM="$(id -u)"
 
 open_paths_file="$(mktemp "${USER_TMPDIR:-/tmp}/disk-hygiene-open.XXXXXX")"
-trap 'rm -f "$open_paths_file"' EXIT HUP INT TERM
+LOCK_OWNED=0
+
+cleanup_resources() {
+  rm -f "$open_paths_file"
+  if [ "$LOCK_OWNED" -eq 1 ]; then
+    rm -rf "$LOCK_DIR" 2>/dev/null || true
+    LOCK_OWNED=0
+  fi
+}
+trap 'cleanup_resources' EXIT
+trap 'cleanup_resources; exit 129' HUP
+trap 'cleanup_resources; exit 130' INT
+trap 'cleanup_resources; exit 143' TERM
+
+acquire_sweep_lock() {
+  if mkdir "$LOCK_DIR" 2>/dev/null; then
+    printf '%s\n' "$$" > "$LOCK_DIR/pid"
+    LOCK_OWNED=1
+    return 0
+  fi
+  local existing_pid=""
+  existing_pid="$(cat "$LOCK_DIR/pid" 2>/dev/null || true)"
+  case "$existing_pid" in
+    ''|*[!0-9]*) existing_pid="" ;;
+  esac
+  if [ -n "$existing_pid" ] && kill -0 "$existing_pid" 2>/dev/null; then
+    return 1
+  fi
+  # Stale lock from a dead process: reclaim atomically.
+  rm -rf "$LOCK_DIR" 2>/dev/null || true
+  if mkdir "$LOCK_DIR" 2>/dev/null; then
+    printf '%s\n' "$$" > "$LOCK_DIR/pid"
+    LOCK_OWNED=1
+    return 0
+  fi
+  return 1
+}
+
+reclaim_owner_alive() {
+  local path="$1"
+  local suffix="${path##*.reclaim.}"
+  if [ "$suffix" = "$path" ]; then
+    suffix="${path##*-reclaim.}"
+  fi
+  case "$suffix" in
+    ''|*[!0-9]*) return 1 ;;
+  esac
+  kill -0 "$suffix" 2>/dev/null
+}
 
 collect_open_paths() {
-  lsof -n -P -F n -u "$(id -u)" 2>/dev/null \
+  local raw_lsof
+  if ! raw_lsof="$(lsof -n -P -F n -u "$UID_NUM" 2>/dev/null)"; then
+    return 1
+  fi
+  printf '%s\n' "$raw_lsof" \
     | sed -n 's/^n//p' \
-    | grep -E '^(/private/tmp/|/var/folders/|/private/var/folders/)' \
+    | sed 's|^/var/folders/|/private/var/folders/|; s|^/tmp/|/private/tmp/|' \
+    | grep -E '^(/private/tmp/|/private/var/folders/)' \
     | sort -u > "$open_paths_file" || true
+  return 0
 }
 
 path_is_open() {
   local target="$1"
+  target="${target#/var/folders/}"
+  if [ "$target" != "$1" ]; then
+    target="/private/var/folders/$target"
+  fi
+  [ -f "$open_paths_file" ] || return 0
   [ -s "$open_paths_file" ] || return 1
-  grep -Fq -- "$target" "$open_paths_file"
+  awk -v p="$target" 'BEGIN { len = length(p) }
+    $0 == p || substr($0, 1, len + 1) == p "/" { found = 1; exit }
+    END { exit !found }' "$open_paths_file"
 }
 
+has_recent_descendant() {
+  local dir="$1"
+  local mins="$2"
+  [ -d "$dir" ] || return 1
+  [ -n "$(find "$dir" -mmin "-${mins}" -print -quit 2>/dev/null)" ]
+}
+
+# Returns 0 only when the target was moved and removed; returns 1 when skipped.
 safe_delete_dir() {
   local target="$1"
-  [ -e "$target" ] || return 0
-  [ ! -L "$target" ] || return 0
+  [ -e "$target" ] || return 1
+  [ ! -L "$target" ] || return 1
   case "$target" in
-    /private/tmp/?*|/var/folders/*/T/?*|/private/var/folders/*/T/?*) ;;
-    *) return 0 ;;
+    /private/tmp/?*|/private/var/folders/*/*/T/?*) ;;
+    *) return 1 ;;
   esac
   if path_is_open "$target"; then
-    return 0
+    return 1
   fi
   local renamed="${target}.reclaim.$$"
   if mv "$target" "$renamed" 2>/dev/null; then
     rm -rf "$renamed" 2>/dev/null || true
+    return 0
   fi
+  return 1
+}
+
+emit_metrics_and_notify() {
+  local phase_mode="$1"
+  local swept="$2"
+
+  read -r free_kb iused free_gib used_pct <<< "$(disk_stats)"
+  ncc_bytes="$(compile_cache_dir_bytes "$USER_TMPDIR")"
+  tmp_entries="$(find /private/tmp -maxdepth 1 -mindepth 1 2>/dev/null | wc -l | tr -d ' ')"
+  case "$tmp_entries" in ''|*[!0-9]*) tmp_entries=0 ;; esac
+
+  wt_total=0
+  for gitdir in "$HOME"/code/*/.git; do
+    [ -e "$gitdir" ] || continue
+    repo="$(dirname "$gitdir")"
+    cnt="$(git -C "$repo" worktree list --porcelain 2>/dev/null | grep -c '^worktree ' || true)"
+    case "$cnt" in ''|*[!0-9]*) cnt=0 ;; esac
+    if [ "$cnt" -gt 1 ]; then
+      wt_total=$((wt_total + cnt - 1))
+    fi
+  done
+
+  ts="$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+  printf '{"ts":"%s","mode":"%s","free_gib":%s,"used_pct":%s,"inodes_used":%s,"ncc_dir_bytes":%s,"tmp_entries":%s,"linked_worktrees":%s,"swept":%s}\n' \
+    "$ts" "$phase_mode" "$free_gib" "$used_pct" "$iused" "$ncc_bytes" "$tmp_entries" "$wt_total" "$swept" >> "$LOG_FILE"
+
+  line_count="$(wc -l < "$LOG_FILE" | tr -d ' ')"
+  if [ "$line_count" -gt "$MAX_LOG_LINES" ]; then
+    tmp_log="$LOG_FILE.tmp.$$"
+    tail -n "$MAX_LOG_LINES" "$LOG_FILE" > "$tmp_log" && mv "$tmp_log" "$LOG_FILE"
+  fi
+
+  # Notify on low disk. Always allow immediate escalation from warn -> urgent,
+  # and only update the cooldown stamp when osascript succeeds.
+  if [ "$free_kb" -gt 0 ] && awk -v kb="$free_kb" -v w="$WARN_GIB" 'BEGIN {exit !(kb < (w * 1048576))}'; then
+    local severity="warn"
+    local title="Low disk space"
+    if awk -v kb="$free_kb" -v u="$URGENT_GIB" 'BEGIN {exit !(kb < (u * 1048576))}'; then
+      severity="urgent"
+      title="Urgent: disk almost full"
+    fi
+    local now last_epoch=0 last_severity=""
+    now="$(date +%s)"
+    if [ -f "$NOTIFY_STATE" ]; then
+      read -r last_epoch last_severity < "$NOTIFY_STATE" || true
+      case "$last_epoch" in ''|*[!0-9]*) last_epoch=0 ;; esac
+    fi
+    if [ $((now - last_epoch)) -ge "$NOTIFY_COOLDOWN_SEC" ] || { [ "$severity" = "urgent" ] && [ "$last_severity" != "urgent" ]; }; then
+      if osascript -e "display notification \"${free_gib} GiB free (${used_pct}% used). Linked worktrees: ${wt_total}.\" with title \"${title}\"" 2>/dev/null; then
+        printf '%s %s\n' "$now" "$severity" > "$NOTIFY_STATE"
+      fi
+    fi
+  fi
+
+  echo "disk_hygiene ($phase_mode): free=${free_gib}GiB (${used_pct}%), inodes=${iused}, ncc_index=${ncc_bytes}B, tmp_entries=${tmp_entries}, worktrees=${wt_total}, swept=${swept}"
 }
 
 swept_count=0
 if [ "$MODE" = "--sweep" ]; then
-  collect_open_paths
+  # Log and notify BEFORE slow deletes so urgent low-disk alerts are never delayed.
+  emit_metrics_and_notify "--sweep-pre" 0 >/dev/null
 
-  # 1. Reclaim any prior interrupted .reclaim.* directories left by a crash.
+  if ! acquire_sweep_lock; then
+    echo "disk_hygiene (--sweep): skipped, another sweep is already running"
+    exit 0
+  fi
+
+  # 1. Reclaim prior interrupted .reclaim.<pid> directories only when owning PID is dead.
   if [ -n "$USER_TMPDIR" ]; then
     for stale in "$USER_TMPDIR"/*.reclaim.* "$USER_TMPDIR"/.node-compile-cache-reclaim.*; do
       [ -e "$stale" ] || continue
       [ ! -L "$stale" ] || continue
+      reclaim_owner_alive "$stale" && continue
       rm -rf "$stale" 2>/dev/null || true
     done
   fi
-  for stale in /private/tmp/*.reclaim.*; do
+  for stale in /private/tmp/*.reclaim.* "/private/tmp/claude-${UID_NUM}"/*/*.reclaim.*; do
     [ -e "$stale" ] || continue
     [ ! -L "$stale" ] || continue
+    reclaim_owner_alive "$stale" && continue
     rm -rf "$stale" 2>/dev/null || true
   done
 
@@ -143,70 +298,42 @@ if [ "$MODE" = "--sweep" ]; then
     fi
   fi
 
-  # 3. Sweep disposable test/review scratch folders in $TMPDIR older than TMPDIR_MAX_AGE_HOURS.
-  if [ -n "$USER_TMPDIR" ]; then
-    while IFS= read -r -d '' entry; do
-      safe_delete_dir "$entry"
-      swept_count=$((swept_count + 1))
-    done < <(find "$USER_TMPDIR" -maxdepth 1 -mindepth 1 -mmin +$((TMPDIR_MAX_AGE_HOURS * 60)) \
-      \( -name 'fault-replay-*' -o -name 'fallow-audit-base-cache-*' -o -name 'kernel-t2-*' \
-         -o -name 'template-*' -o -name 'verify-*' -o -name 'bun-cache-*' \
-         -o -name 'bootstrap-cli-*' -o -name 'check-commits-*' -o -name 'kernel-lockfile-*' \
-         -o -name 'kernel-trial-*' -o -name 'pinned-commit-*' \) -print0 2>/dev/null)
-  fi
-
-  # 4. Sweep disposable agent scratchpads in /private/tmp older than TMP_MAX_AGE_HOURS.
-  while IFS= read -r -d '' entry; do
-    safe_delete_dir "$entry"
-    swept_count=$((swept_count + 1))
-  done < <(find /private/tmp -maxdepth 1 -mindepth 1 -mmin +$((TMP_MAX_AGE_HOURS * 60)) \
-    \( -name 'pr*' -o -name 'verify-*' -o -name 'kernel-trial-*' -o -name 'comments-*' \) -print0 2>/dev/null)
-
-  if [ -d /private/tmp/claude-501 ]; then
-    while IFS= read -r -d '' sess; do
-      safe_delete_dir "$sess"
-      swept_count=$((swept_count + 1))
-    done < <(find /private/tmp/claude-501 -maxdepth 2 -mindepth 2 -type d -mmin +$((TMP_MAX_AGE_HOURS * 60)) -print0 2>/dev/null)
-  fi
-fi
-
-read -r free_kb iused free_gib used_pct <<< "$(disk_stats)"
-ncc_bytes="$(compile_cache_dir_bytes "$USER_TMPDIR")"
-tmp_entries="$(find /private/tmp -maxdepth 1 -mindepth 1 2>/dev/null | wc -l | tr -d ' ')"
-
-wt_total=0
-for gitdir in "$HOME"/code/*/.git; do
-  [ -e "$gitdir" ] || continue
-  repo="$(dirname "$gitdir")"
-  cnt="$(git -C "$repo" worktree list --porcelain 2>/dev/null | grep -c '^worktree ' || true)"
-  if [ "$cnt" -gt 1 ]; then
-    wt_total=$((wt_total + cnt - 1))
-  fi
-done
-
-ts="$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
-printf '{"ts":"%s","mode":"%s","free_gib":%s,"used_pct":%s,"inodes_used":%s,"ncc_dir_bytes":%s,"tmp_entries":%s,"linked_worktrees":%s,"swept":%s}\n' \
-  "$ts" "$MODE" "$free_gib" "$used_pct" "$iused" "$ncc_bytes" "$tmp_entries" "$wt_total" "$swept_count" >> "$LOG_FILE"
-
-# Cap log size idempotently using atomic temp-file rename.
-line_count="$(wc -l < "$LOG_FILE" | tr -d ' ')"
-if [ "$line_count" -gt "$MAX_LOG_LINES" ]; then
-  tmp_log="$LOG_FILE.tmp.$$"
-  tail -n "$MAX_LOG_LINES" "$LOG_FILE" > "$tmp_log" && mv "$tmp_log" "$LOG_FILE"
-fi
-
-# Notify on low disk with cooldown so we never spam macOS Notification Center.
-if awk -v f="$free_gib" -v w="$WARN_GIB" 'BEGIN {exit !(f < w)}'; then
-  now="$(date +%s)"
-  last="$(cat "$NOTIFY_STAMP" 2>/dev/null || echo 0)"
-  if [ $((now - last)) -ge "$NOTIFY_COOLDOWN_SEC" ]; then
-    level="Low disk space"
-    if awk -v f="$free_gib" -v u="$URGENT_GIB" 'BEGIN {exit !(f < u)}'; then
-      level="Urgent: disk almost full"
+  # Collect a fresh lsof snapshot right before steps 3 & 4. Fail closed if lsof errors.
+  if collect_open_paths; then
+    # 3. Sweep disposable test/review scratch folders in $TMPDIR older than TMPDIR_MAX_AGE_HOURS.
+    if [ -n "$USER_TMPDIR" ]; then
+      while IFS= read -r -d '' entry; do
+        if safe_delete_dir "$entry"; then
+          swept_count=$((swept_count + 1))
+        fi
+      done < <(find "$USER_TMPDIR" -maxdepth 1 -mindepth 1 -type d -mmin +$((TMPDIR_MAX_AGE_HOURS * 60)) \
+        \( -name 'fault-replay-*' -o -name 'fallow-audit-base-cache-*' -o -name 'kernel-t2-*' \
+           -o -name 'template-*' -o -name 'verify-*' -o -name 'bun-cache-*' \
+           -o -name 'bootstrap-cli-*' -o -name 'check-commits-*' -o -name 'kernel-lockfile-*' \
+           -o -name 'kernel-trial-*' -o -name 'pinned-commit-*' \) -print0 2>/dev/null)
     fi
-    osascript -e "display notification \"${free_gib} GiB free (${used_pct}% used). Linked worktrees: ${wt_total}.\" with title \"${level}\"" 2>/dev/null || true
-    printf '%s\n' "$now" > "$NOTIFY_STAMP"
+
+    # 4. Sweep disposable agent scratchpads in /private/tmp older than TMP_MAX_AGE_HOURS.
+    tmp_mins=$((TMP_MAX_AGE_HOURS * 60))
+    while IFS= read -r -d '' entry; do
+      has_recent_descendant "$entry" "$tmp_mins" && continue
+      if safe_delete_dir "$entry"; then
+        swept_count=$((swept_count + 1))
+      fi
+    done < <(find /private/tmp -maxdepth 1 -mindepth 1 -type d -mmin +"$tmp_mins" \
+      \( -name 'pr-*' -o -name 'pr[0-9]*' -o -name 'verify-*' -o -name 'kernel-trial-*' -o -name 'comments-*' \) -print0 2>/dev/null)
+
+    if [ -d "/private/tmp/claude-${UID_NUM}" ]; then
+      while IFS= read -r -d '' sess; do
+        has_recent_descendant "$sess" "$tmp_mins" && continue
+        if safe_delete_dir "$sess"; then
+          swept_count=$((swept_count + 1))
+        fi
+      done < <(find "/private/tmp/claude-${UID_NUM}" -maxdepth 2 -mindepth 2 -type d -mmin +"$tmp_mins" -print0 2>/dev/null)
+    fi
+  else
+    echo "disk_hygiene (--sweep): lsof failed; skipping tmp directory sweep to fail closed" >&2
   fi
 fi
 
-echo "disk_hygiene ($MODE): free=${free_gib}GiB (${used_pct}%), inodes=${iused}, ncc_index=${ncc_bytes}B, tmp_entries=${tmp_entries}, worktrees=${wt_total}, swept=${swept_count}"
+emit_metrics_and_notify "$MODE" "$swept_count"

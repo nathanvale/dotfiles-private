@@ -27,9 +27,9 @@
     <false/>
 
     <key>StandardOutPath</key>
-    <string>/tmp/disk-hygiene.log</string>
+    <string>/Users/nathanvale/Library/Logs/com.nathanvale.disk-hygiene.log</string>
     <key>StandardErrorPath</key>
-    <string>/tmp/disk-hygiene.log</string>
+    <string>/Users/nathanvale/Library/Logs/com.nathanvale.disk-hygiene.log</string>
 
     <key>ProcessType</key>
     <string>Background</string>
