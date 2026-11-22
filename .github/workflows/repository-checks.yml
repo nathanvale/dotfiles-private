@@ -66,6 +66,7 @@ jobs:
             bin/test/codex-managed-install-test.sh
             bin/test/generic-credential-consumer-test.sh
             bin/test/ghh-test.sh
+            bin/test/herdr-gui-server-test.sh
             bin/test/git-effective-behavior-test.sh
             bin/test/lm-studio-ensure-test.sh
             bin/test/match-macos-runner-test.sh
