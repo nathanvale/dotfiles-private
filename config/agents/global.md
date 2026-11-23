@@ -144,6 +144,7 @@
 - GitHub CLI: `ghh exec --account <login> -- <gh arguments>`, where the login
   is the account with access (`nathanvale` for personal repositories);
   `ghh check --account <login>` verifies it.
+- Pull request body: write or revise it with the `pr` skill.
 - Herdr or Herdr Projects (installation, coordinators, tasks, sessions, panes,
   agents, a defect report, or any change to its source): read
   `$HOME/code/dotfiles/docs/agents/herdr-control.md`.

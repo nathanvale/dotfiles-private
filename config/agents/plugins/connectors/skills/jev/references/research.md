@@ -49,10 +49,30 @@ local file arguments. Only a dispatcher-owned route can admit the exact,
 validated temporary file created under Connectors' private staging directory.
 
 The public CLI accepts `--input-file <path>` and `--input-file -`. It bounds
-reads to 256 KiB and stdin to five seconds, decodes strict UTF-8 and requires a
-JSON object before capability selection. File reads share the existing
-no-follow, owner-only regular-file admission. The Provider also caps response
-bodies at 2 MiB and projects only validated answer fields.
+reads to 256 KiB for `system_one` (and 8 MiB for `system_one_batch`, enforced
+per operation before JSON parsing and custody) and stdin to five seconds,
+decodes strict UTF-8 and requires a JSON object before capability selection.
+File reads share the existing no-follow, owner-only regular-file admission.
+The Provider also caps each response body at 2 MiB and projects only validated
+answer fields.
+
+## Batch mode and rate limits (assessed 23 November 2026)
+
+- [Models — Rate limits](https://docs.typesafe.ai/go/models.md) states that
+  rate limits are configured per organization (visible in the developer
+  console) and measured in tokens per second and requests per second.
+  Exceeding either returns `429 Too Many Requests` (optionally with
+  `retry-after`); [Request rules and errors](https://docs.typesafe.ai/api/errors.md)
+  also defines `529 Overloaded`.
+- `system_one_batch` accepts 1 to 500 `system_one` items (256 KiB per item,
+  8 MiB total) in one staged `requestJson=@path --no-coerce` call, reading the
+  key once per Provider run and running at fixed concurrency 4.
+- Because the connector never retries HTTP, observing `429` or `529` records
+  that request as `unknown` and switches remaining *unsent* requests in the
+  batch to serialized dispatch after a bounded cooldown (`Retry-After` clamped
+  to 10 s, or 500 ms default) before they claim `.sent`.
+- Every item shares the single-request ledger (`connectors/jev/inferences/`),
+  so single and batch calls deduplicate and block replay across each other.
 
 Synthetic loopback tests cover file/stdin delivery, process arguments,
 streams and state, refusal before custody, response projection, concurrent

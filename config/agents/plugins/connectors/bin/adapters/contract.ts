@@ -94,6 +94,7 @@ export interface AdapterRefusal {
 	readonly kind: AdapterRefusalKind;
 	readonly connectorCause: string;
 	readonly repair: string;
+	readonly data?: Record<string, unknown>;
 }
 
 // read: an ordinary MCPorter call whose stdout is the result.
@@ -218,6 +219,7 @@ export type CustodyResolution =
 export interface Adapter {
 	readonly id: string;
 	readonly privateInput?: "staged";
+	privateInputMaxBytes?(operation: string): number;
 	readonly internalRoles?: Readonly<Record<string, InternalRole>>;
 	attemptAuth?(manifest: ConnectorManifest): Promise<AuthAttempt>;
 	resolveCustody?(request: SchemaRequest): CustodyResolution;
