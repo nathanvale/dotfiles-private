@@ -82,8 +82,10 @@ or station.
 - **Input bound**: enforce an 8 MiB batch ceiling before JSON parsing and
   custody via an adapter-declared per-operation private-input bound, while
   keeping `system_one` and all other operations capped at 256 KiB. Stage only
-  the newly reserved pending items in one `0600` file via `requestJson=@path
-  --no-coerce` and remove it on normal completion.
+  the items that have no receipt yet in one `0600` file via `requestJson=@path
+  --no-coerce` and remove it on normal completion. Staging precedes
+  reservation: the Provider reads the key once, then reserves each staged item
+  before any send.
 - **Custody and concurrency**: read the key once per Provider run and hold it
   only for the batch. Execute pending requests with fixed concurrency 4 (preserving
   input order in `result.data.results`), fixed origin, redirect refusal, per-request
@@ -98,10 +100,20 @@ or station.
   one-use `.sent` claim before `fetch`. On reruns, completed keys return
   `no-call` receipts and uncertain/blocked keys refuse individually without
   blocking unrelated requests or acquiring custody when nothing is pending.
-  One item's failure or unknown outcome never loses or hides other items'
-  verified answers. A crash or `SIGKILL` partway through leaves `answered`,
-  `sending` (unknown) and `reserved` (never started, no `.sent` file) receipts
-  inspectable via `connectors recover jev`.
+  One item's failure or unknown outcome never hides the answers the connector
+  received for other items. A crash or `SIGKILL` partway through leaves
+  `answered`, `sending` (unknown) and `reserved` (never started, no `.sent`
+  file) receipts inspectable via `connectors recover jev`.
+- **Lost batch reply**: receipts stay metadata only (digest, model, status,
+  `requestId`, usage), as for `system_one`, so no model answer is stored at
+  rest. If the batch reply is lost after a request completed, that request is
+  reported as `answered-not-retained` (`resultNotRetained: true`, a
+  `repairAction`, no `answers`) and the run ends `DOMAIN_INFERENCE_UNKNOWN`.
+  The caller has paid for an answer it cannot get; a rerun of the same key
+  returns a `no-call` receipt without it. The caller's recovery is to resend
+  that one item under a new `requestKey` as a deliberate second paid request.
+  Keeping answers at rest would avoid the second charge but puts private model
+  output on disk under a new retention duty; that remains an open decision.
 
 ### Batch confirmation
 
@@ -112,6 +124,9 @@ by a rerun that refuses only that item and no-calls completed items with zero
 HTTP/custody calls; intra-batch duplicate `requestKey` refusal before custody;
 oversize batch (>8 MiB), oversize item (>256 KiB) and oversize count (>500)
 refusals before custody; a killed mid-flight batch leaving distinct `answered`,
-`sending` and `reserved` receipts; and measured per-request overhead comparing
+`sending` and `reserved` receipts; a lost batch reply returning
+`answered-not-retained` rows without answers, a rerun that sends nothing, and
+a resend of one such item under a new key making exactly one HTTP call; and
+measured per-request overhead comparing
 N single runs against one batch of N. Live hosted batch qualification remains a
 separate Nathan-authorized step.

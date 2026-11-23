@@ -200,6 +200,8 @@ export async function inferenceBatch(input: unknown, credential: string, options
 	if (!batchInferenceInput(input) || hasDuplicateRequestKeys(input.requests)) return { outcome: "refused", cause: "input-invalid" };
 	const env = options?.env ?? process.env;
 	const items = input.requests;
+	// Anchored before reservations: writing up to 500 receipts spends part of the same transport budget.
+	const deadlineMs = options?.deadlineMs ?? Date.now() + Math.max(1_000, batchTimeoutMs(items.length, HTTP_TIMEOUT_MS) - BATCH_RETURN_MARGIN_MS);
 	const results = new Array<Record<string, unknown>>(items.length);
 	const pending: { index: number; item: InferenceInput }[] = [];
 	for (const [index, entry] of items.entries()) {
@@ -210,10 +212,11 @@ export async function inferenceBatch(input: unknown, credential: string, options
 		}
 	}
 	if (pending.length === 0) return { outcome: "batch", results };
-	const deadlineMs = options?.deadlineMs ?? Date.now() + Math.max(1_000, batchTimeoutMs(items.length, HTTP_TIMEOUT_MS) - BATCH_RETURN_MARGIN_MS);
 	const batchController = new AbortController();
-	const remainingBudget = Math.max(0, deadlineMs - Date.now());
-	const deadlineTimer = setTimeout(() => batchController.abort(), remainingBudget);
+	const remainingBudget = deadlineMs - Date.now();
+	// A zero-delay timer fires after the workers' first sends, so an expired budget aborts here.
+	if (remainingBudget <= 0) batchController.abort();
+	const deadlineTimer = setTimeout(() => batchController.abort(), Math.max(0, remainingBudget));
 	const gate = new RateLimitGate();
 	let cursor = 0;
 	const runWorker = async (): Promise<void> => {

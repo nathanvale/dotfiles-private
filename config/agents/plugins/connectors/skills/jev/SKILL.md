@@ -98,9 +98,16 @@ one-use send claim in the same ledger as `system_one`:
   and never drops sibling answers; on `429` or `529`, unsent queued requests
   wait out a bounded `Retry-After` cooldown and serialize without retrying the
   failed request.
-- A run that exits with `DOMAIN_INFERENCE_UNKNOWN` still carries every verified
-  sibling answer in `result.data.results`; save those answers before inspecting
-  the unknown `runId` values with `connectors recover jev`.
+- A run that exits with `DOMAIN_INFERENCE_UNKNOWN` carries the answers the
+  connector received: rows with `outcome: "answered"` hold `answers`. Save
+  those first, then inspect the `unknown` `runId` values with
+  `connectors recover jev`.
+- If the whole batch reply is lost (MCPorter or the Provider dies or times out
+  after some requests completed), each completed request returns
+  `outcome: "answered-not-retained"` with `resultNotRetained: true`, its
+  `usage` and `requestId`, a `repairAction`, and no `answers`. TypeSafe answered
+  and billed it; the answer is gone. `result.data.counts.answeredNotRetained`
+  counts these rows.
 - A forced termination mid-batch leaves `answered` (completed), `sending`
   (unknown, `.sent` claimed) and `reserved` (never started, no `.sent`) receipts.
 
@@ -137,6 +144,21 @@ idempotency mechanism here, so inspection cannot settle an unknown outcome or
 billing. This route offers no unlock or replay override. Do not manufacture a
 new key to work around a blocked attempt. Report the unknown and return to the
 caller for a separately considered new request.
+
+## Answered but not kept
+
+Receipts hold the digest, model, status, `requestId` and token usage, never
+state, questions or answers, so private model output is not stored at rest.
+The cost: an answer whose reply was lost cannot be fetched again. Rerunning
+the same `requestKey` returns `no-call` with `resultNotRetained: true` and
+still no answer.
+
+For an `answered-not-retained` row, or a `no-call` row whose answer the caller
+does not hold, resend that one item with identical `model`, `state` and
+`questions` under a new `requestKey`. This is a deliberate second paid
+request: it makes one new HTTP call and returns its answer. Record both keys
+with the caller's inputs. This resend applies only to a receipt whose status
+is `answered`; it never applies to an `unknown`, `sending` or `reserved` key.
 
 Complete a call only when its envelope reports a verified answer or an explicit
 no-call receipt. Keep configured, fixture-tested, authenticated, live model read

@@ -12,6 +12,10 @@ import { payloadDigest, receipt, receipts, reserve, runId, validRunId } from "./
 import { runProvider } from "./scripts/provider.ts";
 import { accountCaller, isCustodyFailure, preflightRepair, providerPreflight } from "./scripts/transport.ts";
 const REPAIR = "Inspect connectors recover jev; uncertain paid inference is never replayed automatically or unlocked";
+// Receipts are metadata only: an answer whose batch reply was lost cannot be returned later.
+const RESEND_REPAIR =
+	"TypeSafe answered and billed this request, but the reply was lost and the answer was not kept; to get an answer, resend this one item under a new requestKey as a deliberate second paid request";
+const LOST_ANSWER_REPAIR = `Rows with outcome answered-not-retained were answered and billed but carry no answer; resend each such item under a new requestKey as a deliberate second paid request. For any other row: ${REPAIR}`;
 function refused(kind: AdapterRefusal["kind"], connectorCause: string, repair = REPAIR, data?: Record<string, unknown>): Prepared {
 	return { kind: "refused", refusal: { kind, connectorCause, repair, ...(data ? { data } : {}) } };
 }
@@ -40,6 +44,7 @@ function resultData(value: unknown): Record<string, unknown> | null {
 interface BatchCounts {
 	readonly total: number;
 	readonly answered: number;
+	readonly answeredNotRetained: number;
 	readonly noCall: number;
 	readonly unknown: number;
 	readonly notStarted: number;
@@ -47,18 +52,20 @@ interface BatchCounts {
 }
 function countBatch(results: readonly Record<string, unknown>[]): BatchCounts {
 	let answered = 0;
+	let answeredNotRetained = 0;
 	let noCall = 0;
 	let unknown = 0;
 	let notStarted = 0;
 	let refusedCount = 0;
 	for (const entry of results) {
 		if (entry.outcome === "answered") answered += 1;
+		else if (entry.outcome === "answered-not-retained") answeredNotRetained += 1;
 		else if (entry.outcome === "no-call") noCall += 1;
 		else if (entry.outcome === "not-started") notStarted += 1;
 		else if (entry.outcome === "refused") refusedCount += 1;
 		else unknown += 1;
 	}
-	return { total: results.length, answered, noCall, unknown, notStarted, refused: refusedCount };
+	return { total: results.length, answered, answeredNotRetained, noCall, unknown, notStarted, refused: refusedCount };
 }
 function batchRefusalCause(results: readonly Record<string, unknown>[]): string {
 	const causes = results.filter((entry) => entry.outcome === "refused").map((entry) => entry.cause);
@@ -121,12 +128,13 @@ function reconcileBatchItem(
 			index: entry.index,
 			requestKey: entry.input.requestKey,
 			runId: id,
-			outcome: "answered",
+			outcome: "answered-not-retained",
+			resultNotRetained: true,
+			repairAction: RESEND_REPAIR,
 			model: current.model,
 			usage: current.usage,
 			requestId: current.requestId,
 			receipt: current,
-			resultNotRetained: true,
 		};
 	}
 	if (current === null || current.status === "reserved") {
@@ -194,16 +202,15 @@ function runBatch(request: SchemaRequest, input: Readonly<Record<string, unknown
 			results[entry.index] = reconcileBatchItem(request.env, entry, providerItems.get(entry.input.requestKey));
 		}
 		const counts = countBatch(results);
-		if (sent.ok && counts.answered === 0 && counts.unknown === 0 && counts.notStarted === 0) {
+		if (sent.ok && counts.answered === 0 && counts.answeredNotRetained === 0 && counts.unknown === 0 && counts.notStarted === 0) {
 			return counts.refused === 0
 				? { kind: "success", data: { noCall: true, outcome: "no-call", results, counts } }
 				: { kind: "refused", refusal: { kind: "domain", connectorCause: batchRefusalCause(results), repair: REPAIR, data: { outcome: "refused", results, counts } } };
 		}
-		const lostAnswers = results.some((entry) => entry.outcome === "answered" && entry.resultNotRetained === true);
-		if (sent.ok && !lostAnswers && counts.unknown === 0 && counts.notStarted === 0 && counts.refused === 0) {
+		if (sent.ok && counts.answeredNotRetained === 0 && counts.unknown === 0 && counts.notStarted === 0 && counts.refused === 0) {
 			return { kind: "inference-completed", data: { outcome: "completed", results, counts } };
 		}
-		return { kind: "inference-unknown", data: { outcome: "unknown", results, counts }, repair: REPAIR };
+		return { kind: "inference-unknown", data: { outcome: "unknown", results, counts }, repair: counts.answeredNotRetained > 0 ? LOST_ANSWER_REPAIR : REPAIR };
 	});
 }
 function run(request: SchemaRequest, operation: string, input: Readonly<Record<string, unknown>>): Prepared {

@@ -190,7 +190,7 @@ qualifiedTest("JEV batch completes all requests in one Provider run with ordered
 			uncertain: [],
 		});
 		expect(result.data?.outcome).toBe("completed");
-		expect(result.data?.counts).toEqual({ total: 3, answered: 3, noCall: 0, unknown: 0, notStarted: 0, refused: 0 });
+		expect(result.data?.counts).toEqual({ total: 3, answered: 3, answeredNotRetained: 0, noCall: 0, unknown: 0, notStarted: 0, refused: 0 });
 		const rows = result.data?.results as Record<string, unknown>[];
 		expect(rows).toHaveLength(3);
 		expect(rows.map((row) => [row.index, row.requestKey, row.outcome])).toEqual([
@@ -230,7 +230,7 @@ qualifiedTest("JEV batch middle HTTP 500 failure isolates that item without retr
 		expect(result.causeCode).toBe("DOMAIN_INFERENCE_UNKNOWN");
 		expect(result.exitCode).toBe(3);
 		expect(result.nextAction).toBe("connectors.recover");
-		expect(result.data?.counts).toEqual({ total: 3, answered: 2, noCall: 0, unknown: 1, notStarted: 0, refused: 0 });
+		expect(result.data?.counts).toEqual({ total: 3, answered: 2, answeredNotRetained: 0, noCall: 0, unknown: 1, notStarted: 0, refused: 0 });
 		const rows = result.data?.results as Record<string, unknown>[];
 		expect(rows.map((row) => [row.index, row.requestKey, row.outcome])).toEqual([
 			[0, "http-0", "answered"],
@@ -266,7 +266,7 @@ qualifiedTest("JEV batch HTTP 429 with Retry-After paces queued unsent requests 
 		});
 		const result = await run(["run", "jev", "system_one_batch", "--input-file", file]);
 		expect(result.causeCode).toBe("DOMAIN_INFERENCE_UNKNOWN");
-		expect(result.data?.counts).toEqual({ total: 5, answered: 4, noCall: 0, unknown: 1, notStarted: 0, refused: 0 });
+		expect(result.data?.counts).toEqual({ total: 5, answered: 4, answeredNotRetained: 0, noCall: 0, unknown: 1, notStarted: 0, refused: 0 });
 		// Zero retries: exactly 5 HTTP calls total.
 		expect(requests).toHaveLength(5);
 		const lastArrival = requests[4]?.receivedAt ?? 0;
@@ -287,7 +287,7 @@ qualifiedTest("JEV batch unknown reply in the middle followed by rerun refuses o
 		const file = writeBatchFile(batch);
 		const first = await run(["run", "jev", "system_one_batch", "--input-file", file]);
 		expect(first.causeCode).toBe("DOMAIN_INFERENCE_UNKNOWN");
-		expect(first.data?.counts).toEqual({ total: 3, answered: 2, noCall: 0, unknown: 1, notStarted: 0, refused: 0 });
+		expect(first.data?.counts).toEqual({ total: 3, answered: 2, answeredNotRetained: 0, noCall: 0, unknown: 1, notStarted: 0, refused: 0 });
 		expect(requests).toHaveLength(3);
 		const opCallsAfterFirst = machine.lines("op-calls.jsonl").length;
 
@@ -296,7 +296,7 @@ qualifiedTest("JEV batch unknown reply in the middle followed by rerun refuses o
 		expect(rerun.causeCode).toBe("DOMAIN_ADAPTER_REFUSED");
 		expect(rerun.exitCode).toBe(3);
 		expect(rerun.data?.connectorCause).toBe("inference-replay-blocked");
-		expect(rerun.data?.counts).toEqual({ total: 3, answered: 0, noCall: 2, unknown: 0, notStarted: 0, refused: 1 });
+		expect(rerun.data?.counts).toEqual({ total: 3, answered: 0, answeredNotRetained: 0, noCall: 2, unknown: 0, notStarted: 0, refused: 1 });
 		const rerunRows = rerun.data?.results as Record<string, unknown>[];
 		expect(rerunRows.map((row) => [row.index, row.requestKey, row.outcome, row.noCall ?? null, row.cause ?? null])).toEqual([
 			[0, "rerun-0", "no-call", true, null],
@@ -319,7 +319,7 @@ qualifiedTest("JEV batch unknown reply in the middle followed by rerun refuses o
 		});
 		const mixed = await run(["run", "jev", "system_one_batch", "--input-file", mixedFile]);
 		expect(mixed.causeCode).toBe("DOMAIN_INFERENCE_UNKNOWN");
-		expect(mixed.data?.counts).toEqual({ total: 3, answered: 1, noCall: 1, unknown: 0, notStarted: 0, refused: 1 });
+		expect(mixed.data?.counts).toEqual({ total: 3, answered: 1, answeredNotRetained: 0, noCall: 1, unknown: 0, notStarted: 0, refused: 1 });
 		expect(requests).toHaveLength(4);
 	});
 }, 30000);
