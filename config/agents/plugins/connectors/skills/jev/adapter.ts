@@ -3,15 +3,17 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import registry from "./config/mcporter.json";
 import type { Adapter, AdapterRefusal, Executed, ExecutionCapabilities, Prepared, SchemaRequest } from "../../bin/adapters/contract.ts";
-import { inferenceInput, operationInput, record, TOOLS, TOOL_SCHEMAS } from "./scripts/catalogue.ts";
+import { accountCustodyMode } from "../../bin/credential-item.ts";
+import { MAX_PRIVATE_INPUT_BYTES } from "../../bin/private-input.ts";
+import type { EnvironmentSource } from "../../bin/safe-environment.ts";
+import { batchInferenceInput, hasDuplicateRequestKeys, type InferenceInput, inferenceInput, MAX_BATCH_INPUT_BYTES, operationInput, record, TOOLS, TOOL_SCHEMAS } from "./scripts/catalogue.ts";
 import { configureAccount, CREDENTIAL_VAULT, isItemId, ITEM_ID_REPAIR, registeredAccount } from "./scripts/custody/index.ts";
-import { payloadDigest, receipt, receipts, reserve, runId, validRunId } from "./scripts/ledger.ts";
+import { payloadDigest, type Receipt, receipt, receipts, reserve, runId, validRunId } from "./scripts/ledger.ts";
 import { runProvider } from "./scripts/provider.ts";
 import { accountCaller, providerPreflight } from "./scripts/transport.ts";
-import { accountCustodyMode } from "../../bin/credential-item.ts";
 const REPAIR = "Inspect connectors recover jev; uncertain paid inference is never replayed automatically or unlocked";
-function refused(kind: AdapterRefusal["kind"], connectorCause: string, repair = REPAIR): Prepared {
-	return { kind: "refused", refusal: { kind, connectorCause, repair } };
+function refused(kind: AdapterRefusal["kind"], connectorCause: string, repair = REPAIR, data?: Record<string, unknown>): Prepared {
+	return { kind: "refused", refusal: { kind, connectorCause, repair, ...(data ? { data } : {}) } };
 }
 function account(request: SchemaRequest, step: (item: string, capabilities: ExecutionCapabilities) => Promise<Executed>): Prepared {
 	const registered = registeredAccount(request.env);
@@ -35,8 +37,164 @@ function resultData(value: unknown): Record<string, unknown> | null {
 		return null;
 	}
 }
+interface BatchCounts {
+	readonly total: number;
+	readonly answered: number;
+	readonly noCall: number;
+	readonly unknown: number;
+	readonly notStarted: number;
+	readonly refused: number;
+}
+function countBatch(results: readonly Record<string, unknown>[]): BatchCounts {
+	let answered = 0;
+	let noCall = 0;
+	let unknown = 0;
+	let notStarted = 0;
+	let refusedCount = 0;
+	for (const entry of results) {
+		if (entry.outcome === "answered") answered += 1;
+		else if (entry.outcome === "no-call") noCall += 1;
+		else if (entry.outcome === "not-started") notStarted += 1;
+		else if (entry.outcome === "refused") refusedCount += 1;
+		else unknown += 1;
+	}
+	return { total: results.length, answered, noCall, unknown, notStarted, refused: refusedCount };
+}
+function batchRefusalCause(results: readonly Record<string, unknown>[]): string {
+	const causes = results.filter((entry) => entry.outcome === "refused").map((entry) => entry.cause);
+	if (causes.includes("inference-replay-blocked")) return "inference-replay-blocked";
+	if (causes.includes("request-key-mismatch")) return "request-key-mismatch";
+	return "ledger-reservation-refused";
+}
+function classifyExisting(env: EnvironmentSource, input: InferenceInput, index: number): Record<string, unknown> | null {
+	const id = runId(input.requestKey);
+	const existing = receipt(env, id);
+	if (existing === null) return null;
+	if (existing.digest !== payloadDigest(input)) {
+		return { index, requestKey: input.requestKey, runId: id, outcome: "refused", cause: "request-key-mismatch" };
+	}
+	if (existing.status !== "answered") {
+		return { index, requestKey: input.requestKey, runId: id, outcome: "refused", cause: "inference-replay-blocked", receipt: existing };
+	}
+	return { index, requestKey: input.requestKey, runId: id, outcome: "no-call", noCall: true, receipt: existing, resultNotRetained: true };
+}
+function providerBatchMap(data: Record<string, unknown> | null): Map<string, Record<string, unknown>> {
+	const map = new Map<string, Record<string, unknown>>();
+	if (!data || data.outcome !== "batch" || !Array.isArray(data.results)) return map;
+	for (const entry of data.results) {
+		if (record(entry) && typeof entry.requestKey === "string") map.set(entry.requestKey, entry);
+	}
+	return map;
+}
+function reconcileBatchItem(
+	env: EnvironmentSource,
+	entry: { index: number; input: InferenceInput; reservation: Receipt },
+	providerItem: Record<string, unknown> | undefined,
+): Record<string, unknown> {
+	const id = entry.reservation.runId;
+	const current = receipt(env, id);
+	if (providerItem?.outcome === "answered" && current?.status === "answered") {
+		return {
+			index: entry.index,
+			requestKey: entry.input.requestKey,
+			runId: id,
+			outcome: "answered",
+			model: providerItem.model,
+			answers: providerItem.answers,
+			usage: providerItem.usage,
+			requestId: providerItem.requestId ?? null,
+		};
+	}
+	if (current?.status === "reserved") {
+		return { index: entry.index, requestKey: entry.input.requestKey, runId: id, outcome: "not-started", cause: "batch-interrupted", receipt: current };
+	}
+	return {
+		index: entry.index,
+		requestKey: entry.input.requestKey,
+		runId: id,
+		outcome: "unknown",
+		cause: "inference-outcome-unknown",
+		requestId: current?.requestId ?? null,
+		receipt: current ?? entry.reservation,
+	};
+}
+interface ReservedBatchEntry {
+	readonly index: number;
+	readonly input: InferenceInput;
+	readonly reservation: Receipt;
+}
+function reserveCandidates(
+	env: EnvironmentSource,
+	candidates: readonly { index: number; input: InferenceInput }[],
+	results: Record<string, unknown>[],
+): ReservedBatchEntry[] {
+	const reservedEntries: ReservedBatchEntry[] = [];
+	for (const candidate of candidates) {
+		const reserved = reserve(env, candidate.input);
+		if (reserved !== null) {
+			reservedEntries.push({ ...candidate, reservation: reserved });
+		} else {
+			results[candidate.index] = classifyExisting(env, candidate.input, candidate.index) ?? {
+				index: candidate.index,
+				requestKey: candidate.input.requestKey,
+				runId: runId(candidate.input.requestKey),
+				outcome: "refused",
+				cause: "ledger-reservation-refused",
+			};
+		}
+	}
+	return reservedEntries;
+}
+function runBatch(request: SchemaRequest, input: Readonly<Record<string, unknown>>): Prepared {
+	if (!batchInferenceInput(input)) {
+		return refused(
+			"schema",
+			"input-invalid",
+			"Use connectors schema jev; system_one_batch requires requests (1 to 500 valid system_one items), within 8 MiB total, 256 KiB per request and 64 nesting levels",
+		);
+	}
+	if (hasDuplicateRequestKeys(input.requests)) {
+		return refused("schema", "duplicate-request-key", "Use a distinct requestKey for each request in a batch");
+	}
+	const results = new Array<Record<string, unknown>>(input.requests.length);
+	const candidates: { index: number; input: InferenceInput }[] = [];
+	for (const [index, entry] of input.requests.entries()) {
+		const resolved = classifyExisting(request.env, entry, index);
+		if (resolved !== null) results[index] = resolved;
+		else candidates.push({ index, input: entry });
+	}
+	if (candidates.length === 0) {
+		const counts = countBatch(results);
+		return counts.refused === 0
+			? { kind: "inspected", data: { noCall: true, outcome: "no-call", results, counts } }
+			: refused("domain", batchRefusalCause(results), REPAIR, { outcome: "refused", results, counts });
+	}
+	return account(request, async (item, capabilities) => {
+		const caller = accountCaller(request.env, request.skillsRoot, item, capabilities);
+		const ready = await caller.prepareBatch();
+		if (!ready.ok) return { kind: "refused", refusal: { kind: "domain", connectorCause: ready.cause, repair: ready.repair } };
+		const reservedEntries = reserveCandidates(request.env, candidates, results);
+		if (reservedEntries.length === 0) {
+			const counts = countBatch(results);
+			return counts.refused === 0
+				? { kind: "success", data: { noCall: true, outcome: "no-call", results, counts } }
+				: { kind: "refused", refusal: { kind: "domain", connectorCause: batchRefusalCause(results), repair: REPAIR, data: { outcome: "refused", results, counts } } };
+		}
+		const sent = ready.send({ requests: reservedEntries.map((entry) => entry.input) });
+		const providerItems = sent.ok ? providerBatchMap(resultData(sent.data)) : new Map<string, Record<string, unknown>>();
+		for (const entry of reservedEntries) {
+			results[entry.index] = reconcileBatchItem(request.env, entry, providerItems.get(entry.input.requestKey));
+		}
+		const counts = countBatch(results);
+		if (counts.unknown === 0 && counts.notStarted === 0 && counts.refused === 0) {
+			return { kind: "inference-completed", data: { outcome: "completed", results, counts } };
+		}
+		return { kind: "inference-unknown", data: { outcome: "unknown", results, counts }, repair: REPAIR };
+	});
+}
 function run(request: SchemaRequest, operation: string, input: Readonly<Record<string, unknown>>): Prepared {
-	if (!TOOLS.some((name) => name === operation)) return refused("operation-unknown", "operation-not-allowed", "Use list_models or system_one");
+	if (!TOOLS.some((name) => name === operation)) return refused("operation-unknown", "operation-not-allowed", "Use list_models, system_one or system_one_batch");
+	if (operation === "system_one_batch") return runBatch(request, input);
 	if (!operationInput(operation, input))
 		return refused(
 			"schema",
@@ -79,7 +237,7 @@ function run(request: SchemaRequest, operation: string, input: Readonly<Record<s
 		}
 		const reserved = reserve(request.env, input);
 		if (reserved === null) {
-            ready.dispose();
+			ready.dispose();
 			return {
 				kind: "refused",
 				refusal: {
@@ -88,7 +246,7 @@ function run(request: SchemaRequest, operation: string, input: Readonly<Record<s
 					repair: REPAIR,
 				},
 			};
-        }
+		}
 		const sent = ready.send();
 		const current = receipt(request.env, reserved.runId);
 		const data = sent.ok ? resultData(sent.data) : null;
@@ -107,6 +265,9 @@ function run(request: SchemaRequest, operation: string, input: Readonly<Record<s
 export const jevAdapter: Adapter = {
 	id: "jev",
 	privateInput: "staged",
+	privateInputMaxBytes(operation) {
+		return operation === "system_one_batch" ? MAX_BATCH_INPUT_BYTES : MAX_PRIVATE_INPUT_BYTES;
+	},
 	prepare(request) {
         try {
             const actual: unknown = JSON.parse(readFileSync(path.join(request.skillsRoot, "jev/config/mcporter.json"), "utf8"));

@@ -5,19 +5,29 @@
 // preflight refusal therefore keeps its closed cause and fixed repair, and
 // nothing was sent. Only after MCPorter starts may a request have left, so
 // prepare() does everything before that and send() only starts MCPorter.
+import path from "node:path";
 import type { ExecutionCapabilities } from "../../../bin/adapters/contract.ts";
 import { deliveredRepair } from "../../../bin/delivered-credential.ts";
 import { MCPORTER_REPAIR_ACTION } from "../../../bin/mcporter-custody.ts";
+import { stagePrivateInput } from "../../../bin/private-input.ts";
+import { ownedDirectory, stateRoot } from "../../../bin/private-state.ts";
 import { planDispatcherRoute } from "../../../bin/provider-route.ts";
 import { type EnvironmentSource, INTERNAL_INVOCATION_CONTEXT_ENV, safeEnvironment } from "../../../bin/safe-environment.ts";
-import { record } from "./catalogue.ts";
-import { stagePrivateInput } from "../../../bin/private-input.ts";
+import { BATCH_CONCURRENCY, type BatchInferenceInput, MAX_BATCH_INPUT_BYTES, record } from "./catalogue.ts";
 import { accountContext, itemHandoff, OP_SETUP_REPAIR, SERVICE_TOKEN_HANDOFF } from "./custody/index.ts";
 
 const SERVER = "jev";
 const CALL_TIMEOUT_MS = "60000";
+const MAX_BATCH_TIMEOUT_MS = 1_800_000;
+const PER_WAVE_TIMEOUT_MS = 30_000;
 const PROVIDER_FAILURE = /^jev-provider:error:([a-z-]+):/m;
 const CUSTODY_REPAIR = "JEV custody could not produce the credential; run connectors auth check jev";
+const PRIVATE_INPUT_REPAIR = "Restore private Connectors input staging, then submit the same intended request";
+
+function batchTimeoutMs(count: number): string {
+	const waves = Math.ceil(Math.max(1, count) / BATCH_CONCURRENCY);
+	return String(Math.min(MAX_BATCH_TIMEOUT_MS, Math.max(60_000, waves * PER_WAVE_TIMEOUT_MS + PER_WAVE_TIMEOUT_MS)));
+}
 
 // unsent: refused or failed before MCPorter started, so nothing left.
 // sent: MCPorter ran and the request may have reached the Provider.
@@ -85,13 +95,29 @@ function parseReply(exitCode: number, stdout: string): SentResult {
 export interface AccountCaller {
 	// The route, the Provider preflight, and MCPorter selection: nothing leaves.
 	prepare(tool: string, args: Readonly<Record<string, unknown>>): Promise<{ ok: true; send(): SentResult; dispose(): void } | Unsent>;
+	// Readiness for a batch run before per-item ledger reservations are created.
+	prepareBatch(): Promise<{ ok: true; send(args: BatchInferenceInput): SentResult | Unsent } | Unsent>;
+}
+
+function spawnMcporter(mcporter: string, plan: ReturnType<typeof planDispatcherRoute>): SentResult {
+	try {
+		const run = Bun.spawnSync([mcporter, ...plan.argv], {
+			env: plan.env,
+			stdin: "ignore",
+			stdout: "pipe",
+			stderr: "pipe",
+		});
+		return parseReply(run.exitCode, run.stdout.toString());
+	} catch {
+		return { ok: false, sent: true, cause: "transport-failed" };
+	}
 }
 
 export function accountCaller(env: EnvironmentSource, skillsRoot: string, item: string, capabilities: ExecutionCapabilities): AccountCaller {
-	const prepare: AccountCaller["prepare"] = async (tool, args) => {
-		let plan: ReturnType<typeof planDispatcherRoute>;
+	const checkReady = async (tool: string): Promise<{ ok: true; mcporter: string; basePlan: ReturnType<typeof planDispatcherRoute> } | Unsent> => {
+		let basePlan: ReturnType<typeof planDispatcherRoute>;
 		try {
-			plan = planDispatcherRoute(
+			basePlan = planDispatcherRoute(
 				["jev", "--provider", SERVER, "--", "call", tool, "--args", "{}", "--output", "json", "--timeout", CALL_TIMEOUT_MS],
 				skillsRoot,
 				safeEnvironment(env),
@@ -115,30 +141,76 @@ export function accountCaller(env: EnvironmentSource, skillsRoot: string, item: 
 				cause: "mcporter-unselected",
 				repair: MCPORTER_REPAIR_ACTION,
 			};
+		return { ok: true, mcporter, basePlan };
+	};
+
+	const prepare: AccountCaller["prepare"] = async (tool, args) => {
+		const ready = await checkReady(tool);
+		if (!ready.ok) return ready;
+		let plan = ready.basePlan;
 		const staged = tool === "system_one" ? stagePrivateInput(env, args) : null;
-        if (tool === "system_one" && staged === null) return { ok: false, sent: false, cause: "private-input-unavailable", repair: "Restore private Connectors input staging, then submit the same intended request" };
-        if (staged) {
-            try {
-                plan = planDispatcherRoute(["jev", "--provider", SERVER, "--", "call", tool, `requestJson=@${staged.file}`, "--no-coerce", "--output", "json", "--timeout", CALL_TIMEOUT_MS], skillsRoot, safeEnvironment(env), accountContext(item), { name: "requestJson", file: staged.file });
-            } catch { staged.dispose(); return { ok: false, sent: false, cause: "route-invalid", repair: "Restore the packaged JEV registry" }; }
-        }
+		if (tool === "system_one" && staged === null) return { ok: false, sent: false, cause: "private-input-unavailable", repair: PRIVATE_INPUT_REPAIR };
+		if (staged) {
+			try {
+				plan = planDispatcherRoute(
+					["jev", "--provider", SERVER, "--", "call", tool, `requestJson=@${staged.file}`, "--no-coerce", "--output", "json", "--timeout", CALL_TIMEOUT_MS],
+					skillsRoot,
+					safeEnvironment(env),
+					accountContext(item),
+					{ name: "requestJson", file: staged.file },
+				);
+			} catch {
+				staged.dispose();
+				return { ok: false, sent: false, cause: "route-invalid", repair: "Restore the packaged JEV registry" };
+			}
+		}
 		return {
 			ok: true,
-            dispose() { staged?.dispose(); },
+			dispose() {
+				staged?.dispose();
+			},
 			send() {
 				try {
-					const run = Bun.spawnSync([mcporter, ...plan.argv], {
-						env: plan.env,
-						stdin: "ignore",
-						stdout: "pipe",
-						stderr: "pipe",
-					});
-					return parseReply(run.exitCode, run.stdout.toString());
-				} catch {
-					return { ok: false, sent: true, cause: "transport-failed" };
-				} finally { staged?.dispose(); }
+					return spawnMcporter(ready.mcporter, plan);
+				} finally {
+					staged?.dispose();
+				}
 			},
 		};
 	};
-	return { prepare };
+
+	const prepareBatch: AccountCaller["prepareBatch"] = async () => {
+		const ready = await checkReady("system_one_batch");
+		if (!ready.ok) return ready;
+		if (!ownedDirectory(path.join(stateRoot(env), "connectors", "private-input")).ok) {
+			return { ok: false, sent: false, cause: "private-input-unavailable", repair: PRIVATE_INPUT_REPAIR };
+		}
+		return {
+			ok: true,
+			send(args) {
+				const staged = stagePrivateInput(env, { requests: args.requests }, MAX_BATCH_INPUT_BYTES);
+				if (staged === null) return { ok: false, sent: false, cause: "private-input-unavailable", repair: PRIVATE_INPUT_REPAIR };
+				let plan: ReturnType<typeof planDispatcherRoute>;
+				try {
+					plan = planDispatcherRoute(
+						["jev", "--provider", SERVER, "--", "call", "system_one_batch", `requestJson=@${staged.file}`, "--no-coerce", "--output", "json", "--timeout", batchTimeoutMs(args.requests.length)],
+						skillsRoot,
+						safeEnvironment(env),
+						accountContext(item),
+						{ name: "requestJson", file: staged.file, maxBytes: MAX_BATCH_INPUT_BYTES },
+					);
+				} catch {
+					staged.dispose();
+					return { ok: false, sent: false, cause: "route-invalid", repair: "Restore the packaged JEV registry" };
+				}
+				try {
+					return spawnMcporter(ready.mcporter, plan);
+				} finally {
+					staged.dispose();
+				}
+			},
+		};
+	};
+
+	return { prepare, prepareBatch };
 }

@@ -1,4 +1,4 @@
-import { MAX_PRIVATE_INPUT_BYTES } from "../../../bin/private-input.ts";
+import { MAX_BATCH_PRIVATE_INPUT_BYTES, MAX_PRIVATE_INPUT_BYTES } from "../../../bin/private-input.ts";
 // Admitted subset of TypeSafe OpenAPI 0.2.0: choice and noul only.
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 export type Content = string | Json[] | { [key: string]: Json };
@@ -33,7 +33,13 @@ export interface InferenceResponse {
 	usage: { input_tokens: number; output_tokens: number };
 	requestId: string | null;
 }
-export const TOOLS = ["list_models", "system_one"] as const;
+export interface BatchInferenceInput {
+	requests: InferenceInput[];
+}
+export const MAX_BATCH_INPUT_BYTES = MAX_BATCH_PRIVATE_INPUT_BYTES;
+const MAX_BATCH_REQUESTS = 500;
+export const BATCH_CONCURRENCY = 4;
+export const TOOLS = ["list_models", "system_one", "system_one_batch"] as const;
 const MAX_BODY_BYTES = MAX_PRIVATE_INPUT_BYTES;
 export const record = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const keys = (value: Record<string, unknown>, allowed: readonly string[]) => Object.keys(value).every((key) => allowed.includes(key));
@@ -77,8 +83,19 @@ export function inferenceInput(value: unknown): value is InferenceInput {
 		return false;
 	return Buffer.byteLength(JSON.stringify(value)) <= MAX_BODY_BYTES;
 }
+export function batchInferenceInput(value: unknown): value is BatchInferenceInput {
+	if (!record(value) || !keys(value, ["requests"]) || !Array.isArray(value.requests)) return false;
+	if (value.requests.length === 0 || value.requests.length > MAX_BATCH_REQUESTS) return false;
+	if (!value.requests.every(inferenceInput)) return false;
+	return Buffer.byteLength(JSON.stringify(value)) <= MAX_BATCH_INPUT_BYTES;
+}
+export function hasDuplicateRequestKeys(requests: readonly InferenceInput[]): boolean {
+	return new Set(requests.map((entry) => entry.requestKey)).size !== requests.length;
+}
 export function operationInput(operation: string, input: unknown): boolean {
-	return operation === "system_one" ? inferenceInput(input) : operation === "list_models" && record(input) && Object.keys(input).length === 0;
+	if (operation === "system_one") return inferenceInput(input);
+	if (operation === "system_one_batch") return batchInferenceInput(input) && !hasDuplicateRequestKeys(input.requests);
+	return operation === "list_models" && record(input) && Object.keys(input).length === 0;
 }
 const probability = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1;
 function answer(value: unknown, asked: Question): value is Answer {
@@ -145,6 +162,58 @@ export function modelsResponse(value: unknown): Model[] | null {
 	return models;
 }
 const contentSchema = () => ({ anyOf: [{ type: "string" }, { type: "object" }, { type: "array" }, { type: "null" }] });
+const systemOneInputSchema = () => ({
+	type: "object",
+	additionalProperties: false,
+	required: ["requestKey", "model", "state", "questions"],
+	properties: {
+		requestKey: {
+			type: "string",
+			pattern: "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
+		},
+		model: { type: "string", pattern: "^jev-[0-9]+\\.[0-9]+\\.[0-9]+$" },
+		state: {
+			anyOf: [{ type: "string" }, { type: "object" }, { type: "array" }],
+		},
+		questions: {
+			type: "object",
+			minProperties: 1,
+			additionalProperties: {
+				oneOf: [
+					{
+						type: "object",
+						additionalProperties: false,
+						required: ["type", "criteria"],
+						properties: {
+							type: { const: "choice" },
+							instructions: contentSchema(),
+							criteria: {
+								type: "object",
+								minProperties: 1,
+								maxProperties: 255,
+								additionalProperties: contentSchema(),
+							},
+						},
+					},
+					{
+						type: "object",
+						additionalProperties: false,
+						required: ["type"],
+						properties: {
+							type: { const: "noul" },
+							instructions: contentSchema(),
+							criteria: {
+								type: ["object", "null"],
+								properties: { true: contentSchema(), false: contentSchema() },
+								additionalProperties: false,
+							},
+						},
+					},
+				],
+			},
+		},
+	},
+});
 export const TOOL_SCHEMAS = [
 	{
 		name: "list_models",
@@ -158,59 +227,47 @@ export const TOOL_SCHEMAS = [
 	{
 		name: "system_one",
 		description: "One paid choice/noul inference with a durable non-replayable request key; 256 KiB local bound",
+		inputSchema: systemOneInputSchema(),
+	},
+	{
+		name: "system_one_batch",
+		description: "Batch of 1 to 500 paid choice/noul inferences sharing one Provider run; 8 MiB batch bound, 256 KiB per request, fixed concurrency 4, no HTTP retries",
 		inputSchema: {
 			type: "object",
 			additionalProperties: false,
-			required: ["requestKey", "model", "state", "questions"],
+			required: ["requests"],
 			properties: {
-				requestKey: {
-					type: "string",
-					pattern: "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$",
-				},
-				model: { type: "string", pattern: "^jev-[0-9]+\\.[0-9]+\\.[0-9]+$" },
-				state: {
-					anyOf: [{ type: "string" }, { type: "object" }, { type: "array" }],
-				},
-				questions: {
-					type: "object",
-					minProperties: 1,
-					additionalProperties: {
-						oneOf: [
-							{
-								type: "object",
-								additionalProperties: false,
-								required: ["type", "criteria"],
-								properties: {
-									type: { const: "choice" },
-									instructions: contentSchema(),
-									criteria: {
-										type: "object",
-										minProperties: 1,
-										maxProperties: 255,
-										additionalProperties: contentSchema(),
-									},
-								},
-							},
-							{
-								type: "object",
-								additionalProperties: false,
-								required: ["type"],
-								properties: {
-									type: { const: "noul" },
-									instructions: contentSchema(),
-									criteria: {
-										type: ["object", "null"],
-										properties: { true: contentSchema(), false: contentSchema() },
-										additionalProperties: false,
-									},
-								},
-							},
-						],
-					},
+				requests: {
+					type: "array",
+					minItems: 1,
+					maxItems: MAX_BATCH_REQUESTS,
+					items: systemOneInputSchema(),
 				},
 			},
 		},
 	},
 ];
 
-export const WIRE_TOOL_SCHEMAS = TOOL_SCHEMAS.map((tool) => tool.name === "system_one" ? { ...tool, inputSchema: { type: "object", additionalProperties: false, required: ["requestJson"], properties: { requestJson: { type: "string", maxLength: MAX_PRIVATE_INPUT_BYTES } } } } : tool);
+export const WIRE_TOOL_SCHEMAS = TOOL_SCHEMAS.map((tool) => {
+	if (tool.name === "system_one")
+		return {
+			...tool,
+			inputSchema: {
+				type: "object",
+				additionalProperties: false,
+				required: ["requestJson"],
+				properties: { requestJson: { type: "string", maxLength: MAX_PRIVATE_INPUT_BYTES } },
+			},
+		};
+	if (tool.name === "system_one_batch")
+		return {
+			...tool,
+			inputSchema: {
+				type: "object",
+				additionalProperties: false,
+				required: ["requestJson"],
+				properties: { requestJson: { type: "string", maxLength: MAX_BATCH_INPUT_BYTES } },
+			},
+		};
+	return tool;
+});

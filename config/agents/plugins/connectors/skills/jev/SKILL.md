@@ -62,10 +62,47 @@ For example, a synthetic request file can contain:
 
 Use exactly one of `--input-file` and `--input`. Keep private evidence out of
 inline arguments and shell history. Both private forms refuse invalid UTF-8,
-non-object JSON and input above 256 KiB before custody or Provider capability.
+non-object JSON and oversize input (256 KiB for `system_one`, 8 MiB for
+`system_one_batch`) before custody or Provider capability.
 Stdin must close within five seconds. The file route refuses symlinks, special
 files, wrong ownership and any mode other than `0600`. Private input is
 available on ordinary `run`, not write preview/apply.
+
+## Batch infer
+
+Send 1 to 500 independent requests through one Provider run with
+`system_one_batch` to pay key read and MCPorter startup once instead of per
+request:
+
+```sh
+"$CONNECTORS" run jev system_one_batch --input-file /absolute/private/batch.json
+cat /absolute/private/batch.json | "$CONNECTORS" run jev system_one_batch --input-file -
+```
+
+Pass a private JSON object `{"requests":[...]}` where every entry matches
+`system_one`'s exact schema (`requestKey`, versioned `model`, `state`,
+`questions`) with distinct `requestKey` values across the batch, at most
+256 KiB per request and 8 MiB total. Duplicate `requestKey` values inside one
+batch refuse before custody or state creation.
+
+The batch runs up to 4 requests concurrently, makes zero HTTP retries, and
+returns one envelope with `result.data.results` in input order plus
+`result.data.counts`. Each request keeps its own pre-transport reservation and
+one-use send claim in the same ledger as `system_one`:
+
+- Completed repeats return `outcome: "no-call"` (`noCall: true`,
+  `resultNotRetained: true`) without calling TypeSafe.
+- Blocked or unknown keys return `outcome: "refused"` without blocking other
+  requests in the batch.
+- An HTTP error, timeout or malformed reply marks only that request `unknown`
+  and never drops sibling answers; on `429` or `529`, unsent queued requests
+  wait out a bounded `Retry-After` cooldown and serialize without retrying the
+  failed request.
+- A run that exits with `DOMAIN_INFERENCE_UNKNOWN` still carries every verified
+  sibling answer in `result.data.results`; save those answers before inspecting
+  the unknown `runId` values with `connectors recover jev`.
+- A forced termination mid-batch leaves `answered` (completed), `sending`
+  (unknown, `.sent` claimed) and `reserved` (never started, no `.sent`) receipts.
 
 The JEV transport stages one private copy under Connectors state and uses
 MCPorter's file argument plus stdio. Payloads do not enter child-process
