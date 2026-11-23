@@ -7,7 +7,7 @@
 import path from "node:path";
 import type { ExecutionCapabilities } from "../../../bin/adapters/contract.ts";
 import { deliveredRepair } from "../../../bin/delivered-credential.ts";
-import { MCPORTER_REPAIR_ACTION } from "../../../bin/mcporter-custody.ts";
+import { MCPORTER_REPAIR_ACTION, readyForMcporter } from "../../../bin/mcporter-custody.ts";
 import { stagePrivateInput } from "../../../bin/private-input.ts";
 import { ownedDirectory, stateRoot } from "../../../bin/private-state.ts";
 import { planDispatcherRoute } from "../../../bin/provider-route.ts";
@@ -121,40 +121,15 @@ function spawnMcporter(mcporter: string, plan: ReturnType<typeof planDispatcherR
 }
 
 export function accountCaller(env: EnvironmentSource, skillsRoot: string, item: string, capabilities: ExecutionCapabilities): AccountCaller {
-	const checkReady = async (tool: string): Promise<{ ok: true; mcporter: string; basePlan: ReturnType<typeof planDispatcherRoute> } | Unsent> => {
-		let basePlan: ReturnType<typeof planDispatcherRoute>;
-		try {
-			basePlan = planDispatcherRoute(
-				["jev", "--provider", SERVER, "--", "call", tool, "--args", "{}", "--output", "json", "--timeout", CALL_TIMEOUT_MS],
-				skillsRoot,
-				safeEnvironment(env),
-				accountContext(item),
-			);
-		} catch {
-			return {
-				ok: false,
-				sent: false,
-				cause: "route-invalid",
-				repair: "Restore skills/jev/config/mcporter.json to the packaged account entry",
-			};
-		}
-		const unready = providerPreflight(env, item, capabilities);
-		if (unready) return { ok: false, sent: false, ...unready };
-		const mcporter = await capabilities.selectMcporter();
-		if (mcporter === null)
-			return {
-				ok: false,
-				sent: false,
-				cause: "mcporter-unselected",
-				repair: MCPORTER_REPAIR_ACTION,
-			};
-		return { ok: true, mcporter, basePlan };
-	};
-
 	const prepare: AccountCaller["prepare"] = async (tool, args) => {
-		const ready = await checkReady(tool);
+		const ready = await readyForMcporter(
+			() => planDispatcherRoute(["jev", "--provider", SERVER, "--", "call", tool, "--args", "{}", "--output", "json", "--timeout", CALL_TIMEOUT_MS], skillsRoot, safeEnvironment(env), accountContext(item)),
+			"Restore skills/jev/config/mcporter.json to the packaged account entry",
+			() => providerPreflight(env, item, capabilities),
+			capabilities,
+		);
 		if (!ready.ok) return ready;
-		let plan = ready.basePlan;
+		let plan = ready.plan;
 		const staged = tool === "system_one" ? stagePrivateInput(env, args) : null;
 		if (tool === "system_one" && staged === null) return { ok: false, sent: false, cause: "private-input-unavailable", repair: PRIVATE_INPUT_REPAIR };
 		if (staged) {

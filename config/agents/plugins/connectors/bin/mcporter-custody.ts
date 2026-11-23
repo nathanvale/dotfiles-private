@@ -6,6 +6,7 @@ import path from "node:path";
 import { MCPORTER_RELEASE, type ReleaseFailure, verifyAndExtractMcporterRelease, verifyInstalledMcporter } from "./mcporter-release.ts";
 import { PACKAGED_MCPORTER, PACKAGED_REPAIR, runningPluginRoot, selectPackagedMcporter, usesPackagedMcporter } from "./mcporter-packaged.ts";
 import { ownedDirectory, stateRoot } from "./private-state.ts";
+import type { ExecutionCapabilities } from "./adapters/contract.ts";
 import type { EnvironmentSource } from "./safe-environment.ts";
 
 // firstUse marks a first-use refusal with nothing selected: "retry" when the
@@ -378,4 +379,25 @@ export async function ensureMcporter(env: EnvironmentSource = process.env): Prom
 	if (!ownedDirectory(root).ok) return { ok: false, cause: "state-invalid", repair };
 	try { return await withSelectionLock(root, () => ensureLocked(root, env)); }
 	catch { return { ok: false, cause: "selection-lock-failed", repair: lockRecovery, uncertain: true }; }
+}
+
+// An account call's steps before MCPorter starts: plan the route, run the
+// Provider preflight, select MCPorter. A refusal here means nothing was sent.
+export async function readyForMcporter<Plan>(
+	planRoute: () => Plan,
+	routeRepair: string,
+	preflight: () => { cause: string; repair: string } | null,
+	capabilities: ExecutionCapabilities,
+): Promise<{ ok: true; plan: Plan; mcporter: string } | { ok: false; sent: false; cause: string; repair: string }> {
+	let plan: Plan;
+	try {
+		plan = planRoute();
+	} catch {
+		return { ok: false, sent: false, cause: "route-invalid", repair: routeRepair };
+	}
+	const unready = preflight();
+	if (unready) return { ok: false, sent: false, ...unready };
+	const mcporter = await capabilities.selectMcporter();
+	if (mcporter === null) return { ok: false, sent: false, cause: "mcporter-unselected", repair };
+	return { ok: true, plan, mcporter };
 }

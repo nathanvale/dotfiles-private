@@ -7,7 +7,7 @@
 // prepare() does everything before that and send() only starts MCPorter.
 import type { ExecutionCapabilities } from "../../../bin/adapters/contract.ts";
 import { deliveredRepair } from "../../../bin/delivered-credential.ts";
-import { MCPORTER_REPAIR_ACTION } from "../../../bin/mcporter-custody.ts";
+import { readyForMcporter } from "../../../bin/mcporter-custody.ts";
 import { planDispatcherRoute } from "../../../bin/provider-route.ts";
 import { type EnvironmentSource, INTERNAL_INVOCATION_CONTEXT_ENV, safeEnvironment } from "../../../bin/safe-environment.ts";
 import { ACCOUNT_SERVER } from "./catalogue.ts";
@@ -76,16 +76,14 @@ type Prepare = (mcporterArgs: readonly string[]) => Promise<{ ok: true; send(): 
 
 export function accountCaller(env: EnvironmentSource, skillsRoot: string, item: string, capabilities: ExecutionCapabilities): AccountCaller {
 	const prepareArgs: Prepare = async (mcporterArgs) => {
-		let plan: ReturnType<typeof planDispatcherRoute>;
-		try {
-			plan = planDispatcherRoute(["mermaid", "--provider", ACCOUNT_SERVER, "--", ...mcporterArgs, "--timeout", CALL_TIMEOUT_MS], skillsRoot, safeEnvironment(env), accountContext(item));
-		} catch {
-			return { ok: false, sent: false, cause: "route-invalid", repair: "Restore skills/mermaid/config/mcporter.json to the packaged account entry" };
-		}
-		const unready = providerPreflight(env, item, capabilities);
-		if (unready) return { ok: false, sent: false, ...unready };
-		const mcporter = await capabilities.selectMcporter();
-		if (mcporter === null) return { ok: false, sent: false, cause: "mcporter-unselected", repair: MCPORTER_REPAIR_ACTION };
+		const ready = await readyForMcporter(
+			() => planDispatcherRoute(["mermaid", "--provider", ACCOUNT_SERVER, "--", ...mcporterArgs, "--timeout", CALL_TIMEOUT_MS], skillsRoot, safeEnvironment(env), accountContext(item)),
+			"Restore skills/mermaid/config/mcporter.json to the packaged account entry",
+			() => providerPreflight(env, item, capabilities),
+			capabilities,
+		);
+		if (!ready.ok) return ready;
+		const { plan, mcporter } = ready;
 		return {
 			ok: true,
 			send() {
