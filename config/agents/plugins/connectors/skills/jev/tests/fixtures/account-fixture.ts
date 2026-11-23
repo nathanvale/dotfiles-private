@@ -23,7 +23,7 @@ export const SERVICE_TOKEN = "ops_fixture-jev-service-account-sentinel";
 export const PROVIDER_TOKEN = "fixture-jev-api-token-sentinel";
 // A test-owned 26-character item ID.
 export const ITEM_ID = "jevfixtureitem000000000001";
-const ENDPOINT_LEAF = path.join("skills", "jev", "scripts", "endpoint.ts");
+export const ENDPOINT_LEAF = path.join("skills", "jev", "scripts", "endpoint.ts");
 const FAKE_ENDPOINT = path.join(import.meta.dir, "endpoint-fake.ts");
 const ATLASSIAN_FIXTURES = path.resolve(import.meta.dir, "..", "..", "..", "atlassian", "tests", "fixtures");
 const FAKE_READER = path.join(ATLASSIAN_FIXTURES, "keychain-read-fake.ts");
@@ -40,7 +40,7 @@ function fixtureRequirements(): string {
 }
 
 // Fail closed: the copy must differ from source by exactly its declared shape.
-function verifiedCopy(): string {
+export function verifiedCopy(): string {
 	const copy = mkdtempSync(path.join(os.tmpdir(), "connectors-jev-account-plugin-"));
 	chmodSync(copy, 0o700);
 	cpSync(SHIPPED_ROOT, copy, { recursive: true, verbatimSymlinks: true });

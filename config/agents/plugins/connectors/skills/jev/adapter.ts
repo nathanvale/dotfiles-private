@@ -201,17 +201,20 @@ function runBatch(request: SchemaRequest, input: Readonly<Record<string, unknown
 		for (const entry of candidates) {
 			results[entry.index] = reconcileBatchItem(request.env, entry, providerItems.get(entry.input.requestKey));
 		}
-		const counts = countBatch(results);
-		if (sent.ok && counts.answered === 0 && counts.answeredNotRetained === 0 && counts.unknown === 0 && counts.notStarted === 0) {
-			return counts.refused === 0
-				? { kind: "success", data: { noCall: true, outcome: "no-call", results, counts } }
-				: { kind: "refused", refusal: { kind: "domain", connectorCause: batchRefusalCause(results), repair: REPAIR, data: { outcome: "refused", results, counts } } };
-		}
-		if (sent.ok && counts.answeredNotRetained === 0 && counts.unknown === 0 && counts.notStarted === 0 && counts.refused === 0) {
-			return { kind: "inference-completed", data: { outcome: "completed", results, counts } };
-		}
-		return { kind: "inference-unknown", data: { outcome: "unknown", results, counts }, repair: counts.answeredNotRetained > 0 ? LOST_ANSWER_REPAIR : REPAIR };
+		return batchExecuted(sent.ok, results);
 	});
+}
+function batchExecuted(sentOk: boolean, results: Record<string, unknown>[]): Executed {
+	const counts = countBatch(results);
+	if (sentOk && counts.answered === 0 && counts.answeredNotRetained === 0 && counts.unknown === 0 && counts.notStarted === 0) {
+		return counts.refused === 0
+			? { kind: "success", data: { noCall: true, outcome: "no-call", results, counts } }
+			: { kind: "refused", refusal: { kind: "domain", connectorCause: batchRefusalCause(results), repair: REPAIR, data: { outcome: "refused", results, counts } } };
+	}
+	if (sentOk && counts.answeredNotRetained === 0 && counts.unknown === 0 && counts.notStarted === 0 && counts.refused === 0) {
+		return { kind: "inference-completed", data: { outcome: "completed", results, counts } };
+	}
+	return { kind: "inference-unknown", data: { outcome: "unknown", results, counts }, repair: counts.answeredNotRetained > 0 ? LOST_ANSWER_REPAIR : REPAIR };
 }
 function run(request: SchemaRequest, operation: string, input: Readonly<Record<string, unknown>>): Prepared {
 	if (!TOOLS.some((name) => name === operation)) return refused("operation-unknown", "operation-not-allowed", "Use list_models, system_one or system_one_batch");

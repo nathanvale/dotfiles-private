@@ -401,7 +401,7 @@ test("JEV provider drains and returns partial rows before the batch deadline wit
 test("JEV provider starts nothing when the drain deadline has already passed after reservations", async () => {
 	await adapterFixture(async ({ env, machine }) => {
 		let calls = 0;
-		const fetcher = (async () => {
+		const fetcher = (async (_url: string | URL | Request, _init?: RequestInit) => {
 			calls += 1;
 			return Response.json(
 				{

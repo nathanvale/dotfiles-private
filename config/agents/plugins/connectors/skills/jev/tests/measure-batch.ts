@@ -3,17 +3,16 @@
 // real MCPorter and the compiled Provider against a fixed-delay fake endpoint.
 //
 // Usage: bun run config/agents/plugins/connectors/skills/jev/tests/measure-batch.ts [N] [delayMs]
-import { createHash } from "node:crypto";
-import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import type { AdapterRequest, ExecutionCapabilities } from "../../../bin/adapters/contract.ts";
 import { loadOneManifest } from "../../../bin/manifest.ts";
 import { ownedDirectory } from "../../../bin/private-state.ts";
 import { compileFrontDoor } from "../../../tests/compile-front-door.ts";
-import { FAKE_OP_LAUNCHER, KEYCHAIN_LEAF, REQUIREMENTS, SHIPPED_ROOT } from "../../atlassian/tests/fixtures/plugin-copy.ts";
+import { FAKE_OP_LAUNCHER, REQUIREMENTS } from "../../atlassian/tests/fixtures/plugin-copy.ts";
 import { jevAdapter } from "../adapter.ts";
-import { ITEM_ID, PROVIDER_TOKEN, SERVICE_TOKEN } from "./fixtures/account-fixture.ts";
+import { ENDPOINT_LEAF, ITEM_ID, PROVIDER_TOKEN, SERVICE_TOKEN, verifiedCopy } from "./fixtures/account-fixture.ts";
 
 const N = Math.max(1, Number(process.argv[2] ?? "8"));
 const DELAY_MS = Math.max(0, Number(process.argv[3] ?? "50"));
@@ -22,11 +21,6 @@ if (!realMcporter) {
 	console.error("mcporter is required on PATH to run measure-batch.ts");
 	process.exit(1);
 }
-
-const ENDPOINT_LEAF = path.join("skills", "jev", "scripts", "endpoint.ts");
-const FAKE_ENDPOINT = path.join(import.meta.dir, "fixtures", "endpoint-fake.ts");
-const FAKE_READER = path.resolve(import.meta.dir, "..", "..", "atlassian", "tests", "fixtures", "keychain-read-fake.ts");
-const sha256 = (bytes: string | Buffer) => createHash("sha256").update(bytes).digest("hex");
 
 function item(requestKey: string) {
 	return {
@@ -87,15 +81,11 @@ export const fetchApi = (async (input: string | URL | Request) => {
 `;
 }
 
+// Without loopback, swap the fixture's endpoint leaf for the in-process stub and rebuild.
 function buildCopy(useLoopback: boolean): string {
-	const copy = mkdtempSync(path.join(os.tmpdir(), "connectors-jev-measure-plugin-"));
-	chmodSync(copy, 0o700);
-	cpSync(SHIPPED_ROOT, copy, { recursive: true, verbatimSymlinks: true });
-	writeFileSync(path.join(copy, KEYCHAIN_LEAF), readFileSync(FAKE_READER));
-	writeFileSync(path.join(copy, ENDPOINT_LEAF), useLoopback ? readFileSync(FAKE_ENDPOINT) : inProcessDelayEndpointSource());
-	const manifest = JSON.parse(readFileSync(path.join(SHIPPED_ROOT, REQUIREMENTS), "utf8")) as { sources: { op: Record<string, unknown> } };
-	manifest.sources.op.binarySha256 = sha256(FAKE_OP_LAUNCHER);
-	writeFileSync(path.join(copy, REQUIREMENTS), `${JSON.stringify(manifest, null, "\t")}\n`);
+	const copy = verifiedCopy();
+	if (useLoopback) return copy;
+	writeFileSync(path.join(copy, ENDPOINT_LEAF), inProcessDelayEndpointSource());
 	compileFrontDoor(path.join(copy, "bin", "connectors.ts"), path.join(copy, "bin", "connectors"));
 	return copy;
 }
