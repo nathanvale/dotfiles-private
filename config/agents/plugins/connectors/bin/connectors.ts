@@ -27,7 +27,7 @@ import { downloadAndInstallMise, downloadAndInstallOp } from "./setup/download.t
 import { installPinnedUv, readValidatedUvSources } from "./setup/uv.ts";
 import { loginKeychain, storeServiceToken } from "./setup/keychain.ts";
 import { stateRoot } from "./private-state.ts";
-import { readPrivateInput } from "./private-input.ts";
+import { MAX_PRIVATE_INPUT_BYTES, readPrivateInput } from "./private-input.ts";
 import { observeEvidence } from "./evidence-state.ts";
 import { retainFixtureObservation, retainObservation } from "./evidence-record.ts";
 import { doctorFailureView, readProviderFailure } from "./diagnostic-record.ts";
@@ -1193,7 +1193,7 @@ function helpText(): string {
 		"  auth login <connector> [--select name=value ...] [--no-browser] [--reset]",
 		"                                                  Print the consent URL instead of opening a browser; clear the cached grant first",
 		"  run <connector> [--select name=value] <operation> [--input <json-object> | --input-file <path|->]",
- "                                                  Private input requires an adapter with staged transport: owned 0600 regular file or non-TTY stdin, at most 256 KiB",
+		"                                                  Private input requires an adapter with staged transport: owned 0600 regular file or non-TTY stdin, bounded per operation (256 KiB default)",
 		"                                                  Run one declared read or paid inference through MCPorter",
 		"  run <connector> [--select name=value] <write-operation> --input <json-object> --preview",
 		"                                                  Record a durable preview of one write; nothing is sent",
@@ -2330,26 +2330,43 @@ function privateInputProvenance(input: RunInput): Pick<AdapterCommand, "privateI
  if (input.kind !== "private") return {};
  return { privateInputSource: input.file === "-" ? "stdin" : "file" };
 }
-type RunCommand = { kind: "ready"; command: AdapterCommand } | { kind: "private-refused"; command: AdapterCommand };
+function privateInputLimit(id: string, operation: string): number {
+	try {
+		const manifest = loadOneManifest(skillsRoot(), id, ADAPTER_IDS);
+		const adapter = manifest.adapter === null ? undefined : ADAPTERS[manifest.adapter];
+		if (adapter?.privateInput === "staged" && adapter.privateInputMaxBytes) return adapter.privateInputMaxBytes(operation);
+	} catch {
+		// Manifest validation reports any defect through the normal adapter path.
+	}
+	return MAX_PRIVATE_INPUT_BYTES;
+}
+function privateInputBoundLabel(maxBytes: number): string {
+	return maxBytes >= 1024 * 1024 && maxBytes % (1024 * 1024) === 0 ? `${maxBytes / (1024 * 1024)} MiB` : `${Math.round(maxBytes / 1024)} KiB`;
+}
+type RunCommand = { kind: "ready"; command: AdapterCommand } | { kind: "private-refused"; command: AdapterCommand; maxBytes: number };
 async function parseRunArgs(args: readonly string[]): Promise<RunCommand | null> {
- const [id, ...rest] = args; const given = new Map<string, string>();
- const at = consumeSelections(rest, given); const operation = at === null ? undefined : rest[at];
- if (!id || at === null || !operation || operation.startsWith("-")) return null;
- const options = parseRunOptions(rest.slice(at + 1)); if (options === null) return null;
- const input = options.input.kind === "inline" ? options.input.value : options.input.kind === "private" ? parseInputObject((await readPrivateInput(options.input.file)) ?? undefined) : null;
- const phase = options.phase;
- const command: AdapterCommand = phase === null
-  ? { commandIdentity: "connectors.run", id, given, action: { kind: "run", operation, input }, ...privateInputProvenance(options.input) }
-  : { commandIdentity: phase.kind === "preview" ? "connectors.run.preview" : "connectors.run.apply", id, given, action: { kind: "write", operation, input, phase } };
- return { kind: options.input.kind === "private" && input === null ? "private-refused" : "ready", command };
+	const [id, ...rest] = args;
+	const given = new Map<string, string>();
+	const at = consumeSelections(rest, given);
+	const operation = at === null ? undefined : rest[at];
+	if (!id || at === null || !operation || operation.startsWith("-")) return null;
+	const options = parseRunOptions(rest.slice(at + 1));
+	if (options === null) return null;
+	const maxBytes = options.input.kind === "private" ? privateInputLimit(id, operation) : MAX_PRIVATE_INPUT_BYTES;
+	const input = options.input.kind === "inline" ? options.input.value : options.input.kind === "private" ? parseInputObject((await readPrivateInput(options.input.file, maxBytes)) ?? undefined) : null;
+	const phase = options.phase;
+	const command: AdapterCommand = phase === null
+		? { commandIdentity: "connectors.run", id, given, action: { kind: "run", operation, input }, ...privateInputProvenance(options.input) }
+		: { commandIdentity: phase.kind === "preview" ? "connectors.run.preview" : "connectors.run.apply", id, given, action: { kind: "write", operation, input, phase } };
+	return options.input.kind === "private" && input === null ? { kind: "private-refused", command, maxBytes } : { kind: "ready", command };
 }
 async function handleRun(args: readonly string[]): Promise<void> {
- const parsed = await parseRunArgs(args);
- if (parsed?.kind === "private-refused") {
-  emitAdapterRefusal(parsed.command, { kind: "schema", connectorCause: "private-input-invalid", repair: "Use one owned 0600 regular UTF-8 JSON object file, or --input-file - with closed non-TTY stdin; at most 256 KiB within 5 seconds" });
-  return;
- }
- await handleAdapterCommand(parsed?.command ?? null, RUN_USAGE, "connectors.run");
+	const parsed = await parseRunArgs(args);
+	if (parsed?.kind === "private-refused") {
+		emitAdapterRefusal(parsed.command, { kind: "schema", connectorCause: "private-input-invalid", repair: `Use one owned 0600 regular UTF-8 JSON object file, or --input-file - with closed non-TTY stdin; at most ${privateInputBoundLabel(parsed.maxBytes)} within 5 seconds` });
+		return;
+	}
+	await handleAdapterCommand(parsed?.command ?? null, RUN_USAGE, "connectors.run");
 }
 
 const RECOVERY_IDENTITY: Readonly<Record<Recovery["kind"], AdapterCommandIdentity>> = { inspect: "connectors.recover", adjudicate: "connectors.recover.adjudicate", unlock: "connectors.recover.unlock" };
@@ -2393,7 +2410,8 @@ function emitAdapterEnvelope(command: { readonly commandIdentity: string }, caus
 function emitAdapterRefusal(command: AdapterCommand, refusal: AdapterRefusal, local: readonly LocalEffect[] = []): void {
 	const completed = [...completedSelectionEffects(), ...local];
 	const causeCode = completed.length > 0 ? "DOMAIN_ADAPTER_REFUSED_AFTER_SELECTION" : REFUSAL_CAUSE[refusal.kind];
-	emitAdapterEnvelope(command, causeCode, `${PROGRAM}: ${command.id} refused the request (${refusal.connectorCause})`, { connector: command.id, connectorCause: refusal.connectorCause }, refusal.repair, { completed, uncertain: [] });
+	const payload = refusal.data ? { ...refusal.data, connector: command.id, connectorCause: refusal.connectorCause } : { connector: command.id, connectorCause: refusal.connectorCause };
+	emitAdapterEnvelope(command, causeCode, `${PROGRAM}: ${command.id} refused the request (${refusal.connectorCause})`, payload, refusal.repair, { completed, uncertain: [] });
 }
 
 function loadAdapterManifest(command: AdapterCommand): ConnectorManifest | null {
