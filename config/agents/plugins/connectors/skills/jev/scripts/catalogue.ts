@@ -38,7 +38,14 @@ export interface BatchInferenceInput {
 }
 export const MAX_BATCH_INPUT_BYTES = MAX_BATCH_PRIVATE_INPUT_BYTES;
 const MAX_BATCH_REQUESTS = 500;
-export const BATCH_CONCURRENCY = 4;
+export const MAX_COOLDOWN_MS = 10_000;
+export const BATCH_RETURN_MARGIN_MS = 5_000;
+const BATCH_OVERHEAD_MS = 30_000;
+export function batchTimeoutMs(count: number, httpTimeoutMs: number): number {
+	const safeCount = Math.max(1, Math.min(MAX_BATCH_REQUESTS, count));
+	const safeHttp = Number.isFinite(httpTimeoutMs) && httpTimeoutMs > 0 ? httpTimeoutMs : 30_000;
+	return Math.max(60_000, safeCount * (safeHttp + MAX_COOLDOWN_MS) + BATCH_OVERHEAD_MS);
+}
 export const TOOLS = ["list_models", "system_one", "system_one_batch"] as const;
 const MAX_BODY_BYTES = MAX_PRIVATE_INPUT_BYTES;
 export const record = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);

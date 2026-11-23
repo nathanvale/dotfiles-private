@@ -83,6 +83,7 @@ export interface Envelope {
 		causeCode: string;
 		exitCode: number;
 		repairAction: string | null;
+		nextAction: string | null;
 		transactionState: string;
 		data: Record<string, unknown> | null;
 		effects: { completed: string[]; uncertain: string[] };

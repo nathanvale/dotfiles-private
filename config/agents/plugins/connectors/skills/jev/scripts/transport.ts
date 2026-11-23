@@ -1,10 +1,9 @@
 // The JEV transport: one tools/call through the front door's
 // selected MCPorter to the account server, whose stdio command is this
-// adapter's Provider role. Before every call the Provider's --preflight runs
-// directly, because MCPorter flattens a stdio child's startup refusal; a
-// preflight refusal therefore keeps its closed cause and fixed repair, and
-// nothing was sent. Only after MCPorter starts may a request have left, so
-// prepare() does everything before that and send() only starts MCPorter.
+// adapter's Provider role. For single calls, the Provider's --preflight runs
+// directly because MCPorter flattens a stdio child's startup refusal; for
+// batches, the one serving Provider reads the key once and returns a closed
+// custody-refused payload before any ledger reservation if custody fails.
 import path from "node:path";
 import type { ExecutionCapabilities } from "../../../bin/adapters/contract.ts";
 import { deliveredRepair } from "../../../bin/delivered-credential.ts";
@@ -13,20 +12,28 @@ import { stagePrivateInput } from "../../../bin/private-input.ts";
 import { ownedDirectory, stateRoot } from "../../../bin/private-state.ts";
 import { planDispatcherRoute } from "../../../bin/provider-route.ts";
 import { type EnvironmentSource, INTERNAL_INVOCATION_CONTEXT_ENV, safeEnvironment } from "../../../bin/safe-environment.ts";
-import { BATCH_CONCURRENCY, type BatchInferenceInput, MAX_BATCH_INPUT_BYTES, record } from "./catalogue.ts";
+import { type BatchInferenceInput, batchTimeoutMs, MAX_BATCH_INPUT_BYTES, record } from "./catalogue.ts";
 import { accountContext, itemHandoff, OP_SETUP_REPAIR, SERVICE_TOKEN_HANDOFF } from "./custody/index.ts";
+import { HTTP_TIMEOUT_MS } from "./endpoint.ts";
 
 const SERVER = "jev";
 const CALL_TIMEOUT_MS = "60000";
-const MAX_BATCH_TIMEOUT_MS = 1_800_000;
-const PER_WAVE_TIMEOUT_MS = 30_000;
 const PROVIDER_FAILURE = /^jev-provider:error:([a-z-]+):/m;
 const CUSTODY_REPAIR = "JEV custody could not produce the credential; run connectors auth check jev";
 const PRIVATE_INPUT_REPAIR = "Restore private Connectors input staging, then submit the same intended request";
+const CUSTODY_FAILURES = new Set([
+	"op-unavailable",
+	"service-token-missing",
+	"service-token-unavailable",
+	"item-missing",
+	"credential-unavailable",
+	"credential-invalid",
+	"credential-not-delivered",
+	"receiver-invalid",
+]);
 
-function batchTimeoutMs(count: number): string {
-	const waves = Math.ceil(Math.max(1, count) / BATCH_CONCURRENCY);
-	return String(Math.min(MAX_BATCH_TIMEOUT_MS, Math.max(60_000, waves * PER_WAVE_TIMEOUT_MS + PER_WAVE_TIMEOUT_MS)));
+export function isCustodyFailure(value: unknown): value is string {
+	return typeof value === "string" && CUSTODY_FAILURES.has(value);
 }
 
 // unsent: refused or failed before MCPorter started, so nothing left.
@@ -42,7 +49,7 @@ export type CallResult =
 export type Unsent = Extract<CallResult, { sent: false }>;
 export type SentResult = Exclude<CallResult, Unsent>;
 
-function preflightRepair(code: string, item: string): string {
+export function preflightRepair(code: string, item: string): string {
 	const delivered = deliveredRepair(code, "JEV", "jev", item);
 	if (delivered !== null) return delivered;
 	switch (code) {
@@ -180,10 +187,32 @@ export function accountCaller(env: EnvironmentSource, skillsRoot: string, item: 
 	};
 
 	const prepareBatch: AccountCaller["prepareBatch"] = async () => {
-		const ready = await checkReady("system_one_batch");
-		if (!ready.ok) return ready;
+		try {
+			planDispatcherRoute(
+				["jev", "--provider", SERVER, "--", "call", "system_one_batch", "--args", "{}", "--output", "json", "--timeout", CALL_TIMEOUT_MS],
+				skillsRoot,
+				safeEnvironment(env),
+				accountContext(item),
+			);
+		} catch {
+			return {
+				ok: false,
+				sent: false,
+				cause: "route-invalid",
+				repair: "Restore skills/jev/config/mcporter.json to the packaged account entry",
+			};
+		}
 		if (!ownedDirectory(path.join(stateRoot(env), "connectors", "private-input")).ok) {
 			return { ok: false, sent: false, cause: "private-input-unavailable", repair: PRIVATE_INPUT_REPAIR };
+		}
+		const mcporter = await capabilities.selectMcporter();
+		if (mcporter === null) {
+			return {
+				ok: false,
+				sent: false,
+				cause: "mcporter-unselected",
+				repair: MCPORTER_REPAIR_ACTION,
+			};
 		}
 		return {
 			ok: true,
@@ -193,7 +222,7 @@ export function accountCaller(env: EnvironmentSource, skillsRoot: string, item: 
 				let plan: ReturnType<typeof planDispatcherRoute>;
 				try {
 					plan = planDispatcherRoute(
-						["jev", "--provider", SERVER, "--", "call", "system_one_batch", `requestJson=@${staged.file}`, "--no-coerce", "--output", "json", "--timeout", batchTimeoutMs(args.requests.length)],
+						["jev", "--provider", SERVER, "--", "call", "system_one_batch", `requestJson=@${staged.file}`, "--no-coerce", "--output", "json", "--timeout", String(batchTimeoutMs(args.requests.length, HTTP_TIMEOUT_MS))],
 						skillsRoot,
 						safeEnvironment(env),
 						accountContext(item),
@@ -204,7 +233,7 @@ export function accountCaller(env: EnvironmentSource, skillsRoot: string, item: 
 					return { ok: false, sent: false, cause: "route-invalid", repair: "Restore the packaged JEV registry" };
 				}
 				try {
-					return spawnMcporter(ready.mcporter, plan);
+					return spawnMcporter(mcporter, plan);
 				} finally {
 					staged.dispose();
 				}

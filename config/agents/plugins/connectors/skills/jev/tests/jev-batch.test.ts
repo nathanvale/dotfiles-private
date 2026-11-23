@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { expect, test } from "bun:test";
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { record } from "../scripts/catalogue.ts";
 import { runId } from "../scripts/ledger.ts";
@@ -200,8 +200,8 @@ qualifiedTest("JEV batch completes all requests in one Provider run with ordered
 		]);
 		expect(requests).toHaveLength(3);
 		expect(requests.every((req) => req.authorized && req.route === "/v1/systemone")).toBe(true);
-		// Preflight + one Provider startup = 2 op reads total, not 2*N = 6.
-		expect(machine.lines("op-calls.jsonl")).toHaveLength(2);
+		// One serving Provider startup serves readiness and execution = 1 op read total, not 2*N = 6.
+		expect(machine.lines("op-calls.jsonl")).toHaveLength(1);
 		const stagedDir = path.join(machine.state, "connectors/private-input");
 		expect(readdirSync(stagedDir)).toEqual([]);
 		const ledgerDir = path.join(machine.state, "connectors/jev/inferences");
@@ -468,28 +468,71 @@ qualifiedTest("JEV killed batch leaves receipts distinguishing completed, unknow
 	});
 }, 30000);
 
-qualifiedTest("JEV batch amortizes per-request startup overhead compared to N single runs", async () => {
-	await batchFixture(async ({ run, setHandler, writeBatchFile }) => {
+qualifiedTest("JEV batch custody failure refuses with closed cause after one key read and creates no receipts", async () => {
+	await batchFixture(async ({ run, requests, machine, writeBatchFile }) => {
+		rmSync(path.join(machine.root, "items", `${ITEM_ID}.json`));
+		const file = writeBatchFile({ requests: [item("custody-0"), item("custody-1")] });
+		const result = await run(["run", "jev", "system_one_batch", "--input-file", file]);
+		expect(result.exitCode).toBe(3);
+		expect(result.data?.connectorCause).toBe("item-missing");
+		expect(result.repairAction).toContain(ITEM_ID);
+		expect(machine.lines("op-calls.jsonl")).toHaveLength(1);
+		expect(requests).toHaveLength(0);
+		expect(existsSync(path.join(machine.state, "connectors/jev/inferences"))).toBe(false);
+	});
+}, 30000);
+
+qualifiedTest("JEV batch measures N single runs against one batch of N at concurrency 1 and 4 with fixed delay", async () => {
+	await batchFixture(async ({ run, setHandler, machine, writeBatchFile }) => {
+		const delayMs = 50;
 		setHandler(async () => {
-			await Bun.sleep(50);
+			await Bun.sleep(delayMs);
 			return Response.json(answerFor("apple"), { headers: { "x-typesafe-request-id": "fixture-timed" } });
 		});
 		// Warm MCPorter bootstrap once before measuring.
 		expect((await run(["run", "jev", "list_models"])).causeCode).toBe("SUCCESS_BOOTSTRAPPED");
 
-		const n = 6;
+		const n = 8;
+		const opBeforeSingle = machine.lines("op-calls.jsonl").length;
 		const singleStart = performance.now();
 		for (let i = 0; i < n; i += 1) {
 			const file = writeBatchFile(item(`timed-single-${i}`), `single-${i}.json`);
 			expect((await run(["run", "jev", "system_one", "--input-file", file])).causeCode).toBe("SUCCESS_INFERENCE_COMPLETED");
 		}
 		const singleElapsedMs = performance.now() - singleStart;
+		const singleOpReads = machine.lines("op-calls.jsonl").length - opBeforeSingle;
 
-		const batchFile = writeBatchFile({ requests: Array.from({ length: n }, (_, i) => item(`timed-batch-${i}`)) }, "batch-timed.json");
-		const batchStart = performance.now();
-		expect((await run(["run", "jev", "system_one_batch", "--input-file", batchFile])).causeCode).toBe("SUCCESS_INFERENCE_COMPLETED");
-		const batchElapsedMs = performance.now() - batchStart;
+		writeFileSync(path.join(machine.root, "jev-batch-concurrency"), "1");
+		const opBeforeSerial = machine.lines("op-calls.jsonl").length;
+		const serialFile = writeBatchFile({ requests: Array.from({ length: n }, (_, i) => item(`timed-batch1-${i}`)) }, "batch-serial.json");
+		const serialStart = performance.now();
+		expect((await run(["run", "jev", "system_one_batch", "--input-file", serialFile])).causeCode).toBe("SUCCESS_INFERENCE_COMPLETED");
+		const serialElapsedMs = performance.now() - serialStart;
+		const serialOpReads = machine.lines("op-calls.jsonl").length - opBeforeSerial;
 
-		expect(batchElapsedMs).toBeLessThan(singleElapsedMs);
+		writeFileSync(path.join(machine.root, "jev-batch-concurrency"), "4");
+		const opBeforeParallel = machine.lines("op-calls.jsonl").length;
+		const parallelFile = writeBatchFile({ requests: Array.from({ length: n }, (_, i) => item(`timed-batch4-${i}`)) }, "batch-parallel.json");
+		const parallelStart = performance.now();
+		expect((await run(["run", "jev", "system_one_batch", "--input-file", parallelFile])).causeCode).toBe("SUCCESS_INFERENCE_COMPLETED");
+		const parallelElapsedMs = performance.now() - parallelStart;
+		const parallelOpReads = machine.lines("op-calls.jsonl").length - opBeforeParallel;
+
+		console.info(
+			JSON.stringify({
+				measurement: "jev-batch-fake-endpoint",
+				n,
+				fakeDelayMs: delayMs,
+				single: { totalMs: Math.round(singleElapsedMs), perRequestMs: Math.round(singleElapsedMs / n), opReads: singleOpReads },
+				batchConcurrency1: { totalMs: Math.round(serialElapsedMs), perRequestMs: Math.round(serialElapsedMs / n), opReads: serialOpReads },
+				batchConcurrency4: { totalMs: Math.round(parallelElapsedMs), perRequestMs: Math.round(parallelElapsedMs / n), opReads: parallelOpReads },
+				notMeasured: ["real 1Password op read latency", "hosted TypeSafe API latency", "TLS/network overhead"],
+			}),
+		);
+
+		expect(serialOpReads).toBe(1);
+		expect(parallelOpReads).toBe(1);
+		expect(serialElapsedMs).toBeLessThan(singleElapsedMs);
+		expect(parallelElapsedMs).toBeLessThan(serialElapsedMs);
 	});
 }, 60000);

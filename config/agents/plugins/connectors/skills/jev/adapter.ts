@@ -8,9 +8,9 @@ import { MAX_PRIVATE_INPUT_BYTES } from "../../bin/private-input.ts";
 import type { EnvironmentSource } from "../../bin/safe-environment.ts";
 import { batchInferenceInput, hasDuplicateRequestKeys, type InferenceInput, inferenceInput, MAX_BATCH_INPUT_BYTES, operationInput, record, TOOLS, TOOL_SCHEMAS } from "./scripts/catalogue.ts";
 import { configureAccount, CREDENTIAL_VAULT, isItemId, ITEM_ID_REPAIR, registeredAccount } from "./scripts/custody/index.ts";
-import { payloadDigest, type Receipt, receipt, receipts, reserve, runId, validRunId } from "./scripts/ledger.ts";
+import { payloadDigest, receipt, receipts, reserve, runId, validRunId } from "./scripts/ledger.ts";
 import { runProvider } from "./scripts/provider.ts";
-import { accountCaller, providerPreflight } from "./scripts/transport.ts";
+import { accountCaller, isCustodyFailure, preflightRepair, providerPreflight } from "./scripts/transport.ts";
 const REPAIR = "Inspect connectors recover jev; uncertain paid inference is never replayed automatically or unlocked";
 function refused(kind: AdapterRefusal["kind"], connectorCause: string, repair = REPAIR, data?: Record<string, unknown>): Prepared {
 	return { kind: "refused", refusal: { kind, connectorCause, repair, ...(data ? { data } : {}) } };
@@ -88,25 +88,56 @@ function providerBatchMap(data: Record<string, unknown> | null): Map<string, Rec
 }
 function reconcileBatchItem(
 	env: EnvironmentSource,
-	entry: { index: number; input: InferenceInput; reservation: Receipt },
+	entry: { index: number; input: InferenceInput },
 	providerItem: Record<string, unknown> | undefined,
 ): Record<string, unknown> {
-	const id = entry.reservation.runId;
+	const id = runId(entry.input.requestKey);
+	if (providerItem?.outcome === "refused" && providerItem.cause === "ledger-reservation-refused") {
+		return (
+			classifyExisting(env, entry.input, entry.index) ?? {
+				index: entry.index,
+				requestKey: entry.input.requestKey,
+				runId: id,
+				outcome: "refused",
+				cause: "ledger-reservation-refused",
+			}
+		);
+	}
 	const current = receipt(env, id);
-	if (providerItem?.outcome === "answered" && current?.status === "answered") {
+	if (current?.status === "answered") {
+		if (providerItem?.outcome === "answered") {
+			return {
+				index: entry.index,
+				requestKey: entry.input.requestKey,
+				runId: id,
+				outcome: "answered",
+				model: providerItem.model,
+				answers: providerItem.answers,
+				usage: providerItem.usage,
+				requestId: providerItem.requestId ?? null,
+			};
+		}
 		return {
 			index: entry.index,
 			requestKey: entry.input.requestKey,
 			runId: id,
 			outcome: "answered",
-			model: providerItem.model,
-			answers: providerItem.answers,
-			usage: providerItem.usage,
-			requestId: providerItem.requestId ?? null,
+			model: current.model,
+			usage: current.usage,
+			requestId: current.requestId,
+			receipt: current,
+			resultNotRetained: true,
 		};
 	}
-	if (current?.status === "reserved") {
-		return { index: entry.index, requestKey: entry.input.requestKey, runId: id, outcome: "not-started", cause: "batch-interrupted", receipt: current };
+	if (current === null || current.status === "reserved") {
+		return {
+			index: entry.index,
+			requestKey: entry.input.requestKey,
+			runId: id,
+			outcome: "not-started",
+			cause: "batch-interrupted",
+			...(current ? { receipt: current } : {}),
+		};
 	}
 	return {
 		index: entry.index,
@@ -114,36 +145,9 @@ function reconcileBatchItem(
 		runId: id,
 		outcome: "unknown",
 		cause: "inference-outcome-unknown",
-		requestId: current?.requestId ?? null,
-		receipt: current ?? entry.reservation,
+		requestId: current.requestId,
+		receipt: current,
 	};
-}
-interface ReservedBatchEntry {
-	readonly index: number;
-	readonly input: InferenceInput;
-	readonly reservation: Receipt;
-}
-function reserveCandidates(
-	env: EnvironmentSource,
-	candidates: readonly { index: number; input: InferenceInput }[],
-	results: Record<string, unknown>[],
-): ReservedBatchEntry[] {
-	const reservedEntries: ReservedBatchEntry[] = [];
-	for (const candidate of candidates) {
-		const reserved = reserve(env, candidate.input);
-		if (reserved !== null) {
-			reservedEntries.push({ ...candidate, reservation: reserved });
-		} else {
-			results[candidate.index] = classifyExisting(env, candidate.input, candidate.index) ?? {
-				index: candidate.index,
-				requestKey: candidate.input.requestKey,
-				runId: runId(candidate.input.requestKey),
-				outcome: "refused",
-				cause: "ledger-reservation-refused",
-			};
-		}
-	}
-	return reservedEntries;
 }
 function runBatch(request: SchemaRequest, input: Readonly<Record<string, unknown>>): Prepared {
 	if (!batchInferenceInput(input)) {
@@ -173,20 +177,30 @@ function runBatch(request: SchemaRequest, input: Readonly<Record<string, unknown
 		const caller = accountCaller(request.env, request.skillsRoot, item, capabilities);
 		const ready = await caller.prepareBatch();
 		if (!ready.ok) return { kind: "refused", refusal: { kind: "domain", connectorCause: ready.cause, repair: ready.repair } };
-		const reservedEntries = reserveCandidates(request.env, candidates, results);
-		if (reservedEntries.length === 0) {
-			const counts = countBatch(results);
+		const sent = ready.send({ requests: candidates.map((entry) => entry.input) });
+		if (!sent.ok && !sent.sent) {
+			return { kind: "refused", refusal: { kind: "domain", connectorCause: sent.cause, repair: sent.repair } };
+		}
+		const data = sent.ok ? resultData(sent.data) : null;
+		if (
+			data?.outcome === "custody-refused" &&
+			isCustodyFailure(data.cause) &&
+			candidates.every((entry) => receipt(request.env, runId(entry.input.requestKey)) === null)
+		) {
+			return { kind: "refused", refusal: { kind: "domain", connectorCause: data.cause, repair: preflightRepair(data.cause, item) } };
+		}
+		const providerItems = providerBatchMap(data);
+		for (const entry of candidates) {
+			results[entry.index] = reconcileBatchItem(request.env, entry, providerItems.get(entry.input.requestKey));
+		}
+		const counts = countBatch(results);
+		if (sent.ok && counts.answered === 0 && counts.unknown === 0 && counts.notStarted === 0) {
 			return counts.refused === 0
 				? { kind: "success", data: { noCall: true, outcome: "no-call", results, counts } }
 				: { kind: "refused", refusal: { kind: "domain", connectorCause: batchRefusalCause(results), repair: REPAIR, data: { outcome: "refused", results, counts } } };
 		}
-		const sent = ready.send({ requests: reservedEntries.map((entry) => entry.input) });
-		const providerItems = sent.ok ? providerBatchMap(resultData(sent.data)) : new Map<string, Record<string, unknown>>();
-		for (const entry of reservedEntries) {
-			results[entry.index] = reconcileBatchItem(request.env, entry, providerItems.get(entry.input.requestKey));
-		}
-		const counts = countBatch(results);
-		if (counts.unknown === 0 && counts.notStarted === 0 && counts.refused === 0) {
+		const lostAnswers = results.some((entry) => entry.outcome === "answered" && entry.resultNotRetained === true);
+		if (sent.ok && !lostAnswers && counts.unknown === 0 && counts.notStarted === 0 && counts.refused === 0) {
 			return { kind: "inference-completed", data: { outcome: "completed", results, counts } };
 		}
 		return { kind: "inference-unknown", data: { outcome: "unknown", results, counts }, repair: REPAIR };
