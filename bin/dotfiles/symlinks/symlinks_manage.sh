@@ -79,6 +79,10 @@ common_symlinks=(
 	"${HOME}/.claude/CLAUDE.md|${DOTFILES}/config/agents/claude/CLAUDE.md"
 	"${HOME}/.claude/settings.json|${DOTFILES}/config/agents/claude/settings.json"
 	"${HOME}/.claude/hooks|${DOTFILES}/config/agents/claude/hooks"
+
+	# Herdr server in the GUI login session, so panes reach the login Keychain (both Macs)
+	"${HOME}/.local/bin/herdr-gui-server|${DOTFILES}/bin/system/herdr_gui_server.sh"
+	"${HOME}/Library/LaunchAgents/com.nathanvale.herdr-gui-server.plist|${DOTFILES}/config/launchd/com.nathanvale.herdr-gui-server.plist"
 )
 
 desktop_symlinks=(
