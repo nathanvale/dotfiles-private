@@ -125,6 +125,14 @@ function validateCatalogPresence(
 	}
 }
 
+const fullCommitSha = /^[0-9a-f]{40}$/;
+const connectorsGithubRepo = "nathanvale/connectors";
+const connectorsGitUrl = "git@github.com:nathanvale/connectors.git";
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+	return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 function isCodexLocalSource(source: unknown, pluginName: string): boolean {
 	return (
 		typeof source === "object" &&
@@ -136,12 +144,68 @@ function isCodexLocalSource(source: unknown, pluginName: string): boolean {
 	);
 }
 
+function isConnectorsClaudeSource(
+	source: unknown,
+): source is { source: "github"; repo: string; sha: string } {
+	return (
+		isPlainObject(source) &&
+		Object.keys(source).length === 3 &&
+		source.source === "github" &&
+		source.repo === connectorsGithubRepo &&
+		typeof source.sha === "string" &&
+		fullCommitSha.test(source.sha)
+	);
+}
+
+function isConnectorsCodexSource(
+	source: unknown,
+): source is { source: "url"; url: string; ref: string } {
+	return (
+		isPlainObject(source) &&
+		Object.keys(source).length === 3 &&
+		source.source === "url" &&
+		source.url === connectorsGitUrl &&
+		typeof source.ref === "string" &&
+		fullCommitSha.test(source.ref)
+	);
+}
+
+function validateConnectorsSources(
+	claude: LoadedMarketplace,
+	codex: LoadedMarketplace,
+	violations: string[],
+): void {
+	const claudeSource = claude.entries.get("connectors")?.source;
+	const codexSource = codex.entries.get("connectors")?.source;
+	const validClaude = isConnectorsClaudeSource(claudeSource);
+	const validCodex = isConnectorsCodexSource(codexSource);
+	if (!validClaude) {
+		violations.push(
+			`${claude.label}: plugin "connectors" source must be pinned github repo "${connectorsGithubRepo}"`,
+		);
+	}
+	if (!validCodex) {
+		violations.push(
+			`${codex.label}: plugin "connectors" source must be pinned git url "${connectorsGitUrl}"`,
+		);
+	}
+	if (validClaude && validCodex && claudeSource.sha !== codexSource.ref) {
+		violations.push(
+			`connectors: pinned commit mismatch: ${claude.label}=${JSON.stringify(claudeSource.sha)}, ${codex.label}=${JSON.stringify(codexSource.ref)}`,
+		);
+	}
+}
+
 function validateMarketplaceSources(
 	pluginName: string,
 	claude: LoadedMarketplace,
 	codex: LoadedMarketplace,
 	violations: string[],
 ): void {
+	if (pluginName === "connectors") {
+		validateConnectorsSources(claude, codex, violations);
+		return;
+	}
 	if (claude.entries.get(pluginName)?.source !== `./${pluginName}`) {
 		violations.push(`${claude.label}: plugin "${pluginName}" source must be "./${pluginName}"`);
 	}
@@ -347,6 +411,148 @@ test("a one-marketplace plugin names the counterpart entry and manifest to add",
 		expect(violations).toContain(
 			'config/agents/plugins/fixture/.codex-plugin/plugin.json: add this counterpart manifest for plugin "fixture"',
 		);
+	} finally {
+		rmSync(tempDir, { recursive: true, force: true });
+	}
+});
+
+test("remote marketplace sources are rejected for plugins other than connectors", () => {
+	const tempDir = mkdtempSync(path.join(os.tmpdir(), "plugin-marketplace-remote-scope-negative-"));
+	try {
+		mkdirSync(path.join(tempDir, ".claude-plugin"), { recursive: true });
+		mkdirSync(path.join(tempDir, ".agents", "plugins"), { recursive: true });
+		mkdirSync(path.join(tempDir, "fixture", ".claude-plugin"), { recursive: true });
+		mkdirSync(path.join(tempDir, "fixture", ".codex-plugin"), { recursive: true });
+		writeFileSync(
+			path.join(tempDir, claudeMarketplaceRelativePath),
+			JSON.stringify({
+				name: "personal",
+				plugins: [
+					{
+						name: "fixture",
+						version: "1.0.0",
+						source: {
+							source: "github",
+							repo: "nathanvale/fixture",
+							sha: "10163b77eb33bcea80242120b83a9714512f8ee6",
+						},
+					},
+				],
+			}),
+		);
+		writeFileSync(
+			path.join(tempDir, codexMarketplaceRelativePath),
+			JSON.stringify({
+				name: "personal",
+				plugins: [
+					{
+						name: "fixture",
+						version: "1.0.0",
+						source: {
+							source: "url",
+							url: "git@github.com:nathanvale/fixture.git",
+							ref: "10163b77eb33bcea80242120b83a9714512f8ee6",
+						},
+					},
+				],
+			}),
+		);
+		writeFileSync(
+			path.join(tempDir, "fixture", claudePluginManifestRelativePath),
+			JSON.stringify({ name: "fixture", version: "1.0.0" }),
+		);
+		writeFileSync(
+			path.join(tempDir, "fixture", codexPluginManifestRelativePath),
+			JSON.stringify({ name: "fixture", version: "1.0.0" }),
+		);
+
+		expect(pluginMarketplaceViolations(tempDir)).toEqual([
+			'config/agents/plugins/.claude-plugin/marketplace.json: plugin "fixture" source must be "./fixture"',
+			'config/agents/plugins/.agents/plugins/marketplace.json: plugin "fixture" source must be local path "./fixture"',
+		]);
+	} finally {
+		rmSync(tempDir, { recursive: true, force: true });
+	}
+});
+
+test("connectors remote sources reject unpinned or mismatched commits", () => {
+	const tempDir = mkdtempSync(path.join(os.tmpdir(), "plugin-marketplace-connectors-negative-"));
+	try {
+		mkdirSync(path.join(tempDir, ".claude-plugin"), { recursive: true });
+		mkdirSync(path.join(tempDir, ".agents", "plugins"), { recursive: true });
+		mkdirSync(path.join(tempDir, "connectors", ".claude-plugin"), { recursive: true });
+		mkdirSync(path.join(tempDir, "connectors", ".codex-plugin"), { recursive: true });
+		writeFileSync(
+			path.join(tempDir, "connectors", claudePluginManifestRelativePath),
+			JSON.stringify({ name: "connectors", version: "0.9.2" }),
+		);
+		writeFileSync(
+			path.join(tempDir, "connectors", codexPluginManifestRelativePath),
+			JSON.stringify({ name: "connectors", version: "0.9.2" }),
+		);
+
+		// Mismatched pinned commits across Claude and Codex catalogues.
+		writeFileSync(
+			path.join(tempDir, claudeMarketplaceRelativePath),
+			JSON.stringify({
+				name: "personal",
+				plugins: [
+					{
+						name: "connectors",
+						version: "0.9.2",
+						source: {
+							source: "github",
+							repo: "nathanvale/connectors",
+							sha: "10163b77eb33bcea80242120b83a9714512f8ee6",
+						},
+					},
+				],
+			}),
+		);
+		writeFileSync(
+			path.join(tempDir, codexMarketplaceRelativePath),
+			JSON.stringify({
+				name: "personal",
+				plugins: [
+					{
+						name: "connectors",
+						version: "0.9.2",
+						source: {
+							source: "url",
+							url: "git@github.com:nathanvale/connectors.git",
+							ref: "20163b77eb33bcea80242120b83a9714512f8ee6",
+						},
+					},
+				],
+			}),
+		);
+
+		expect(pluginMarketplaceViolations(tempDir)).toEqual([
+			'connectors: pinned commit mismatch: config/agents/plugins/.claude-plugin/marketplace.json="10163b77eb33bcea80242120b83a9714512f8ee6", config/agents/plugins/.agents/plugins/marketplace.json="20163b77eb33bcea80242120b83a9714512f8ee6"',
+		]);
+
+		// Unpinned branch ref is rejected.
+		writeFileSync(
+			path.join(tempDir, codexMarketplaceRelativePath),
+			JSON.stringify({
+				name: "personal",
+				plugins: [
+					{
+						name: "connectors",
+						version: "0.9.2",
+						source: {
+							source: "url",
+							url: "git@github.com:nathanvale/connectors.git",
+							ref: "main",
+						},
+					},
+				],
+			}),
+		);
+
+		expect(pluginMarketplaceViolations(tempDir)).toEqual([
+			'config/agents/plugins/.agents/plugins/marketplace.json: plugin "connectors" source must be pinned git url "git@github.com:nathanvale/connectors.git"',
+		]);
 	} finally {
 		rmSync(tempDir, { recursive: true, force: true });
 	}
