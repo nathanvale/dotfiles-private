@@ -412,4 +412,4 @@ run = 'layout floating'
 inherit-env-vars = true
 
 [exec.env-vars]
-PATH = '/opt/homebrew/bin:/opt/homebrew/sbin:${HOME}/code/dotfiles/bin/aerospace:${HOME}/code/dotfiles/bin/tmux:${HOME}/code/dotfiles/bin/vault:${HOME}/code/dotfiles/bin/utils:${PATH}'
+PATH = '/opt/homebrew/bin:/opt/homebrew/sbin:${HOME}/code/dotfiles/bin/aerospace:${HOME}/code/dotfiles/bin/tmux:${HOME}/code/dotfiles/bin/utils:${PATH}'

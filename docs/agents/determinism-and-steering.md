@@ -27,8 +27,8 @@ fate and the destination file for each: a Clause that must reach both
 Harnesses goes in the Instruction Core, `config/agents/global.md`; a Rule
 File reaches Claude Code only.
 
-Reinstating counts: a Clause parked in `rules-archived/` is a sorting decision
-deferred, not settled.
+Reinstating counts: a Clause parked in `rules-archived/` (archived to branch
+`archive/librarian-2026-11-25`) is a sorting decision deferred, not settled.
 
 ## Why steering decays
 

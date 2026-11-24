@@ -51,6 +51,9 @@ describe("route plan (in-process)", () => {
 			expect(() => planDispatcherRoute(argv, SKILLS_ROOT, env, "context", { ...admission, file: link })).toThrow("not admitted");
 			const ordinary = ["probe-skill", "--select", "selection=example", "--", "call", "probe", `requestJson=@${staged.file}`];
 			expect(() => planDispatcherRoute(ordinary, FIXTURES, env, "context", admission)).toThrow("not admitted");
+			const batchArgv = ["jev", "--", "call", "system_one_batch", `requestJson=@${staged.file}`, "--no-coerce"];
+			expect(planDispatcherRoute(batchArgv, SKILLS_ROOT, env, "context", { ...admission, maxBytes: 8 * 1024 * 1024 }).argv).toContain(`requestJson=@${staged.file}`);
+			expect(() => planDispatcherRoute(batchArgv, SKILLS_ROOT, env, "context", { ...admission, maxBytes: 8 * 1024 * 1024 + 1 })).toThrow("not admitted");
 		} finally { staged.dispose(); }
 	});
 	test("composes the explicit config, verb, target, and disabled OAuth", () => {

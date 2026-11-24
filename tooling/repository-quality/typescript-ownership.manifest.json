@@ -2,22 +2,6 @@
   "version": 1,
   "entries": [
     {
-      "path": "config/agents/evaluation/src/grade.ts",
-      "owner": "named-command",
-      "qualification": "separate-qualification",
-      "qualification_name": "evaluation-grade-test",
-      "command": "bun test config/agents/evaluation/tests/grade.test.ts",
-      "source": "config/agents/evaluation/README.md:93"
-    },
-    {
-      "path": "config/agents/evaluation/tests/grade.test.ts",
-      "owner": "named-command",
-      "qualification": "separate-qualification",
-      "qualification_name": "evaluation-grade-test",
-      "command": "bun test config/agents/evaluation/tests/grade.test.ts",
-      "source": "config/agents/evaluation/README.md:93"
-    },
-    {
       "path": "config/agents/plugins/personal/library/ci-testbed/scripts/ci-repro.ts",
       "owner": "unverified-runtime",
       "qualification": "separate-qualification",

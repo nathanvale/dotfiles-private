@@ -148,18 +148,19 @@ async function fixture(
 	}
 }
 const infer = (input: unknown = INPUT) => ["run", "jev", "system_one", "--input", JSON.stringify(input)];
-test("JEV declares exactly two owned tools without acquiring capability", async () => {
+test("JEV declares exactly three owned tools without acquiring capability", async () => {
 	expect(API_ORIGIN).toBe("https://api.typesafe.ai");
 	await fixture(async ({ run, requests }) => {
 		const schema = await run(["schema", "jev"]);
 		expect(Array.isArray(schema.data?.tools) ? schema.data.tools.map((tool) => (record(tool) ? tool.name : null)) : null).toEqual([
 			"list_models",
 			"system_one",
+			"system_one_batch",
 		]);
 		expect(schema.data?.schemaSource).toBe("packaged-declaration");
 		const config = JSON.parse(readFileSync(path.join(import.meta.dir, "../config/mcporter.json"), "utf8"));
 		expect(config.imports).toEqual([]);
-		expect(config.mcpServers.jev.allowedTools).toEqual(["list_models", "system_one"]);
+		expect(config.mcpServers.jev.allowedTools).toEqual(["list_models", "system_one", "system_one_batch"]);
 		expect(requests).toHaveLength(0);
 	}, false);
 }, 30000);

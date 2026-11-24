@@ -43,7 +43,7 @@ Status labels in the tables are deliberately narrow:
 
 ## Top-level commands
 
-These 39 executable files are exposed as `TOP` through the managed `HOME/bin`
+These 38 executable files are exposed as `TOP` through the managed `HOME/bin`
 directory. The command column shows the basename after activation; the direct
 path remains valid when a caller has not activated the managed tree.
 
@@ -85,7 +85,6 @@ path remains valid when a caller has not activated the managed tree.
 | unqualified | `bin/test-plugin-without-symlink.sh` | `bin/test-plugin-without-symlink.sh <setup\|restore\|status>` | Source: self. It is a manual, effectful test with hard-coded machine paths; current tracked caller and covering route are unverified. |
 | public | `bin/tode-diff` | `tode-diff BEFORE AFTER` | Source: self. Owner doc: `docs/dev-shortcuts.md:52`; covering route is `git difftool` through Herdr. |
 | unqualified | `bin/trimmy` | `trimmy [arguments]` | Source: `/Applications/Trimmy.app/Contents/Helpers/TrimmyCLI` through the wrapper. Current tracked caller and dedicated covering test are unverified. |
-| public | `bin/vault` | `vault <subcommand>` | Source owner: `apps/vault` through the wrapper. Owner doc: `VAULT_SYSTEM.md:18`; route: `config/tmuxinator/fullstack.yml:35`. |
 | public | `bin/with-one-password-token` | `with-one-password-token <check\|op\|inject\|inject-stdin> ...` | Source: self. Owner docs: `.claude/skills/dotfiles/references/sensitive-material-access.md:51` and `config/agents/plugins/personal/library/one-password/SKILL.md`; covering command: `bin/test/with-one-password-token-test.sh`. |
 | unqualified | `bin/worktree-recency` | `worktree-recency` | Source: self. It emits Git worktree recency rows; current tracked caller and dedicated covering test are unverified. |
 
@@ -104,6 +103,7 @@ class says so, or through the owner that names them.
 | unqualified | `bin/env/sync-docker-mcp` | `sync-docker-mcp [--dry-run\|--setup\|--filter PATTERN]` | `ENV` | Source: self help. It is available as `HOME/bin/env/sync-docker-mcp` in interactive zsh; current tracked caller and covering test are unverified. |
 | unqualified | `bin/system/fonts/nerd_fonts_manage.sh` | `bash bin/system/fonts/nerd_fonts_manage.sh [--add\|--remove]` | `DIRECT` | Source: self plus `bin/colour_log.sh`. No external caller or dedicated covering test is verified. |
 | unqualified | `bin/system/iterm/iterm_preferences_manage.sh` | `bash bin/system/iterm/iterm_preferences_manage.sh [--export\|--import\|--delete]` | `DIRECT` | Source: self plus the intended `colour_log.sh` helper. No external caller or dedicated covering test is verified. |
+| public | `bin/system/herdr_gui_server.sh` | `~/.local/bin/herdr-gui-server`, started by launchd in the GUI session | `LOCAL` | Source: self. Owner route: `config/launchd/com.nathanvale.herdr-gui-server.plist`; common symlink route in `bin/dotfiles/symlinks/symlinks_manage.sh`; covering command: `bin/test/herdr-gui-server-test.sh`. |
 | public | `bin/system/lm-studio-ensure.sh` | `~/.local/bin/lm-studio-ensure.sh` or the explicit repository path | `LOCAL` | Source: self. Server symlink route: `bin/dotfiles/symlinks/symlinks_manage.sh:92-95`; covering command: `bin/test/lm-studio-ensure-test.sh`. |
 | public | `bin/system/raycast_restart_if_bloated.sh` | launchd invokes the explicit repository path | `DIRECT` | Source: self. Owner route: `config/launchd/com.nathanvale.raycast-restart.plist:10`; no dedicated test is recorded. |
 
@@ -157,6 +157,7 @@ invocation map and describes the process and qualification boundaries.
 | test | `bin/test/generic-credential-consumer-test.sh` | credential-consumer ownership and `bin/with-one-password-token` | Test source: this file. Run: `bin/test/generic-credential-consumer-test.sh`. |
 | test | `bin/test/ghh-test.sh` | `bin/ghh` | Test source: this file. Run: `bin/test/ghh-test.sh`. |
 | test | `bin/test/git-effective-behavior-test.sh` | `.gitconfig` and Git process behavior | Test source: this file. Run: `bin/test/git-effective-behavior-test.sh`. |
+| test | `bin/test/herdr-gui-server-test.sh` | `bin/system/herdr_gui_server.sh`, `config/launchd/com.nathanvale.herdr-gui-server.plist` | Test source: this file. Run: `bin/test/herdr-gui-server-test.sh`. Stubs launchctl and herdr; the Keychain outcome needs a real launchd job. |
 | test | `bin/test/lm-studio-ensure-test.sh` | `bin/system/lm-studio-ensure.sh` | Test source: this file. Run: `bin/test/lm-studio-ensure-test.sh`. The direct command is also listed in `bin/test/README.md`. |
 | test | `bin/test/setup-completion-test.sh` | `setup input and truthful completion` | Test source: this file. Run: `bin/test/setup-completion-test.sh`. |
 | test | `bin/test/setup-state-recovery-test.sh` | `setup locking, state validation and interruption` | Test source: this file. Run: `bin/test/setup-state-recovery-test.sh`. |

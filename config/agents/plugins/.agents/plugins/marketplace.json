@@ -37,8 +37,9 @@
       "name": "connectors",
       "version": "0.9.2",
       "source": {
-        "source": "local",
-        "path": "./connectors"
+        "source": "url",
+        "url": "git@github.com:nathanvale/connectors.git",
+        "ref": "10163b77eb33bcea80242120b83a9714512f8ee6"
       },
       "policy": {
         "installation": "AVAILABLE",

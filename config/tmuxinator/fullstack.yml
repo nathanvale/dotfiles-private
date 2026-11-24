@@ -32,10 +32,6 @@ windows:
   - vault:
       panes:
         - |
-          if command -v "$HOME/code/dotfiles/bin/vault" &>/dev/null; then
-            "$HOME/code/dotfiles/bin/vault" status
-          fi
-          echo ""
           echo "Vault shortcuts:"
           echo "  Ctrl-g V - Browse all vaults"
           echo "  Ctrl-g v - Open current project vault"

@@ -9,6 +9,7 @@ import { isItemId } from "./registration.ts";
 
 export {
 	CREDENTIAL_VAULT,
+	type CustodyFailure,
 	itemHandoff,
 	OP_SETUP_REPAIR,
 	readCredential,
