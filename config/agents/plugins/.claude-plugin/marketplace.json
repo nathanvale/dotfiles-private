@@ -41,7 +41,11 @@
       "author": {
         "name": "Nathan Vale"
       },
-      "source": "./connectors"
+      "source": {
+        "source": "github",
+        "repo": "nathanvale/connectors",
+        "sha": "10163b77eb33bcea80242120b83a9714512f8ee6"
+      }
     },
     {
       "name": "monash",
