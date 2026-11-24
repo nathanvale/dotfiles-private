@@ -111,7 +111,8 @@
     "config/agents/plugins/personal/library/worktree/src/worktree.ts",
     "config/agents/plugins/personal/library/one-password/scripts/agent-browser-provider.mjs",
     "config/agents/plugins/personal/library/credential-custody/scripts/doctor.py",
-    "tooling/vscode/cli.ts"
+    "tooling/vscode/cli.ts",
+    "tooling/migration-freeze-check.ts"
   ],
   "ignoreDependencies": [
     "vscode",

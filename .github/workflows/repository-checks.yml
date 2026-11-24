@@ -41,6 +41,14 @@ jobs:
             exit 1
           fi
           git cat-file -e "${COMPARISON_BASE}^{commit}"
+      - name: Refuse edits to files moved out of dotfiles
+        shell: bash
+        run: |
+          base="$COMPARISON_BASE"
+          if [[ -z "$base" || "$base" == 0000000000000000000000000000000000000000 ]]; then
+            base="$(git hash-object -t tree /dev/null)"
+          fi
+          bun tooling/migration-freeze-check.ts --base "$base"
       - name: Prepare root and independently locked dependencies
         id: preparation
         run: bun run prepare:check -- --receipt-dir "$RUNNER_TEMP/dotfiles-preparation"
