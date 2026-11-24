@@ -36,11 +36,10 @@
   `bin/dotfiles/symlinks/symlinks_manage.sh --status --machine` from Dotfiles.
   Inspect the instruction rows' stored targets and status, not only the exit code.
   A correct link does not prove that a running Harness loaded its content.
-- For native instruction-loading proof, follow
-  [Agent Instructions Evaluation](../../config/agents/evaluation/README.md).
-  Its deterministic grader tests qualify the grader, not a native run. Execute a
-  bounded native canary only within its separate authority; retain unrun loading
-  proof as incomplete.
+- For native instruction-loading proof, Agent Instructions Evaluation was
+  archived to branch `archive/librarian-2026-11-25`. Execute a bounded native
+  canary only within its separate authority; retain unrun loading proof as
+  incomplete.
 - Before relying on a scheduled check, verify its live entry is enabled and its
   referenced executable or skill is available on this host. Record the entry and
   result. Keep file verification, installed-link readback and native loading as
