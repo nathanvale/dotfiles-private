@@ -274,7 +274,7 @@ describe("migration-freeze-check CLI", () => {
 		expect(lines[0]).toContain("edit it there");
 	});
 
-	test("changing trailing newline on an already-tombstoned file exits 1", async () => {
+	test("changing trailing newline on an already-tombstoned file exits 0", async () => {
 		const crosswalk = formatCrosswalk([
 			{
 				old_path: "docs/frozen.md",
@@ -294,12 +294,9 @@ describe("migration-freeze-check CLI", () => {
 		commitPaths(root, ["docs/frozen.md"], "strip trailing newline on tombstone");
 
 		const result = await runFreezeCheck(root, ["--base", baseSha]);
-		expect(result.exit).toBe(1);
-		const lines = stderrLines(result.stderr);
-		expect(lines).toHaveLength(1);
-		expect(lines[0]).toContain("docs/frozen.md");
-		expect(lines[0]).toContain("skills:docs/frozen.md");
-		expect(lines[0]).toContain("edit it there");
+		expect(result.exit).toBe(0);
+		expect(result.stdout).toBe("");
+		expect(result.stderr).toBe("");
 	});
 
 	test("deleting a moved file exits 0", async () => {

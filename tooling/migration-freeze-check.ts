@@ -265,7 +265,6 @@ function evaluatePairEntry(entry: Extract<DiffEntry, { kind: "pair" }>, moved: R
 
 function evaluateSingleEntry(
 	repoRoot: string,
-	effectiveBase: string,
 	resolvedHead: string,
 	entry: Extract<DiffEntry, { kind: "single" }>,
 	moved: ReadonlyMap<string, string>,
@@ -281,20 +280,6 @@ function evaluateSingleEntry(
 
 	if (headContent === null || !matchesExactTombstone(headContent, newHome)) {
 		return `${entry.filePath}: moved to ${newHome}; edit it there (only its tombstone line may be written here)`;
-	}
-
-	if (entry.status === "M" || entry.status === "T") {
-		const isRegularAtBase = isRegularFileAt(repoRoot, effectiveBase, entry.filePath);
-		if (isRegularAtBase) {
-			const baseContent = gitStdout(
-				repoRoot,
-				["show", `${effectiveBase}:${entry.filePath}`],
-				`failed to read ${effectiveBase}:${entry.filePath}`,
-			);
-			if (matchesExactTombstone(baseContent, newHome)) {
-				return `${entry.filePath}: moved to ${newHome}; edit it there (already frozen as a tombstone)`;
-			}
-		}
 	}
 
 	return null;
@@ -321,7 +306,7 @@ function runFreezeCheck(options: CliOptions): string[] {
 			refusals.push(...evaluatePairEntry(entry, moved));
 			continue;
 		}
-		const refusal = evaluateSingleEntry(options.repoRoot, effectiveBase, resolvedHead, entry, moved);
+		const refusal = evaluateSingleEntry(options.repoRoot, resolvedHead, entry, moved);
 		if (refusal !== null) refusals.push(refusal);
 	}
 	return [...new Set(refusals)].sort();
