@@ -419,6 +419,34 @@ describe("migration-freeze-check CLI", () => {
 		expect(fromLines[0]).toContain("edit it there");
 	});
 
+	test("copying an unchanged moved file to a new path exits 1", async () => {
+		const crosswalk = formatCrosswalk([
+			{
+				old_path: "docs/moved.md",
+				destination: "skills",
+				owner: "skills-coordinator",
+				new_path: "skills:docs/moved.md",
+				state: "moved",
+				source_commit: "abc1234",
+			},
+		]);
+		const body = "line 1\nline 2\nline 3\nline 4\nline 5\n";
+		const { root, baseSha } = createFixtureRepo({ "docs/moved.md": body }, crosswalk);
+
+		writeRepoFile(root, "docs/copied.md", body);
+		commitPaths(root, ["docs/copied.md"], "copy unchanged moved file");
+
+		const result = await runFreezeCheck(root, ["--base", baseSha]);
+		expect(result.exit).toBe(1);
+		expect(result.stdout).toBe("");
+		const lines = stderrLines(result.stderr);
+		expect(lines).toHaveLength(1);
+		expect(lines[0]).toContain("docs/moved.md");
+		expect(lines[0]).toContain("skills:docs/moved.md");
+		expect(lines[0]).toContain("edit it there");
+		expect(lines[0]).toContain("copy");
+	});
+
 	test("crosswalk marking a path moved and writing its tombstone in the same range exits 0", async () => {
 		const plannedCrosswalk = formatCrosswalk([
 			{

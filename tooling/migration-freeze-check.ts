@@ -295,7 +295,7 @@ function runFreezeCheck(options: CliOptions): string[] {
 	const moved = parseCrosswalk(crosswalkText);
 	const rawDiff = gitStdout(
 		options.repoRoot,
-		["diff", "--name-status", "-z", "-M", "-C", effectiveBase, resolvedHead],
+		["diff", "--name-status", "-z", "-M", "-C", "--find-copies-harder", effectiveBase, resolvedHead],
 		`failed to diff ${effectiveBase}..${resolvedHead}`,
 	);
 	const diffEntries = parseNameStatus(rawDiff);
