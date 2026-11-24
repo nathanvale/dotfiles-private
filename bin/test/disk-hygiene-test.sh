@@ -15,9 +15,18 @@ UID_NUM="$(id -u)"
 PASSED=0
 FAILED=0
 HOLDER_PIDS=()
+HOLDER_PID_FILES=()
 
 stop_holders() {
-  local pid=""
+  local pf="" pid=""
+  for pf in "${HOLDER_PID_FILES[@]+"${HOLDER_PID_FILES[@]}"}"; do
+    [ -n "$pf" ] && [ -s "$pf" ] || continue
+    while IFS= read -r pid; do
+      case "$pid" in ''|*[!0-9]*) continue ;; esac
+      HOLDER_PIDS+=("$pid")
+    done < "$pf"
+  done
+  HOLDER_PID_FILES=()
   for pid in "${HOLDER_PIDS[@]+"${HOLDER_PIDS[@]}"}"; do
     [ -n "$pid" ] || continue
     kill -TERM -- "-$pid" 2>/dev/null || kill -TERM "$pid" 2>/dev/null || true
@@ -545,6 +554,177 @@ test_state_dir_and_plist() {
   fi
 }
 
+# 11. Pre-existing fresh directory at the old predictable reclaim destination survives.
+test_reclaim_destination_collision() {
+  local c="$TEST_ROOT/reclaim-collision"
+  make_case "$c"
+
+  mkdir -p "$c/tmp/verify-collision" "$c/tmp/node-compile-cache/sub"
+  printf 'stale\n' > "$c/tmp/verify-collision/old.txt"
+  printf 'stale\n' > "$c/tmp/node-compile-cache/sub/old.bin"
+  age_path \
+    "$c/tmp/verify-collision/old.txt" "$c/tmp/verify-collision" \
+    "$c/tmp/node-compile-cache/sub/old.bin" "$c/tmp/node-compile-cache/sub" "$c/tmp/node-compile-cache"
+
+  # Shim lsof to pre-create fresh directories at the old predictable reclaim paths
+  # using the sweep's exact PID ($PPID) before any deletion branch runs.
+  cat > "$c/bin/lsof" <<'STUB'
+#!/usr/bin/env bash
+set -euo pipefail
+if [ ! -e "$COLLISION_PID_FILE" ]; then
+  sweep_pid="$PPID"
+  printf '%s\n' "$sweep_pid" > "$COLLISION_PID_FILE"
+  mkdir -p "$COLLISION_TMPDIR/verify-collision.reclaim.${sweep_pid}" \
+           "$COLLISION_TMPDIR/.node-compile-cache-reclaim.${sweep_pid}"
+  printf 'fresh-ordinary\n' > "$COLLISION_TMPDIR/verify-collision.reclaim.${sweep_pid}/fresh.txt"
+  printf 'fresh-cache\n' > "$COLLISION_TMPDIR/.node-compile-cache-reclaim.${sweep_pid}/fresh.txt"
+fi
+exec /usr/sbin/lsof "$@"
+STUB
+  chmod +x "$c/bin/lsof"
+
+  run_sweep_in_case "$c" \
+    COLLISION_PID_FILE="$c/sweep.pid" \
+    COLLISION_TMPDIR="$c/tmp" \
+    >/dev/null 2>&1 || true
+
+  local sweep_pid=""
+  if [ -s "$c/sweep.pid" ]; then
+    sweep_pid="$(cat "$c/sweep.pid")"
+  fi
+
+  local ord_fresh="$c/tmp/verify-collision.reclaim.${sweep_pid}/fresh.txt"
+  local cache_fresh="$c/tmp/.node-compile-cache-reclaim.${sweep_pid}/fresh.txt"
+
+  if [ -n "$sweep_pid" ] &&
+     [ -f "$ord_fresh" ] &&
+     [ -f "$cache_fresh" ] &&
+     [ ! -e "$c/tmp/verify-collision" ] &&
+     [ ! -e "$c/tmp/node-compile-cache" ]; then
+    pass 'pre-existing fresh directories at old predictable reclaim destinations survive'
+  else
+    fail 'pre-existing fresh directories at old predictable reclaim destinations survive' \
+      "pid=${sweep_pid} ord_fresh=$(test -f "$ord_fresh" && echo yes || echo no) cache_fresh=$(test -f "$cache_fresh" && echo yes || echo no) stale_ord=$(test -e "$c/tmp/verify-collision" && echo exists || echo gone) stale_cache=$(test -e "$c/tmp/node-compile-cache" && echo exists || echo gone)"
+  fi
+}
+
+# 12. File opened after the sweep's first snapshot, still open at deletion time, survives
+#     (and a failing post-quarantine lsof recheck also preserves the candidate).
+test_open_after_snapshot_survives() {
+  local c="$TEST_ROOT/open-after-snapshot"
+  make_case "$c"
+
+  mkdir -p "$c/tmp/verify-late-open"
+  printf 'late-open-data\n' > "$c/tmp/verify-late-open/late.txt"
+  age_path "$c/tmp/verify-late-open/late.txt" "$c/tmp/verify-late-open"
+
+  cat > "$c/bin/lsof" <<'STUB'
+#!/usr/bin/env bash
+set -euo pipefail
+if [ ! -e "$LATE_OPEN_TRIGGERED" ]; then
+  rc=0
+  /usr/sbin/lsof "$@" || rc=$?
+  : > "$LATE_OPEN_TRIGGERED"
+  /usr/bin/python3 -c '
+import os, subprocess, sys
+target, pid_file = sys.argv[1], sys.argv[2]
+r_fd, w_fd = os.pipe()
+code = """
+import os, signal, sys, time
+os.setsid()
+target, pid_file, w_fd = sys.argv[1], sys.argv[2], int(sys.argv[3])
+fh = open(target, "rb")
+with open(pid_file, "w") as pf:
+    pf.write(str(os.getpid()) + "\\n")
+os.write(w_fd, b"1")
+os.close(w_fd)
+def stop(_sig, _frame):
+    fh.close()
+    sys.exit(0)
+signal.signal(signal.SIGTERM, stop)
+signal.signal(signal.SIGINT, stop)
+while True:
+    time.sleep(60)
+"""
+subprocess.Popen(
+    ["/usr/bin/python3", "-c", code, target, pid_file, str(w_fd)],
+    stdin=subprocess.DEVNULL,
+    stdout=subprocess.DEVNULL,
+    stderr=subprocess.DEVNULL,
+    pass_fds=(w_fd,),
+    close_fds=True,
+)
+os.close(w_fd)
+data = os.read(r_fd, 1)
+os.close(r_fd)
+if data != b"1":
+    sys.exit(1)
+' "$LATE_OPEN_TARGET" "$LATE_OPEN_PID_FILE"
+  exit "$rc"
+fi
+exec /usr/sbin/lsof "$@"
+STUB
+  chmod +x "$c/bin/lsof"
+
+  HOLDER_PID_FILES+=("$c/late-open.pid")
+  run_sweep_in_case "$c" \
+    LATE_OPEN_TRIGGERED="$c/triggered" \
+    LATE_OPEN_TARGET="$c/tmp/verify-late-open/late.txt" \
+    LATE_OPEN_PID_FILE="$c/late-open.pid" \
+    >/dev/null 2>&1 || true
+
+  local holder_pid="" holder_alive="no"
+  if [ -s "$c/late-open.pid" ]; then
+    holder_pid="$(cat "$c/late-open.pid")"
+    if kill -0 "$holder_pid" 2>/dev/null; then
+      holder_alive="yes"
+    fi
+  fi
+
+  local file_ok="no"
+  if [ -f "$c/tmp/verify-late-open/late.txt" ] &&
+     [ "$(cat "$c/tmp/verify-late-open/late.txt")" = "late-open-data" ]; then
+    file_ok="yes"
+  fi
+  stop_holders
+
+  if [ "$holder_alive" = "yes" ] && [ "$file_ok" = "yes" ]; then
+    pass 'file opened after first snapshot and still open at deletion time survives'
+  else
+    fail 'file opened after first snapshot and still open at deletion time survives' \
+      "holder_alive=${holder_alive} file_ok=${file_ok}"
+  fi
+
+  # Also verify a failing post-quarantine lsof recheck preserves the candidate.
+  local c2="$TEST_ROOT/recheck-lsof-fail"
+  make_case "$c2"
+  mkdir -p "$c2/tmp/verify-recheck-fail"
+  printf 'keep-on-lsof-fail\n' > "$c2/tmp/verify-recheck-fail/data.txt"
+  age_path "$c2/tmp/verify-recheck-fail/data.txt" "$c2/tmp/verify-recheck-fail"
+
+  cat > "$c2/bin/lsof" <<'STUB'
+#!/usr/bin/env bash
+set -euo pipefail
+if [ ! -e "$RECHECK_FIRST_DONE" ]; then
+  : > "$RECHECK_FIRST_DONE"
+  exec /usr/sbin/lsof "$@"
+fi
+exit 1
+STUB
+  chmod +x "$c2/bin/lsof"
+
+  run_sweep_in_case "$c2" \
+    RECHECK_FIRST_DONE="$c2/first.done" \
+    >/dev/null 2>&1 || true
+
+  if [ -f "$c2/tmp/verify-recheck-fail/data.txt" ]; then
+    pass 'post-quarantine lsof failure preserves candidate without deleting it'
+  else
+    fail 'post-quarantine lsof failure preserves candidate without deleting it' \
+      'candidate was deleted when post-quarantine lsof failed'
+  fi
+}
+
 test_symlink_containment
 test_open_cache_and_reclaim
 test_reclaim_provenance_and_age
@@ -555,6 +735,8 @@ test_hook_300_cache_subdirs
 test_hook_unset_home
 test_ordinary_stale_deleted
 test_state_dir_and_plist
+test_reclaim_destination_collision
+test_open_after_snapshot_survives
 
 printf '1..%d\n' "$((PASSED + FAILED))"
 if [ "$FAILED" -gt 0 ]; then

@@ -184,7 +184,8 @@ OPEN_PATHS_READY=0
 LOCK_FD_OPEN=0
 
 cleanup_resources() {
-  rm -f -- "$open_paths_file" "${open_paths_file}.raw"
+  exec 8>&- 2>/dev/null || true
+  rm -f -- "$open_paths_file" "${open_paths_file}.raw" "${open_paths_file}.recheck.out" "${open_paths_file}.recheck.err"
   if [ "$LOCK_FD_OPEN" -eq 1 ]; then
     exec 9>&- 2>/dev/null || true
     LOCK_FD_OPEN=0
@@ -218,6 +219,14 @@ reclaim_pid_is_dead() {
   local base="${1##*/}"
   local suffix=""
   case "$base" in
+    .disk-hygiene-quarantine.*.*)
+      local rest="${base#.disk-hygiene-quarantine.}"
+      suffix="${rest%%.*}"
+      local rand="${rest#*.}"
+      case "$rand" in
+        ''|*.*) return 1 ;;
+      esac
+      ;;
     .node-compile-cache-reclaim.*)
       suffix="${base#.node-compile-cache-reclaim.}"
       ;;
@@ -329,9 +338,92 @@ has_recent_descendant() {
   [ -n "$found" ]
 }
 
+# Recheck a quarantined directory immediately before deletion using lsof +D.
+# Holds a private sentinel file inside the quarantine directory so a working
+# lsof run is positively distinguished from a failed lsof invocation.
+# Returns 1 ONLY when lsof succeeded and confirmed only our sentinel is open.
+# Returns 0 if anything else holds a path in quarantine, or on any error (fail closed).
+quarantine_is_open_or_uncertain() {
+  local quarantine="$1"
+  local probe="${quarantine}/.lsof-probe"
+  local recheck_out="${open_paths_file}.recheck.out"
+  local recheck_err="${open_paths_file}.recheck.err"
+  : > "$recheck_out"
+  : > "$recheck_err"
+
+  if [ -e "$probe" ] || [ -L "$probe" ]; then
+    return 0
+  fi
+
+  if ! exec 8>"$probe" 2>/dev/null; then
+    return 0
+  fi
+
+  local lsof_rc=0
+  lsof -n -P -w -F pn +D "$quarantine" >"$recheck_out" 2>"$recheck_err" 8>&- || lsof_rc=$?
+  exec 8>&- 2>/dev/null || true
+  rm -f -- "$probe" 2>/dev/null || true
+
+  local verdict=0
+  if { [ "$lsof_rc" -eq 0 ] || [ "$lsof_rc" -eq 1 ]; } && [ ! -s "$recheck_err" ]; then
+    local parse_rc=0
+    /usr/bin/perl -e '
+      use strict;
+      use warnings;
+      my ($my_pid, $probe_path, $out_file) = @ARGV;
+      $probe_path =~ s|^/var/folders/|/private/var/folders/|;
+      $probe_path =~ s|^/tmp/|/private/tmp/|;
+      open my $fh, "<:raw", $out_file or exit 2;
+      my $cur_pid = "";
+      my $saw_probe = 0;
+      while (my $line = <$fh>) {
+        chomp $line;
+        next if $line eq "";
+        if ($line =~ /^p([0-9]+)$/) {
+          $cur_pid = $1;
+          exit 0 if $cur_pid ne $my_pid;
+          next;
+        }
+        if ($line =~ /^f/) {
+          next;
+        }
+        if ($line =~ s/^n//) {
+          $line =~ s{\\(?:x([0-9a-fA-F]{2})|([\\nrtbf]))}{
+            defined $1 ? chr(hex($1))
+            : $2 eq "\\" ? "\\"
+            : $2 eq "n"  ? "\n"
+            : $2 eq "r"  ? "\r"
+            : $2 eq "t"  ? "\t"
+            : $2 eq "b"  ? "\b"
+            :              "\f"
+          }ge;
+          $line =~ s|^/var/folders/|/private/var/folders/|;
+          $line =~ s|^/tmp/|/private/tmp/|;
+          if ($cur_pid eq $my_pid && $line eq $probe_path) {
+            $saw_probe = 1;
+            next;
+          }
+          exit 0;
+        }
+        exit 2;
+      }
+      exit($saw_probe ? 1 : 2);
+    ' -- "$$" "$probe" "$recheck_out" || parse_rc=$?
+    if [ "$parse_rc" -eq 1 ]; then
+      verdict=1
+    fi
+  fi
+
+  rm -f -- "$recheck_out" "$recheck_err" 2>/dev/null || true
+  return "$verdict"
+}
+
 # Single deletion gate: every deletion goes through safe_remove <root> <path>.
 # Refuses anything not physically contained in its canonical non-symlink root,
-# any symlink at any level, or any open path. Returns 0 only when removed.
+# any symlink at any level, or any open path. Moves the entry into an exclusive
+# mktemp -d quarantine inside the same sweep root, rechecks open files with lsof
+# immediately before deleting, and only ever rm -rf's that quarantine directory.
+# Returns 0 only when removed.
 safe_remove() {
   local root="${1:-}"
   local target="${2:-}"
@@ -368,7 +460,6 @@ safe_remove() {
     return 1
   fi
 
-  local base="${canon_target##*/}"
   local parent="${canon_target%/*}"
   if [ "$parent" != "$canon_root" ]; then
     case "$parent" in
@@ -377,29 +468,54 @@ safe_remove() {
     esac
   fi
 
-  case "$base" in
-    *.reclaim.*|.node-compile-cache-reclaim.*)
-      rm -rf -- "$canon_target" 2>/dev/null || return 1
-      [ ! -e "$canon_target" ] || return 1
-      return 0
-      ;;
-    node-compile-cache)
-      local trash="${parent}/.node-compile-cache-reclaim.$$"
-      if mv -- "$canon_target" "$trash" 2>/dev/null; then
-        rm -rf -- "$trash" 2>/dev/null || true
-        return 0
-      fi
-      return 1
-      ;;
-    *)
-      local renamed="${canon_target}.reclaim.$$"
-      if mv -- "$canon_target" "$renamed" 2>/dev/null; then
-        rm -rf -- "$renamed" 2>/dev/null || true
-        return 0
-      fi
-      return 1
-      ;;
+  local quarantine=""
+  quarantine="$(mktemp -d "${canon_root}/.disk-hygiene-quarantine.$$.XXXXXX" 2>/dev/null)" || return 1
+  if [ -z "$quarantine" ] || [ ! -d "$quarantine" ] || [ -L "$quarantine" ]; then
+    return 1
+  fi
+  case "$quarantine" in
+    "$canon_root"/.disk-hygiene-quarantine.*.*) ;;
+    *) return 1 ;;
   esac
+
+  local staged="${quarantine}/entry"
+  if [ -e "$staged" ] || [ -L "$staged" ]; then
+    rmdir -- "$quarantine" 2>/dev/null || true
+    return 1
+  fi
+
+  if ! mv -n -- "$canon_target" "$staged" 2>/dev/null; then
+    rmdir -- "$quarantine" 2>/dev/null || true
+    return 1
+  fi
+
+  if [ -L "$staged" ]; then
+    if [ ! -e "$canon_target" ] && [ ! -L "$canon_target" ]; then
+      mv -n -- "$staged" "$canon_target" 2>/dev/null || true
+    fi
+    rmdir -- "$quarantine" 2>/dev/null || true
+    return 1
+  fi
+
+  if [ ! -e "$staged" ]; then
+    rmdir -- "$quarantine" 2>/dev/null || true
+    return 1
+  fi
+
+  if quarantine_is_open_or_uncertain "$quarantine"; then
+    if [ ! -e "$canon_target" ] && [ ! -L "$canon_target" ] &&
+       mv -n -- "$staged" "$canon_target" 2>/dev/null &&
+       [ ! -e "$staged" ] && [ ! -L "$staged" ]; then
+      rmdir -- "$quarantine" 2>/dev/null || true
+    else
+      echo "disk_hygiene (--sweep): quarantined entry held or lsof failed; left in $quarantine (could not restore $canon_target)" >&2
+    fi
+    return 1
+  fi
+
+  rm -rf -- "$quarantine" 2>/dev/null || return 1
+  [ ! -e "$quarantine" ] || return 1
+  return 0
 }
 
 emit_metrics_and_notify() {
@@ -479,8 +595,9 @@ if [ "$MODE" = "--sweep" ]; then
     tmpdir_mins=$((TMPDIR_MAX_AGE_HOURS * 60))
     tmp_mins=$((TMP_MAX_AGE_HOURS * 60))
 
-    # 1. Reclaim prior interrupted .reclaim.<pid> entries only when the suffix is a
-    #    numeric dead PID, past the age limit, physically contained, and not open.
+    # 1. Reclaim prior interrupted .reclaim.<pid> and .disk-hygiene-quarantine.<pid>.*
+    #    entries only when the PID is numeric and dead, past the age limit, physically
+    #    contained, and not open.
     if [ -n "$USER_TMPDIR" ]; then
       while IFS= read -r -d '' stale; do
         reclaim_pid_is_dead "$stale" || continue
@@ -491,7 +608,7 @@ if [ "$MODE" = "--sweep" ]; then
           swept_count=$((swept_count + 1))
         fi
       done < <(find -P "$USER_TMPDIR" -maxdepth 1 -mindepth 1 ! -type l -mmin +"$tmpdir_mins" \
-        \( -name '*.reclaim.*' -o -name '.node-compile-cache-reclaim.*' \) -print0 2>/dev/null)
+        \( -name '*.reclaim.*' -o -name '.node-compile-cache-reclaim.*' -o -name '.disk-hygiene-quarantine.*.*' \) -print0 2>/dev/null)
     fi
 
     if [ -n "$PRIVATE_TMP_ROOT" ]; then
@@ -504,7 +621,7 @@ if [ "$MODE" = "--sweep" ]; then
           swept_count=$((swept_count + 1))
         fi
       done < <(find -P "$PRIVATE_TMP_ROOT" -maxdepth 1 -mindepth 1 ! -type l -mmin +"$tmp_mins" \
-        -name '*.reclaim.*' -print0 2>/dev/null)
+        \( -name '*.reclaim.*' -o -name '.disk-hygiene-quarantine.*.*' \) -print0 2>/dev/null)
 
       claude_root=""
       if [ -e "$PRIVATE_TMP_ROOT/claude-${UID_NUM}" ]; then
@@ -523,6 +640,17 @@ if [ "$MODE" = "--sweep" ]; then
               fi
             done < <(find -P "$claude_root" -maxdepth 2 -mindepth 2 ! -type l -mmin +"$tmp_mins" \
               -name '*.reclaim.*' -print0 2>/dev/null)
+
+            while IFS= read -r -d '' stale; do
+              reclaim_pid_is_dead "$stale" || continue
+              if [ -d "$stale" ]; then
+                has_recent_descendant "$stale" "$tmp_mins" && continue
+              fi
+              if safe_remove "$claude_root" "$stale"; then
+                swept_count=$((swept_count + 1))
+              fi
+            done < <(find -P "$claude_root" -maxdepth 1 -mindepth 1 ! -type l -mmin +"$tmp_mins" \
+              -name '.disk-hygiene-quarantine.*.*' -print0 2>/dev/null)
             ;;
         esac
       fi
@@ -577,7 +705,7 @@ if [ "$MODE" = "--sweep" ]; then
                 swept_count=$((swept_count + 1))
               fi
             done < <(find -P "$claude_root" -maxdepth 2 -mindepth 2 -type d -mmin +"$tmp_mins" \
-              ! -name '*.reclaim.*' -print0 2>/dev/null)
+              ! -path "$claude_root/.disk-hygiene-quarantine.*/*" ! -name '*.reclaim.*' -print0 2>/dev/null)
             ;;
         esac
       fi
