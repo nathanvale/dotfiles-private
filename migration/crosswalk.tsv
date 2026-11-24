@@ -1330,7 +1330,7 @@ config/agents/plugins/personal/library/session-recovery/src/session-recovery-eng
 config/agents/plugins/personal/library/session-recovery/src/session-recovery-engine.ts	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/session-recovery/src/session-recovery-model.ts	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/session-recovery/tsconfig.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/storybook-matrix/SKILL.md	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/storybook-matrix/SKILL.md	own-repo:monash-plugins	skills-coordinator	monash-plugins:plugins/monash-tools/skills/storybook-matrix/SKILL.md	retired	monash-plugins@81bcede1
 config/agents/plugins/personal/library/stream-deck-author/SKILL.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/stream-deck-use/SKILL.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/summarize/LICENSE.upstream	skills	skills-coordinator		planned	
