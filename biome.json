@@ -12,7 +12,6 @@
 			"!config/agents/plugins/my-second-brain-playground/runtime",
 			"!**/coverage",
 			"!config/tmuxinator/*.yml",
-			"!config/opencode",
 			"!config/superwhisper",
 			"!config/para-obsidian",
 			"!config/vault-manager",

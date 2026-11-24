@@ -236,11 +236,6 @@ windows:
         - |
           source ~/.config/tmuxinator/scripts/common-setup.sh
           pane_setup "vault"
-          if command -v "\$HOME/code/dotfiles/bin/vault/vault" >/dev/null 2>&1; then
-            "\$HOME/code/dotfiles/bin/vault/vault" status
-          else
-            echo "Vault manager not available"
-          fi
           echo
           echo "Vault shortcuts:"
           echo "  Ctrl-g V - Browse all vaults"
@@ -315,11 +310,6 @@ windows:
         - |
           source ~/.config/tmuxinator/scripts/common-setup.sh
           pane_setup "vault"
-          if command -v "\$HOME/code/dotfiles/bin/vault/vault" >/dev/null 2>&1; then
-            "\$HOME/code/dotfiles/bin/vault/vault" status
-          else
-            echo "Vault manager not available"
-          fi
           echo
           echo "Vault shortcuts:"
           echo "  Ctrl-g V - Browse all vaults"
@@ -390,11 +380,6 @@ windows:
         - |
           source ~/.config/tmuxinator/scripts/common-setup.sh
           pane_setup "vault"
-          if command -v "\$HOME/code/dotfiles/bin/vault/vault" >/dev/null 2>&1; then
-            "\$HOME/code/dotfiles/bin/vault/vault" status
-          else
-            echo "Vault manager not available"
-          fi
           echo
           echo "Vault shortcuts:"
           echo "  Ctrl-g V - Browse all vaults"
