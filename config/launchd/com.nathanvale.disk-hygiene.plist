@@ -24,7 +24,7 @@
     <integer>1800</integer>
 
     <key>RunAtLoad</key>
-    <false/>
+    <true/>
 
     <key>StandardOutPath</key>
     <string>/Users/nathanvale/Library/Logs/com.nathanvale.disk-hygiene.log</string>

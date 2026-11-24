@@ -12,12 +12,12 @@ WARN_GIB="${DISK_HYGIENE_WARN_GIB:-30}"
 URGENT_GIB="${DISK_HYGIENE_URGENT_GIB:-15}"
 TMP_MAX_AGE_HOURS="${DISK_HYGIENE_TMP_AGE_HOURS:-48}"
 TMPDIR_MAX_AGE_HOURS="${DISK_HYGIENE_TMPDIR_AGE_HOURS:-24}"
-STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/disk-hygiene"
-LOG_FILE="$STATE_DIR/usage.jsonl"
-NOTIFY_STATE="$STATE_DIR/last-notify.state"
-LOCK_DIR="$STATE_DIR/sweep.lock"
+PRIVATE_TMP_RAW="${DISK_HYGIENE_PRIVATE_TMP:-/private/tmp}"
 NOTIFY_COOLDOWN_SEC=7200
 MAX_LOG_LINES=2000
+
+case "$TMP_MAX_AGE_HOURS" in ''|*[!0-9]*) TMP_MAX_AGE_HOURS=48 ;; esac
+case "$TMPDIR_MAX_AGE_HOURS" in ''|*[!0-9]*) TMPDIR_MAX_AGE_HOURS=24 ;; esac
 
 case "$MODE" in
   --check|--sweep|--hook) ;;
@@ -27,23 +27,53 @@ case "$MODE" in
     ;;
 esac
 
+# Resolve a sweep root physically, refusing symlinks at the root or any ancestor
+# (other than macOS's standard /var -> /private/var and /tmp -> /private/tmp links).
+resolve_safe_root() {
+  local raw="${1:-}"
+  while [ "${#raw}" -gt 1 ] && [ "${raw%/}" != "$raw" ]; do
+    raw="${raw%/}"
+  done
+  [ -n "$raw" ] && [ "$raw" != "/" ] || return 1
+  [ ! -L "$raw" ] && [ -d "$raw" ] || return 1
+  local normalized="$raw"
+  case "$normalized" in
+    /var/*) normalized="/private$normalized" ;;
+    /tmp/*) normalized="/private$normalized" ;;
+  esac
+  local canon=""
+  canon="$(realpath "$raw" 2>/dev/null)" || return 1
+  [ "$canon" = "$normalized" ] || return 1
+  printf '%s\n' "$canon"
+}
+
 resolve_tmpdir() {
   local raw="${TMPDIR:-}"
   if [ -z "$raw" ] && command -v getconf >/dev/null 2>&1; then
     raw="$(getconf DARWIN_USER_TEMP_DIR 2>/dev/null || true)"
   fi
-  [ -n "$raw" ] && [ -d "$raw" ] || return 0
-  local canon
-  canon="$(cd "$raw" 2>/dev/null && pwd -P)" || return 0
-  canon="${canon%/}"
+  [ -n "$raw" ] || return 0
+  local canon=""
+  canon="$(resolve_safe_root "$raw" 2>/dev/null)" || return 0
   case "$canon" in
-    /private/var/folders/*/*/T) printf '%s\n' "$canon" ;;
-    *) printf '' ;;
+    /private/var/folders/*/*/T|/private/var/folders/*/*/T/*|/private/tmp/?*)
+      printf '%s\n' "$canon"
+      ;;
+    *)
+      printf ''
+      ;;
   esac
 }
 
+resolve_private_tmp() {
+  local raw="${PRIVATE_TMP_RAW:-/private/tmp}"
+  local canon=""
+  canon="$(resolve_safe_root "$raw" 2>/dev/null)" || return 0
+  printf '%s\n' "$canon"
+}
+
 disk_stats() {
-  local out
+  local out=""
   out="$(df -k /System/Volumes/Data 2>/dev/null | awk 'NR==2 {
     if ($4 ~ /^[0-9]+$/ && $6 ~ /^[0-9]+$/) {
       printf "%s %s %.1f %d", $4, $6, $4/1048576, $5+0
@@ -56,29 +86,45 @@ disk_stats() {
   fi
 }
 
+# Measure compile-cache subdirectory index bytes in a single process using lstat
+# (never following symlinks). An optional max_dirs bound keeps --hook fast.
 compile_cache_dir_bytes() {
-  local td="$1"
-  [ -n "$td" ] && [ -d "$td/node-compile-cache" ] || { echo 0; return; }
-  local sum=0 sz sub
-  for sub in "$td/node-compile-cache"/*; do
-    [ -d "$sub" ] || continue
-    sz="$(/usr/bin/stat -f '%z' "$sub" 2>/dev/null || echo 0)"
-    case "$sz" in ''|*[!0-9]*) sz=0 ;; esac
-    sum=$((sum + sz))
-  done
-  echo "$sum"
+  local td="${1:-}"
+  local max_dirs="${2:-0}"
+  [ -n "$td" ] && [ -d "$td/node-compile-cache" ] && [ ! -L "$td/node-compile-cache" ] || {
+    echo 0
+    return 0
+  }
+  /usr/bin/perl -e '
+    use strict;
+    use warnings;
+    my ($dir, $limit) = @ARGV;
+    opendir(my $dh, $dir) or do { print "0\n"; exit 0 };
+    my ($sum, $count) = (0, 0);
+    while (defined(my $name = readdir($dh))) {
+      next if $name eq "." || $name eq "..";
+      my @st = lstat("$dir/$name");
+      next unless @st && -d _;
+      $sum += $st[7];
+      $count++;
+      last if $limit > 0 && $count >= $limit;
+    }
+    closedir($dh);
+    print "$sum\n";
+  ' -- "$td/node-compile-cache" "$max_dirs" 2>/dev/null || echo 0
 }
 
+# Early --hook path: bounded work (<0.3s), no state/HOME requirement, always exits 0.
 if [ "$MODE" = "--hook" ]; then
   {
     set +e
     [ "$(uname -s)" = "Darwin" ] || exit 0
     [ -d /System/Volumes/Data ] || exit 0
     stats_line="$(disk_stats)"
-    read -r free_kb iused free_gib used_pct <<< "$stats_line"
+    read -r free_kb _iused free_gib used_pct <<< "$stats_line"
     [ "${free_kb:-0}" -gt 0 ] || exit 0
     td="$(resolve_tmpdir)"
-    ncc_bytes="$(compile_cache_dir_bytes "$td")"
+    ncc_bytes="$(compile_cache_dir_bytes "$td" 512)"
     alerts=()
     if awk -v kb="$free_kb" -v w="$WARN_GIB" 'BEGIN {exit !(kb < (w * 1048576))}'; then
       alerts+=("free space is ${free_gib} GiB (${used_pct}% used), below ${WARN_GIB} GiB")
@@ -91,24 +137,57 @@ if [ "$MODE" = "--hook" ]; then
       for ((i = 1; i < ${#alerts[@]}; i++)); do
         joined="${joined}; ${alerts[$i]}"
       done
-      printf 'Disk warning: %s. Run disk_hygiene.sh --sweep or check ~/.local/state/disk-hygiene/usage.jsonl.\n' "$joined"
+      printf 'Disk warning: %s. Run disk_hygiene.sh --sweep or check ~/.local/state/my-agent-dojo/disk-hygiene/usage.jsonl.\n' "$joined"
     fi
   } || true
   exit 0
 fi
 
-mkdir -p "$STATE_DIR"
+resolve_state_dir() {
+  local base="${XDG_STATE_HOME:-}"
+  case "$base" in
+    /*) ;;
+    *)
+      [ -n "${HOME:-}" ] || return 1
+      base="${HOME}/.local/state"
+      ;;
+  esac
+  while [ "${#base}" -gt 1 ] && [ "${base%/}" != "$base" ]; do
+    base="${base%/}"
+  done
+  printf '%s/my-agent-dojo/disk-hygiene\n' "$base"
+}
+
+ensure_state_dir() {
+  local dir="$1"
+  if [ ! -d "$dir" ]; then
+    local old_umask=""
+    old_umask="$(umask)"
+    umask 0077
+    mkdir -p "$dir"
+    umask "$old_umask"
+  fi
+}
+
+STATE_DIR="$(resolve_state_dir)"
+LOG_FILE="$STATE_DIR/usage.jsonl"
+NOTIFY_STATE="$STATE_DIR/last-notify.state"
+LOCK_FILE="$STATE_DIR/sweep.lock"
+ensure_state_dir "$STATE_DIR"
+
 USER_TMPDIR="$(resolve_tmpdir)"
+PRIVATE_TMP_ROOT="$(resolve_private_tmp)"
 UID_NUM="$(id -u)"
 
 open_paths_file="$(mktemp "${USER_TMPDIR:-/tmp}/disk-hygiene-open.XXXXXX")"
-LOCK_OWNED=0
+OPEN_PATHS_READY=0
+LOCK_FD_OPEN=0
 
 cleanup_resources() {
-  rm -f "$open_paths_file"
-  if [ "$LOCK_OWNED" -eq 1 ]; then
-    rm -rf "$LOCK_DIR" 2>/dev/null || true
-    LOCK_OWNED=0
+  rm -f -- "$open_paths_file" "${open_paths_file}.raw"
+  if [ "$LOCK_FD_OPEN" -eq 1 ]; then
+    exec 9>&- 2>/dev/null || true
+    LOCK_FD_OPEN=0
   fi
 }
 trap 'cleanup_resources' EXIT
@@ -116,106 +195,229 @@ trap 'cleanup_resources; exit 129' HUP
 trap 'cleanup_resources; exit 130' INT
 trap 'cleanup_resources; exit 143' TERM
 
+# Acquire an OS-held exclusive advisory lock (flock via lockf) on fd 9.
+# The lock file is opened append-only (never truncated or unlinked) so ownership
+# cannot be stolen between creation and publication, and the kernel releases it
+# automatically on process exit.
 acquire_sweep_lock() {
-  if mkdir "$LOCK_DIR" 2>/dev/null; then
-    printf '%s\n' "$$" > "$LOCK_DIR/pid"
-    LOCK_OWNED=1
+  [ ! -L "$LOCK_FILE" ] || return 1
+  [ ! -d "$LOCK_FILE" ] || return 1
+  exec 9>>"$LOCK_FILE" 2>/dev/null || return 1
+  LOCK_FD_OPEN=1
+  if /usr/bin/lockf -s -t 0 9 2>/dev/null; then
     return 0
   fi
-  local existing_pid=""
-  existing_pid="$(cat "$LOCK_DIR/pid" 2>/dev/null || true)"
-  case "$existing_pid" in
-    ''|*[!0-9]*) existing_pid="" ;;
-  esac
-  if [ -n "$existing_pid" ] && kill -0 "$existing_pid" 2>/dev/null; then
-    return 1
-  fi
-  # Stale lock from a dead process: reclaim atomically.
-  rm -rf "$LOCK_DIR" 2>/dev/null || true
-  if mkdir "$LOCK_DIR" 2>/dev/null; then
-    printf '%s\n' "$$" > "$LOCK_DIR/pid"
-    LOCK_OWNED=1
-    return 0
-  fi
+  exec 9>&- 2>/dev/null || true
+  LOCK_FD_OPEN=0
   return 1
 }
 
-reclaim_owner_alive() {
-  local path="$1"
-  local suffix="${path##*.reclaim.}"
-  if [ "$suffix" = "$path" ]; then
-    suffix="${path##*-reclaim.}"
-  fi
+# Returns 0 ONLY when the entry has a strictly numeric positive PID suffix
+# and no live process owns that PID. Non-numeric or invalid suffixes return 1.
+reclaim_pid_is_dead() {
+  local base="${1##*/}"
+  local suffix=""
+  case "$base" in
+    .node-compile-cache-reclaim.*)
+      suffix="${base#.node-compile-cache-reclaim.}"
+      ;;
+    *.reclaim.*)
+      suffix="${base##*.reclaim.}"
+      ;;
+    *)
+      return 1
+      ;;
+  esac
   case "$suffix" in
     ''|*[!0-9]*) return 1 ;;
   esac
-  kill -0 "$suffix" 2>/dev/null
-}
-
-collect_open_paths() {
-  local raw_lsof
-  if ! raw_lsof="$(lsof -n -P -F n -u "$UID_NUM" 2>/dev/null)"; then
+  [ "$suffix" -gt 0 ] 2>/dev/null || return 1
+  if kill -0 "$suffix" 2>/dev/null; then
     return 1
   fi
-  printf '%s\n' "$raw_lsof" \
-    | sed -n 's/^n//p' \
-    | sed 's|^/var/folders/|/private/var/folders/|; s|^/tmp/|/private/tmp/|' \
-    | grep -E '^(/private/tmp/|/private/var/folders/)' \
-    | sort -u > "$open_paths_file" || true
+  if ps -p "$suffix" >/dev/null 2>&1; then
+    return 1
+  fi
   return 0
 }
 
-path_is_open() {
-  local target="$1"
-  target="${target#/var/folders/}"
-  if [ "$target" != "$1" ]; then
-    target="/private/var/folders/$target"
+# Snapshot all open file paths for UID_NUM using lsof -F n, decode lsof escapes
+# into literal NUL-delimited paths, and fail closed if lsof or parsing fails.
+collect_open_paths() {
+  OPEN_PATHS_READY=0
+  local raw_file="${open_paths_file}.raw"
+  : > "$open_paths_file"
+  if ! lsof -n -P -F n -u "$UID_NUM" > "$raw_file" 2>/dev/null; then
+    rm -f -- "$raw_file"
+    return 1
   fi
-  [ -f "$open_paths_file" ] || return 0
-  [ -s "$open_paths_file" ] || return 1
-  awk -v p="$target" 'BEGIN { len = length(p) }
-    $0 == p || substr($0, 1, len + 1) == p "/" { found = 1; exit }
-    END { exit !found }' "$open_paths_file"
+  if ! /usr/bin/perl -e '
+    use strict;
+    use warnings;
+    my %seen;
+    while (my $line = <STDIN>) {
+      chomp $line;
+      next unless $line =~ s/^n//;
+      $line =~ s{\\(?:x([0-9a-fA-F]{2})|([\\nrtbf]))}{
+        defined $1 ? chr(hex($1))
+        : $2 eq "\\" ? "\\"
+        : $2 eq "n"  ? "\n"
+        : $2 eq "r"  ? "\r"
+        : $2 eq "t"  ? "\t"
+        : $2 eq "b"  ? "\b"
+        :              "\f"
+      }ge;
+      $line =~ s|^/var/folders/|/private/var/folders/|;
+      $line =~ s|^/tmp/|/private/tmp/|;
+      next unless $line =~ m|^/|;
+      $seen{$line} = 1;
+    }
+    for my $p (sort keys %seen) {
+      print $p, "\0" or die "write failed: $!";
+    }
+  ' < "$raw_file" > "$open_paths_file" 2>/dev/null; then
+    rm -f -- "$raw_file"
+    return 1
+  fi
+  rm -f -- "$raw_file"
+  OPEN_PATHS_READY=1
+  return 0
 }
 
+# Returns 0 when target (or any descendant) is open, or on any error (fail closed).
+# Returns 1 ONLY when the snapshot is valid and confirms target is not open.
+path_is_open() {
+  local target="$1"
+  [ "$OPEN_PATHS_READY" -eq 1 ] || return 0
+  [ -f "$open_paths_file" ] || return 0
+  [ -s "$open_paths_file" ] || return 1
+  local rc=0
+  /usr/bin/perl -e '
+    use strict;
+    use warnings;
+    my ($target, $file) = @ARGV;
+    $target =~ s|^/var/folders/|/private/var/folders/|;
+    $target =~ s|^/tmp/|/private/tmp/|;
+    my $prefix = $target . "/";
+    my $plen = length($prefix);
+    open my $fh, "<:raw", $file or exit 2;
+    local $/ = "\0";
+    while (my $p = <$fh>) {
+      chomp $p;
+      if ($p eq $target || substr($p, 0, $plen) eq $prefix) {
+        exit 0;
+      }
+    }
+    exit 1;
+  ' -- "$target" "$open_paths_file" || rc=$?
+  if [ "$rc" -eq 1 ]; then
+    return 1
+  fi
+  return 0
+}
+
+# Returns 0 if dir (or any physical descendant) is newer than or equal to mins,
+# or if find fails (fail closed). Returns 1 only when every entry is older.
 has_recent_descendant() {
   local dir="$1"
   local mins="$2"
-  [ -d "$dir" ] || return 1
-  [ -n "$(find "$dir" -mmin "-${mins}" -print -quit 2>/dev/null)" ]
-}
-
-# Returns 0 only when the target was moved and removed; returns 1 when skipped.
-safe_delete_dir() {
-  local target="$1"
-  [ -e "$target" ] || return 1
-  [ ! -L "$target" ] || return 1
-  case "$target" in
-    /private/tmp/?*|/private/var/folders/*/*/T/?*) ;;
-    *) return 1 ;;
-  esac
-  if path_is_open "$target"; then
-    return 1
-  fi
-  local renamed="${target}.reclaim.$$"
-  if mv "$target" "$renamed" 2>/dev/null; then
-    rm -rf "$renamed" 2>/dev/null || true
+  [ -d "$dir" ] && [ ! -L "$dir" ] || return 0
+  local found=""
+  if ! found="$(find -P "$dir" ! -mmin "+${mins}" -print -quit 2>/dev/null)"; then
     return 0
   fi
-  return 1
+  [ -n "$found" ]
+}
+
+# Single deletion gate: every deletion goes through safe_remove <root> <path>.
+# Refuses anything not physically contained in its canonical non-symlink root,
+# any symlink at any level, or any open path. Returns 0 only when removed.
+safe_remove() {
+  local root="${1:-}"
+  local target="${2:-}"
+  [ "$OPEN_PATHS_READY" -eq 1 ] || return 1
+  [ -n "$root" ] && [ -n "$target" ] || return 1
+
+  local canon_root=""
+  canon_root="$(resolve_safe_root "$root" 2>/dev/null)" || return 1
+
+  while [ "${#target}" -gt 1 ] && [ "${target%/}" != "$target" ]; do
+    target="${target%/}"
+  done
+
+  [ ! -L "$target" ] || return 1
+  [ -e "$target" ] || return 1
+
+  case "$target" in
+    "$canon_root"/?*) ;;
+    *) return 1 ;;
+  esac
+
+  local canon_target=""
+  canon_target="$(realpath "$target" 2>/dev/null && printf x)" || return 1
+  local nl=$'\n'
+  canon_target="${canon_target%"${nl}x"}"
+  [ -n "$canon_target" ] || return 1
+  [ "$canon_target" = "$target" ] || return 1
+  case "$canon_target" in
+    "$canon_root"/?*) ;;
+    *) return 1 ;;
+  esac
+
+  if path_is_open "$canon_target"; then
+    return 1
+  fi
+
+  local base="${canon_target##*/}"
+  local parent="${canon_target%/*}"
+  if [ "$parent" != "$canon_root" ]; then
+    case "$parent" in
+      "$canon_root"/?*) ;;
+      *) return 1 ;;
+    esac
+  fi
+
+  case "$base" in
+    *.reclaim.*|.node-compile-cache-reclaim.*)
+      rm -rf -- "$canon_target" 2>/dev/null || return 1
+      [ ! -e "$canon_target" ] || return 1
+      return 0
+      ;;
+    node-compile-cache)
+      local trash="${parent}/.node-compile-cache-reclaim.$$"
+      if mv -- "$canon_target" "$trash" 2>/dev/null; then
+        rm -rf -- "$trash" 2>/dev/null || true
+        return 0
+      fi
+      return 1
+      ;;
+    *)
+      local renamed="${canon_target}.reclaim.$$"
+      if mv -- "$canon_target" "$renamed" 2>/dev/null; then
+        rm -rf -- "$renamed" 2>/dev/null || true
+        return 0
+      fi
+      return 1
+      ;;
+  esac
 }
 
 emit_metrics_and_notify() {
   local phase_mode="$1"
   local swept="$2"
 
+  local free_kb iused free_gib used_pct
   read -r free_kb iused free_gib used_pct <<< "$(disk_stats)"
-  ncc_bytes="$(compile_cache_dir_bytes "$USER_TMPDIR")"
-  tmp_entries="$(find /private/tmp -maxdepth 1 -mindepth 1 2>/dev/null | wc -l | tr -d ' ')"
-  case "$tmp_entries" in ''|*[!0-9]*) tmp_entries=0 ;; esac
+  local ncc_bytes
+  ncc_bytes="$(compile_cache_dir_bytes "$USER_TMPDIR" 0)"
+  local tmp_entries=0
+  if [ -n "$PRIVATE_TMP_ROOT" ]; then
+    tmp_entries="$(find -P "$PRIVATE_TMP_ROOT" -maxdepth 1 -mindepth 1 2>/dev/null | wc -l | tr -d ' ')"
+    case "$tmp_entries" in ''|*[!0-9]*) tmp_entries=0 ;; esac
+  fi
 
-  wt_total=0
-  for gitdir in "$HOME"/code/*/.git; do
+  local wt_total=0 gitdir repo cnt
+  for gitdir in "${HOME:-}"/code/*/.git; do
     [ -e "$gitdir" ] || continue
     repo="$(dirname "$gitdir")"
     cnt="$(git -C "$repo" worktree list --porcelain 2>/dev/null | grep -c '^worktree ' || true)"
@@ -225,14 +427,16 @@ emit_metrics_and_notify() {
     fi
   done
 
+  local ts
   ts="$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
   printf '{"ts":"%s","mode":"%s","free_gib":%s,"used_pct":%s,"inodes_used":%s,"ncc_dir_bytes":%s,"tmp_entries":%s,"linked_worktrees":%s,"swept":%s}\n' \
     "$ts" "$phase_mode" "$free_gib" "$used_pct" "$iused" "$ncc_bytes" "$tmp_entries" "$wt_total" "$swept" >> "$LOG_FILE"
 
+  local line_count tmp_log
   line_count="$(wc -l < "$LOG_FILE" | tr -d ' ')"
   if [ "$line_count" -gt "$MAX_LOG_LINES" ]; then
     tmp_log="$LOG_FILE.tmp.$$"
-    tail -n "$MAX_LOG_LINES" "$LOG_FILE" > "$tmp_log" && mv "$tmp_log" "$LOG_FILE"
+    tail -n "$MAX_LOG_LINES" "$LOG_FILE" > "$tmp_log" && mv -- "$tmp_log" "$LOG_FILE"
   fi
 
   # Notify on low disk. Always allow immediate escalation from warn -> urgent,
@@ -270,69 +474,116 @@ if [ "$MODE" = "--sweep" ]; then
     exit 0
   fi
 
-  # 1. Reclaim prior interrupted .reclaim.<pid> directories only when owning PID is dead.
-  if [ -n "$USER_TMPDIR" ]; then
-    for stale in "$USER_TMPDIR"/*.reclaim.* "$USER_TMPDIR"/.node-compile-cache-reclaim.*; do
-      [ -e "$stale" ] || continue
-      [ ! -L "$stale" ] || continue
-      reclaim_owner_alive "$stale" && continue
-      rm -rf "$stale" 2>/dev/null || true
-    done
-  fi
-  for stale in /private/tmp/*.reclaim.* "/private/tmp/claude-${UID_NUM}"/*/*.reclaim.*; do
-    [ -e "$stale" ] || continue
-    [ ! -L "$stale" ] || continue
-    reclaim_owner_alive "$stale" && continue
-    rm -rf "$stale" 2>/dev/null || true
-  done
-
-  # 2. Sweep $TMPDIR/node-compile-cache if it grew beyond ~5k files (160 KiB index) or is >24h old.
-  if [ -n "$USER_TMPDIR" ] && [ -d "$USER_TMPDIR/node-compile-cache" ] && [ ! -L "$USER_TMPDIR/node-compile-cache" ]; then
-    ncc_idx="$(compile_cache_dir_bytes "$USER_TMPDIR")"
-    if [ "$ncc_idx" -gt 163840 ] || [ -n "$(find "$USER_TMPDIR/node-compile-cache" -maxdepth 0 -mmin +$((TMPDIR_MAX_AGE_HOURS * 60)) 2>/dev/null)" ]; then
-      trash="$USER_TMPDIR/.node-compile-cache-reclaim.$$"
-      if mv "$USER_TMPDIR/node-compile-cache" "$trash" 2>/dev/null; then
-        rm -rf "$trash" 2>/dev/null || true
-        swept_count=$((swept_count + 1))
-      fi
-    fi
-  fi
-
-  # Collect a fresh lsof snapshot right before steps 3 & 4. Fail closed if lsof errors.
+  # Take the open-files snapshot BEFORE any deletion branch. Fail closed if lsof or parsing fails.
   if collect_open_paths; then
-    # 3. Sweep disposable test/review scratch folders in $TMPDIR older than TMPDIR_MAX_AGE_HOURS.
+    tmpdir_mins=$((TMPDIR_MAX_AGE_HOURS * 60))
+    tmp_mins=$((TMP_MAX_AGE_HOURS * 60))
+
+    # 1. Reclaim prior interrupted .reclaim.<pid> entries only when the suffix is a
+    #    numeric dead PID, past the age limit, physically contained, and not open.
     if [ -n "$USER_TMPDIR" ]; then
-      while IFS= read -r -d '' entry; do
-        if safe_delete_dir "$entry"; then
+      while IFS= read -r -d '' stale; do
+        reclaim_pid_is_dead "$stale" || continue
+        if [ -d "$stale" ]; then
+          has_recent_descendant "$stale" "$tmpdir_mins" && continue
+        fi
+        if safe_remove "$USER_TMPDIR" "$stale"; then
           swept_count=$((swept_count + 1))
         fi
-      done < <(find "$USER_TMPDIR" -maxdepth 1 -mindepth 1 -type d -mmin +$((TMPDIR_MAX_AGE_HOURS * 60)) \
+      done < <(find -P "$USER_TMPDIR" -maxdepth 1 -mindepth 1 ! -type l -mmin +"$tmpdir_mins" \
+        \( -name '*.reclaim.*' -o -name '.node-compile-cache-reclaim.*' \) -print0 2>/dev/null)
+    fi
+
+    if [ -n "$PRIVATE_TMP_ROOT" ]; then
+      while IFS= read -r -d '' stale; do
+        reclaim_pid_is_dead "$stale" || continue
+        if [ -d "$stale" ]; then
+          has_recent_descendant "$stale" "$tmp_mins" && continue
+        fi
+        if safe_remove "$PRIVATE_TMP_ROOT" "$stale"; then
+          swept_count=$((swept_count + 1))
+        fi
+      done < <(find -P "$PRIVATE_TMP_ROOT" -maxdepth 1 -mindepth 1 ! -type l -mmin +"$tmp_mins" \
+        -name '*.reclaim.*' -print0 2>/dev/null)
+
+      claude_root=""
+      if [ -e "$PRIVATE_TMP_ROOT/claude-${UID_NUM}" ]; then
+        claude_root="$(resolve_safe_root "$PRIVATE_TMP_ROOT/claude-${UID_NUM}" 2>/dev/null || true)"
+      fi
+      if [ -n "$claude_root" ]; then
+        case "$claude_root" in
+          "$PRIVATE_TMP_ROOT"/?*)
+            while IFS= read -r -d '' stale; do
+              reclaim_pid_is_dead "$stale" || continue
+              if [ -d "$stale" ]; then
+                has_recent_descendant "$stale" "$tmp_mins" && continue
+              fi
+              if safe_remove "$claude_root" "$stale"; then
+                swept_count=$((swept_count + 1))
+              fi
+            done < <(find -P "$claude_root" -maxdepth 2 -mindepth 2 ! -type l -mmin +"$tmp_mins" \
+              -name '*.reclaim.*' -print0 2>/dev/null)
+            ;;
+        esac
+      fi
+    fi
+
+    # 2. Sweep $USER_TMPDIR/node-compile-cache only when past age limit with no recent descendants
+    #    (no size-only eligibility), physically contained, and not open.
+    if [ -n "$USER_TMPDIR" ] && [ -d "$USER_TMPDIR/node-compile-cache" ] && [ ! -L "$USER_TMPDIR/node-compile-cache" ]; then
+      if ! has_recent_descendant "$USER_TMPDIR/node-compile-cache" "$tmpdir_mins"; then
+        if safe_remove "$USER_TMPDIR" "$USER_TMPDIR/node-compile-cache"; then
+          swept_count=$((swept_count + 1))
+        fi
+      fi
+    fi
+
+    # 3. Sweep disposable test/review scratch folders in $USER_TMPDIR older than TMPDIR_MAX_AGE_HOURS.
+    if [ -n "$USER_TMPDIR" ]; then
+      while IFS= read -r -d '' entry; do
+        has_recent_descendant "$entry" "$tmpdir_mins" && continue
+        if safe_remove "$USER_TMPDIR" "$entry"; then
+          swept_count=$((swept_count + 1))
+        fi
+      done < <(find -P "$USER_TMPDIR" -maxdepth 1 -mindepth 1 -type d -mmin +"$tmpdir_mins" \
+        ! -name '*.reclaim.*' ! -name '.node-compile-cache-reclaim.*' \
         \( -name 'fault-replay-*' -o -name 'fallow-audit-base-cache-*' -o -name 'kernel-t2-*' \
            -o -name 'template-*' -o -name 'verify-*' -o -name 'bun-cache-*' \
            -o -name 'bootstrap-cli-*' -o -name 'check-commits-*' -o -name 'kernel-lockfile-*' \
            -o -name 'kernel-trial-*' -o -name 'pinned-commit-*' \) -print0 2>/dev/null)
     fi
 
-    # 4. Sweep disposable agent scratchpads in /private/tmp older than TMP_MAX_AGE_HOURS.
-    tmp_mins=$((TMP_MAX_AGE_HOURS * 60))
-    while IFS= read -r -d '' entry; do
-      has_recent_descendant "$entry" "$tmp_mins" && continue
-      if safe_delete_dir "$entry"; then
-        swept_count=$((swept_count + 1))
-      fi
-    done < <(find /private/tmp -maxdepth 1 -mindepth 1 -type d -mmin +"$tmp_mins" \
-      \( -name 'pr-*' -o -name 'pr[0-9]*' -o -name 'verify-*' -o -name 'kernel-trial-*' -o -name 'comments-*' \) -print0 2>/dev/null)
-
-    if [ -d "/private/tmp/claude-${UID_NUM}" ]; then
-      while IFS= read -r -d '' sess; do
-        has_recent_descendant "$sess" "$tmp_mins" && continue
-        if safe_delete_dir "$sess"; then
+    # 4. Sweep disposable agent scratchpads in $PRIVATE_TMP_ROOT older than TMP_MAX_AGE_HOURS.
+    if [ -n "$PRIVATE_TMP_ROOT" ]; then
+      while IFS= read -r -d '' entry; do
+        has_recent_descendant "$entry" "$tmp_mins" && continue
+        if safe_remove "$PRIVATE_TMP_ROOT" "$entry"; then
           swept_count=$((swept_count + 1))
         fi
-      done < <(find "/private/tmp/claude-${UID_NUM}" -maxdepth 2 -mindepth 2 -type d -mmin +"$tmp_mins" -print0 2>/dev/null)
+      done < <(find -P "$PRIVATE_TMP_ROOT" -maxdepth 1 -mindepth 1 -type d -mmin +"$tmp_mins" \
+        ! -name '*.reclaim.*' \
+        \( -name 'pr-*' -o -name 'pr[0-9]*' -o -name 'verify-*' -o -name 'kernel-trial-*' -o -name 'comments-*' \) -print0 2>/dev/null)
+
+      claude_root=""
+      if [ -e "$PRIVATE_TMP_ROOT/claude-${UID_NUM}" ]; then
+        claude_root="$(resolve_safe_root "$PRIVATE_TMP_ROOT/claude-${UID_NUM}" 2>/dev/null || true)"
+      fi
+      if [ -n "$claude_root" ]; then
+        case "$claude_root" in
+          "$PRIVATE_TMP_ROOT"/?*)
+            while IFS= read -r -d '' sess; do
+              has_recent_descendant "$sess" "$tmp_mins" && continue
+              if safe_remove "$claude_root" "$sess"; then
+                swept_count=$((swept_count + 1))
+              fi
+            done < <(find -P "$claude_root" -maxdepth 2 -mindepth 2 -type d -mmin +"$tmp_mins" \
+              ! -name '*.reclaim.*' -print0 2>/dev/null)
+            ;;
+        esac
+      fi
     fi
   else
-    echo "disk_hygiene (--sweep): lsof failed; skipping tmp directory sweep to fail closed" >&2
+    echo "disk_hygiene (--sweep): lsof failed; skipping all deletions to fail closed" >&2
   fi
 fi
 
