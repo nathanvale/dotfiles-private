@@ -5,7 +5,7 @@
 // tests run from differs from source by exactly that leaf, the manifest's op
 // and uv digests, and the front door compiled from them, and the guard
 // refuses any other difference.
-import { describe, expect, test } from "bun:test";
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { appendFileSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { changedPaths, copyWithFakeReader, FAKE_MARKER, FAKE_OP_LAUNCHER, FAKE_READER_LOG, FAKE_UV_LAUNCHER, SHIPPED_ROOT, substitutedPluginRoot, verifySubstitutedCopy } from "./fixtures/plugin-copy.ts";
@@ -60,12 +60,30 @@ describe("shipped Keychain reader", () => {
 describe("substituted plugin copy", () => {
 	const digest = (text: string) => new Bun.CryptoHasher("sha256").update(text).digest("hex");
 	const manifest = (root: string) => JSON.parse(readFileSync(path.join(root, MANIFEST), "utf8")) as { sources: Record<string, Record<string, unknown>> };
+	// Built at describe scope rather than inside beforeAll because
+	// substitutedPluginRoot registers afterAll on its calling scope, which
+	// Bun 1.4 runs as soon as a hook returns.
+	const routine = substitutedPluginRoot();
+	const productionAnchor = substitutedPluginRoot({ reader: "fake", manifest: "shipped" });
+	const attended = substitutedPluginRoot({ reader: "shipped", manifest: "fixture" });
+	let guardCopy = "";
+	let routineManifest: Buffer;
+	let productionAnchorFrontDoor: Buffer;
+
+	beforeAll(() => {
+		guardCopy = copyWithFakeReader("connectors-copy-guard-");
+		routineManifest = readFileSync(path.join(routine, MANIFEST));
+		productionAnchorFrontDoor = readFileSync(path.join(productionAnchor, FRONT_DOOR));
+	}, 120_000);
+
+	afterAll(() => {
+		if (guardCopy !== "") rmSync(guardCopy, { recursive: true, force: true });
+	});
 
 	test("differs from source by exactly the Keychain leaf, the fake op and uv digests, and its recompiled front door", () => {
-		const copy = substitutedPluginRoot();
-		expect(changedPaths(SHIPPED_ROOT, copy)).toEqual([FRONT_DOOR, LEAF, MANIFEST]);
-		expect(readFileSync(path.join(copy, LEAF), "utf8")).toContain(FAKE_MARKER);
-		const [shipped, copied] = [manifest(SHIPPED_ROOT), manifest(copy)];
+		expect(changedPaths(SHIPPED_ROOT, routine)).toEqual([FRONT_DOOR, LEAF, MANIFEST]);
+		expect(readFileSync(path.join(routine, LEAF), "utf8")).toContain(FAKE_MARKER);
+		const [shipped, copied] = [manifest(SHIPPED_ROOT), manifest(routine)];
 		expect([copied.sources.op?.binarySha256, copied.sources.uv?.binarySha256]).toEqual([digest(FAKE_OP_LAUNCHER), digest(FAKE_UV_LAUNCHER)]);
 		for (const tool of ["op", "uv"]) delete shipped.sources[tool]?.binarySha256, delete copied.sources[tool]?.binarySha256;
 		expect(copied).toEqual(shipped);
@@ -77,38 +95,33 @@ describe("substituted plugin copy", () => {
 		// door carries the fake reader's log name. Minification drops the marker
 		// comment, so scanning for it would pass against either binary.
 		expect(shipped.includes("DOMAIN_CUSTODY_NOT_SUPPORTED")).toBe(true);
-		expect(readFileSync(path.join(substitutedPluginRoot(), FRONT_DOOR)).includes(FAKE_READER_LOG)).toBe(true);
+		expect(readFileSync(path.join(routine, FRONT_DOOR)).includes(FAKE_READER_LOG)).toBe(true);
 		expect(shipped.includes(FAKE_READER_LOG)).toBe(false);
 	});
 
 	test("the production-anchor copy keeps the shipped manifest bytes and the attended copy keeps the shipped reader", () => {
-		expect(changedPaths(SHIPPED_ROOT, substitutedPluginRoot({ reader: "fake", manifest: "shipped" }))).toEqual([FRONT_DOOR, LEAF]);
-		expect(changedPaths(SHIPPED_ROOT, substitutedPluginRoot({ reader: "shipped", manifest: "fixture" }))).toEqual([FRONT_DOOR, MANIFEST]);
+		expect(changedPaths(SHIPPED_ROOT, productionAnchor)).toEqual([FRONT_DOOR, LEAF]);
+		expect(changedPaths(SHIPPED_ROOT, attended)).toEqual([FRONT_DOOR, MANIFEST]);
 	});
 
 	test("the guard refuses a second changed file, another manifest change, an incomplete substitution, and a front door not compiled from the copy", () => {
-		const copy = copyWithFakeReader("connectors-copy-guard-");
-		try {
-			appendFileSync(path.join(copy, SECOND), "\n// changed\n");
-			expect(() => verifySubstitutedCopy(copy)).toThrow(`substituted plugin copy does not change exactly ${JSON.stringify([FRONT_DOOR, LEAF, MANIFEST])}: ${JSON.stringify([FRONT_DOOR, LEAF, MANIFEST, SECOND])}`);
-			writeFileSync(path.join(copy, SECOND), readFileSync(path.join(SHIPPED_ROOT, SECOND)));
-			const widened = manifest(copy);
-			widened.sources.op = { ...widened.sources.op, sha256: "0".repeat(64) };
-			writeFileSync(path.join(copy, MANIFEST), JSON.stringify(widened));
-			expect(() => verifySubstitutedCopy(copy)).toThrow("substituted plugin copy changes a manifest field other than the fake op and uv digests");
-			writeFileSync(path.join(copy, MANIFEST), readFileSync(path.join(substitutedPluginRoot(), MANIFEST)));
-			// A front door compiled from other source beside a correctly
-			// substituted tree: it would run without the copy's fake digests.
-			const compiled = readFileSync(path.join(copy, FRONT_DOOR));
-			writeFileSync(path.join(copy, FRONT_DOOR), readFileSync(path.join(substitutedPluginRoot({ reader: "fake", manifest: "shipped" }), FRONT_DOOR)));
-			expect(() => verifySubstitutedCopy(copy)).toThrow("substituted plugin copy's bin/connectors was not compiled from its substituted source");
-			writeFileSync(path.join(copy, FRONT_DOOR), compiled);
-			verifySubstitutedCopy(copy);
-			writeFileSync(path.join(copy, MANIFEST), readFileSync(path.join(SHIPPED_ROOT, MANIFEST)));
-			writeFileSync(path.join(copy, LEAF), readFileSync(path.join(SHIPPED_ROOT, LEAF)));
-			expect(() => verifySubstitutedCopy(copy)).toThrow(`substituted plugin copy does not change exactly ${JSON.stringify([FRONT_DOOR, LEAF, MANIFEST])}: ${JSON.stringify([FRONT_DOOR])}`);
-		} finally {
-			rmSync(copy, { recursive: true, force: true });
-		}
+		appendFileSync(path.join(guardCopy, SECOND), "\n// changed\n");
+		expect(() => verifySubstitutedCopy(guardCopy)).toThrow(`substituted plugin copy does not change exactly ${JSON.stringify([FRONT_DOOR, LEAF, MANIFEST])}: ${JSON.stringify([FRONT_DOOR, LEAF, MANIFEST, SECOND])}`);
+		writeFileSync(path.join(guardCopy, SECOND), readFileSync(path.join(SHIPPED_ROOT, SECOND)));
+		const widened = manifest(guardCopy);
+		widened.sources.op = { ...widened.sources.op, sha256: "0".repeat(64) };
+		writeFileSync(path.join(guardCopy, MANIFEST), JSON.stringify(widened));
+		expect(() => verifySubstitutedCopy(guardCopy)).toThrow("substituted plugin copy changes a manifest field other than the fake op and uv digests");
+		writeFileSync(path.join(guardCopy, MANIFEST), routineManifest);
+		// A front door compiled from other source beside a correctly
+		// substituted tree: it would run without the copy's fake digests.
+		const compiled = readFileSync(path.join(guardCopy, FRONT_DOOR));
+		writeFileSync(path.join(guardCopy, FRONT_DOOR), productionAnchorFrontDoor);
+		expect(() => verifySubstitutedCopy(guardCopy)).toThrow("substituted plugin copy's bin/connectors was not compiled from its substituted source");
+		writeFileSync(path.join(guardCopy, FRONT_DOOR), compiled);
+		verifySubstitutedCopy(guardCopy);
+		writeFileSync(path.join(guardCopy, MANIFEST), readFileSync(path.join(SHIPPED_ROOT, MANIFEST)));
+		writeFileSync(path.join(guardCopy, LEAF), readFileSync(path.join(SHIPPED_ROOT, LEAF)));
+		expect(() => verifySubstitutedCopy(guardCopy)).toThrow(`substituted plugin copy does not change exactly ${JSON.stringify([FRONT_DOOR, LEAF, MANIFEST])}: ${JSON.stringify([FRONT_DOOR])}`);
 	});
 });

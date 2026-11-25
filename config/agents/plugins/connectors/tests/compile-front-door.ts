@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 // The package's build script owns the compile flags and the signing step; a
@@ -27,8 +28,15 @@ function buildSteps(entry: string, outfile: string): string[][] {
 }
 
 export function compileFrontDoor(entry: string, outfile: string): void {
-	for (const step of buildSteps(entry, outfile)) {
-		const ran = Bun.spawnSync(step, { stdout: "pipe", stderr: "pipe" });
-		if (ran.exitCode !== 0) throw new Error(new TextDecoder().decode(ran.stderr));
+	// Run bun build in a disposable working directory so any temporary
+	// .bun-build artifact it leaves behind never lands inside the plugin root.
+	const workdir = mkdtempSync(path.join(os.tmpdir(), "connectors-compile-"));
+	try {
+		for (const step of buildSteps(path.resolve(entry), path.resolve(outfile))) {
+			const ran = Bun.spawnSync(step, { cwd: workdir, stdout: "pipe", stderr: "pipe" });
+			if (ran.exitCode !== 0) throw new Error(new TextDecoder().decode(ran.stderr));
+		}
+	} finally {
+		rmSync(workdir, { recursive: true, force: true });
 	}
 }
