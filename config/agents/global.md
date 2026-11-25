@@ -97,8 +97,7 @@
   `$HOME/code/bun-typescript-template/README.md` for bootstrap.
 - All personal, project and engineering work: enter through
   `$HOME/.config/context/vault.md` before execution. Follow the selected vault's
-  Repository Instructions and workflow owners; use `context-advisor` when
-  ownership is unclear.
+  Repository Instructions and workflow owners.
 - Before any write to the configured vault, use the installed
   `my-second-brain-playground:vault-steward` route: run `begin` for the exact
   paths, then edit only its returned candidate worktree. Never edit the
@@ -188,8 +187,9 @@
   implementation.
 - Module, interface, or seam design: use `codebase-design` before
   implementation.
-- Pattern-fit question or named software or AI-agent pattern claim: use
-  `pattern-referee` only after architecture pressure exists.
+- Tool or agent files under `$HOME`: follow
+  `$HOME/code/agent-engineering/docs/adr/0001-local-state-and-domain-storage-boundaries.md`
+  (Local state and domain storage boundaries) and the `xdg` skill.
 - Before the first edit, reconcile the request, accepted decisions, current
   diff, and named spec or handoff. State required outcomes, exclusions, and the
   stop boundary.

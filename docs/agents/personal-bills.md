@@ -54,7 +54,6 @@
 ## Act
 
 1. Route the requested work through the applicable owning skill, such as
-   `context-advisor` for unclear placement,
    the native Harness browser ([`browser-automation.md`](browser-automation.md))
    for bill-payment portal work, `gog-gmail` for Gmail,
    `gog-calendar` for calendar work, and

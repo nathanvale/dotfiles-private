@@ -7,16 +7,16 @@ const repoRoot = resolve(import.meta.dir, "../..");
 const pluginRoot = join(repoRoot, "config/agents/plugins/personal");
 // Independent oracle: preserved identities from the pre-migration discovery matrix.
 const codexNames = [
-	"bestie", "bestie-chapter-design", "ci-reproduce", "ci-testbed", "classic-cinema", "context-advisor", "credential-custody",
+	"bestie", "bestie-chapter-design", "ci-reproduce", "ci-testbed", "classic-cinema", "credential-custody",
 	"delivery-slice", "design-parity-session", "draft-message", "ecosystem-review", "gh-account-switch", "home-assistant-use",
-	"imazing-archive", "imessage-reader", "kate-berry-creative-director", "last30days", "linear-intake", "one-password", "pattern-referee",
+	"imazing-archive", "imessage-reader", "kate-berry-creative-director", "last30days", "linear-intake", "one-password",
 	"summarize",
 	"test-design", "test-runner", "timesheets", "xero", "xero-cash-coding",
 ];
 const claudeNames = [
-	"bestie", "bestie-chapter-design", "ci-reproduce", "ci-testbed", "classic-cinema", "context-advisor", "credential-custody",
+	"bestie", "bestie-chapter-design", "ci-reproduce", "ci-testbed", "classic-cinema", "credential-custody",
 	"delivery-slice", "design-parity-session", "draft-message", "ecosystem-review", "gh-account-switch", "home-assistant-use",
-	"imazing-archive", "imessage-reader", "kate-berry-creative-director", "last30days", "linear-intake", "one-password", "pattern-referee",
+	"imazing-archive", "imessage-reader", "kate-berry-creative-director", "last30days", "linear-intake", "one-password",
 	"summarize",
 	"test-design", "test-runner", "timesheets", "xero", "xero-cash-coding",
 ];

@@ -72,6 +72,7 @@ jobs:
             bin/test/cloudflare-access-headers-test.sh
             bin/test/codex-ambient-credential-boundary-test.sh
             bin/test/codex-managed-install-test.sh
+            bin/test/disk-hygiene-test.sh
             bin/test/generic-credential-consumer-test.sh
             bin/test/ghh-test.sh
             bin/test/herdr-gui-server-test.sh
@@ -126,12 +127,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - plugin: connectors
-            shard: 1
-            shards: 2
-          - plugin: connectors
-            shard: 2
-            shards: 2
           - plugin: monash
             shard: 1
             shards: 1
@@ -189,109 +184,6 @@ jobs:
       - name: Prepare root and independently locked dependencies
         id: preparation
         run: bun run prepare:check -- --receipt-dir "$RUNNER_TEMP/dotfiles-preparation"
-      - name: Prepare the official MCPorter process fixture
-        if: ${{ matrix.plugin == 'connectors' }}
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          fixture_dir="$RUNNER_TEMP/connectors-mcporter-release"
-          mkdir -m 0700 "$fixture_dir"
-          # Download immutable asset IDs through GitHub's binary API, avoiding the failing browser route.
-          curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
-            --retry 3 --retry-all-errors --retry-max-time 120 --max-time 120 \
-            --header 'Accept: application/octet-stream' \
-            --header "Authorization: Bearer $GITHUB_TOKEN" \
-            'https://api.github.com/repos/openclaw/mcporter/releases/assets/581052952' \
-            --output "$fixture_dir/mcporter_0.14.0_darwin_arm64.tar.gz"
-          curl --proto '=https' --tlsv1.2 --fail --location --silent --show-error \
-            --retry 3 --retry-all-errors --retry-max-time 120 --max-time 120 \
-            --header 'Accept: application/octet-stream' \
-            --header "Authorization: Bearer $GITHUB_TOKEN" \
-            'https://api.github.com/repos/openclaw/mcporter/releases/assets/581052957' \
-            --output "$fixture_dir/provenance.json"
-          printf '%s  %s\n' \
-            '4e4a0c579219ffc0da07ed95196c2c25f278b0d432d232c9554ee43118f5150b' \
-            "$fixture_dir/mcporter_0.14.0_darwin_arm64.tar.gz" \
-            '7a4256c6a3a921e2319386c3142ec33b4f0b5d693af5c652fe97ee884f30f2ab' \
-            "$fixture_dir/provenance.json" | shasum -a 256 -c -
-          /usr/bin/tar -xzf "$fixture_dir/mcporter_0.14.0_darwin_arm64.tar.gz" -C "$fixture_dir" mcporter
-          printf '%s  %s\n' \
-            '01d99ede8b6a88dd282eaeda2afb7086dca5bdbc04c05c8c21744703575adb27' \
-            "$fixture_dir/mcporter" | shasum -a 256 -c -
-          printf 'CONNECTORS_OFFICIAL_RELEASE_FIXTURE=%s\n' "$fixture_dir" >> "$GITHUB_ENV"
-      - name: Prepare the signed official mise fixture for Connectors setup
-        if: ${{ !cancelled() && steps.preparation.outcome == 'success' && matrix.plugin == 'connectors' }}
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          fixture_root="$RUNNER_TEMP/connectors-mise-fixture"
-          install -d -m 0700 "$fixture_root/downloads"
-          # Asset IDs are the manifest, signature and macOS arm64 archive for v2026.9.12.
-          release="https://api.github.com/repos/jdx/mise/releases/assets"
-          curl --proto '=https' --tlsv1.2 --fail --location --retry 3 --retry-all-errors --retry-max-time 120 --max-time 120 \
-            --header 'Accept: application/octet-stream' \
-            --header "Authorization: Bearer $GITHUB_TOKEN" \
-            "$release/576716661" --output "$fixture_root/downloads/SHASUMS256.txt"
-          curl --proto '=https' --tlsv1.2 --fail --location --retry 3 --retry-all-errors --retry-max-time 120 --max-time 120 \
-            --header 'Accept: application/octet-stream' \
-            --header "Authorization: Bearer $GITHUB_TOKEN" \
-            "$release/576716657" --output "$fixture_root/downloads/SHASUMS256.txt.minisig"
-          curl --proto '=https' --tlsv1.2 --fail --location --retry 3 --retry-all-errors --retry-max-time 120 --max-time 120 \
-            --header 'Accept: application/octet-stream' \
-            --header "Authorization: Bearer $GITHUB_TOKEN" \
-            "$release/576717096" --output "$fixture_root/downloads/mise.tar.xz"
-          # shellcheck disable=SC2016 # Bun, not the shell, expands the JavaScript template literals.
-          mise_binary="$(XDG_STATE_HOME="$fixture_root/state" CONNECTORS_MISE_FIXTURE_ROOT="$fixture_root" bun -e '
-            import { installVerifiedMise } from "./config/agents/plugins/connectors/bin/setup/mise.ts";
-            const root = process.env.CONNECTORS_MISE_FIXTURE_ROOT;
-            if (!root) throw new Error("fixture root missing");
-            const result = installVerifiedMise({
-              archiveFile: `${root}/downloads/mise.tar.xz`,
-              manifestFile: `${root}/downloads/SHASUMS256.txt`,
-              signatureFile: `${root}/downloads/SHASUMS256.txt.minisig`,
-              stateDirectory: `${root}/state/connectors/setup/mise`,
-            });
-            if (!result.ok) throw new Error(`official mise fixture verification failed: ${result.reason}`);
-            console.log(result.executable);
-          ')"
-          printf 'CONNECTORS_TEST_MISE_BINARY=%s\n' "$mise_binary" >> "$GITHUB_ENV"
-          printf 'CONNECTORS_TEST_MISE_RELEASE_DIR=%s\n' "$fixture_root/downloads" >> "$GITHUB_ENV"
-      - name: Prepare the signed official op fixture for compiled setup
-        if: ${{ !cancelled() && steps.preparation.outcome == 'success' && matrix.plugin == 'connectors' }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          fixture_root="$RUNNER_TEMP/connectors-op-fixture"
-          install -d -m 0700 "$fixture_root"
-          package="$fixture_root/op_apple_universal_v2.39.0.pkg"
-          curl --proto '=https' --tlsv1.2 --fail --location --retry 3 --max-time 120 \
-            'https://cache.agilebits.com/dist/1P/op2/pkg/v2.39.0/op_apple_universal_v2.39.0.pkg' \
-            --output "$package"
-          printf '%s  %s\n' \
-            'bde261468f3232484e2738e337e39c674c11a4537f4c6ed314f933eae558a405' \
-            "$package" | shasum -a 256 -c -
-          # Both checks consult Apple's notary service, which fails transiently
-          # on hosted runners. Retry the whole verification; every assertion
-          # must pass on one attempt, so a bad package still fails closed.
-          verify_package() {
-            signature="$(/usr/sbin/pkgutil --check-signature "$package")" &&
-              grep -Fq 'Status: signed by a developer certificate issued by Apple for distribution' <<< "$signature" &&
-              grep -Fq 'Notarization: trusted by the Apple notary service' <<< "$signature" &&
-              grep -Fq 'Developer ID Installer: AgileBits Inc. (2BUA8C4S2C)' <<< "$signature" &&
-              assessment="$(/usr/sbin/spctl --assess --type install -vv "$package" 2>&1)" &&
-              grep -Fq 'source=Notarized Developer ID' <<< "$assessment" &&
-              grep -Fq 'origin=Developer ID Installer: AgileBits Inc. (2BUA8C4S2C)' <<< "$assessment"
-          }
-          for attempt in 1 2 3 4 5 6; do
-            verify_package && break
-            if [ "$attempt" = 6 ]; then echo "::error::op package trust verification failed after $attempt attempts"; exit 1; fi
-            sleep 10
-          done
-          printf 'CONNECTORS_TEST_OP_PACKAGE=%s\n' "$package" >> "$GITHUB_ENV"
       - name: Run this shard of the plugin's tests
         if: ${{ !cancelled() && steps.preparation.outcome == 'success' }}
         working-directory: config/agents/plugins/${{ matrix.plugin }}

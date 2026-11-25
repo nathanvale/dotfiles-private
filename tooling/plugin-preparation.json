@@ -2,12 +2,6 @@
 	"version": 1,
 	"plugins": [
 		{
-			"name": "connectors",
-			"path": "config/agents/plugins/connectors",
-			"ownership": "no-nested-install",
-			"reason": "Connectors tests use local tools and do not carry a Bun lockfile."
-		},
-		{
 			"name": "monash",
 			"path": "config/agents/plugins/monash",
 			"ownership": "no-nested-install",
