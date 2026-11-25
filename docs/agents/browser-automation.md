@@ -6,8 +6,8 @@ Browser Use are retired by
 `browser-lanes`, and `browser-lane` are not routes.
 
 For approved unattended website login in Pi, Claude Code or Codex, use the
-dedicated Agent Browser route owned by the
-[1Password login reference](../../config/agents/plugins/personal/library/one-password/references/agent-browser.md).
+dedicated Agent Browser route owned by the `one-password` skill's Agent Browser
+reference.
 [ADR-0015](../adr/0015-shared-unattended-browser-credentials.md) records this
 exception. Keep ordinary personal Chrome work on the native surface below.
 
@@ -23,8 +23,7 @@ exception. Keep ordinary personal Chrome work on the native surface below.
 - Codex `@Chrome` unavailable for a signed-in task: stop and ask Nathan to
   connect Chrome. `@Browser` has none of his sessions, so it is not a
   substitute for signed-in work.
-- A skill that names its own surface keeps it. The
-  [timesheets workflow](../../config/agents/plugins/personal/library/timesheets/SKILL.md)
+- A skill that names its own surface keeps it. The `timesheets` skill
   uses its dedicated Agent Browser session for approved login, draft preparation,
   screenshot review and separately approved submission.
 
@@ -32,7 +31,7 @@ exception. Keep ordinary personal Chrome work on the native surface below.
 
 - Nathan completes sign-in unless he has authorised the workflow's
   exact allowlisted username/password login. That scoped exception is owned by
-  [one-password login reference](../../config/agents/plugins/personal/library/one-password/references/browser-login.md).
+  the `one-password` skill's browser-login reference.
   CAPTCHA, MFA, passkey, device-trust and recovery remain human handoffs.
 - Stay in the visible task tab, plus a child tab the task workflow opens in
   the same native browser.

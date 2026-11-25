@@ -12,12 +12,6 @@
 		".agents/runtime/cli-command-facade",
 		".agents/runtime/cli-test-fixtures",
 		".agents/runtime/session-corpus",
-		"config/agents/plugins/personal/library/classic-cinema",
-		"config/agents/plugins/personal/library/test-runner",
-		"config/agents/plugins/personal/library/xero",
-		"config/agents/plugins/personal/library/xero-cash-coding/helper",
-		"config/agents/plugins/personal/library/imazing-archive/helper",
-		"config/agents/plugins/personal/library/bestie-chapter-design/helper",
 		"config/agents/plugins/proof",
 		"apps/vscode/*",
     "packages/remote-dev"
@@ -30,8 +24,7 @@
 	"scripts": {
 		"biome:check": "biome check --diagnostic-level=error .",
 		"check": "bun run check:core && bun run --silent test:plugins",
-		"check:core": "git diff --check && bun run test:model-selection && bun run test:credential-custody && bun run --silent check:plugin-shards && bun run biome:check && bun run typecheck && bun run test && bun run test:hooks && bun run test:browser-login && bun run test:quality:repository && bun run --silent quality:fallow && bun run --silent quality:fallow:runtime",
-		"test:credential-custody": "python3 -m unittest discover -s config/agents/plugins/personal/library/credential-custody/tests -v",
+		"check:core": "git diff --check && bun run test:model-selection && bun run --silent check:plugin-shards && bun run biome:check && bun run typecheck && bun run test && bun run test:hooks && bun run test:quality:repository && bun run --silent quality:fallow && bun run --silent quality:fallow:runtime",
 		"test:model-selection": "python3 -m unittest discover -s bin/test -p test_model_selection_preflight.py -v",
 		"check:plugin-shards": "bun run tooling/plugin-test-shards.ts",
 		"check:write": "biome check --write .",
@@ -45,13 +38,10 @@
 		"quality:fallow:runtime": "bun run tooling/fallow-runtime-audit.ts",
 		"test": "bun run --filter '*' test",
 		"test:hooks": "bun test config/agents/claude/hooks",
-		"test:browser-login": "bun test config/agents/plugins/personal/library/one-password/tests",
 		"test:plugins": "bun run tooling/plugin-tests.ts",
 		"test:quality:repository": "bun test tooling/repository-quality/native-git-hook.test.ts tooling/repository-quality/workspace-manifest.test.ts tooling/fallow-runtime-audit.test.ts tooling/repository-quality/plugin-tests.test.ts tooling/repository-quality/plugin-test-shards.test.ts tooling/repository-quality/plugin-preparation.test.ts tooling/plugin-preparation.test.ts tooling/repository-quality/typescript-ownership.test.ts tooling/repository-quality/personal-plugin.test.ts tooling/vscode/shared.test.ts tooling/migration-freeze-check.test.ts",
-		"typecheck": "tsc --noEmit -p tsconfig.json && bun run --filter '*' typecheck && bun run typecheck:browser-login",
-		"typecheck:browser-login": "tsc --ignoreConfig --noEmit --allowJs --checkJs --module nodenext --moduleResolution nodenext --target es2022 --types bun --skipLibCheck config/agents/plugins/personal/library/one-password/scripts/browser-login.mjs config/agents/plugins/personal/library/one-password/scripts/agent-browser-provider.mjs",
+		"typecheck": "tsc --noEmit -p tsconfig.json && bun run --filter '*' typecheck",
 		"validate": "bun run check && bun run lint:scripts && bun run lint:workflows",
-		"personal:build": "bun run --filter classic-cinema-scripts --filter test-runner-scripts --filter @local/xero-skill --filter imazing-archive --filter bestie-chapter-check --filter xero-history build:bundle && bun build ./config/agents/plugins/personal/library/one-password/scripts/agent-browser-provider.mjs --compile --target=bun-darwin-arm64 --outfile ./config/agents/plugins/personal/library/one-password/dist/agent-browser-one-password",
 		"vscode": "bun run tooling/vscode/cli.ts"
 	},
 	"devDependencies": {
