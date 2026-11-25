@@ -37,7 +37,7 @@ The vault owns Nathan's plans, research, synthesis, project memory, status,
 personal reasoning, handoffs, durable lessons, and cross-repository context.
 
 Before creating or relocating an artifact, follow
-`$HOME/code/dotfiles/docs/agents/work-placement.md`. Keep vault project packets
+`$HOME/code/wiki-personal/wiki/systems/work-placement.md`. Keep vault project packets
 in the vault when their executable implementation moves to a code repository.
 
 ## Write Authority
