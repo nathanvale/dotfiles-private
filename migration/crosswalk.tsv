@@ -1685,25 +1685,25 @@ config/opencode/skills/skill-creator/scripts/package_skill.py	archive	nathan		pl
 config/opencode/skills/skill-creator/scripts/quick_validate.py	archive	nathan		planned	
 config/opencode/themes/night-owl.json	archive	nathan		planned	
 config/opencode/tui.jsonc	archive	nathan		planned	
-docs/agents/architecture-decisions.md	agent-engineering	engineering-coordinator		planned	
+docs/agents/architecture-decisions.md	agent-engineering	engineering-coordinator	agent-engineering:docs/agents/architecture-decisions.md	moved	agent-engineering@0917e681
 docs/agents/beads.md	skills-private	skills-coordinator		planned	
 docs/agents/browser-authorization.md	skills-private	skills-coordinator		planned	
 docs/agents/browser-automation.md	wiki-personal	wiki-coordinator		planned	
-docs/agents/coding-standards.md	agent-engineering	engineering-coordinator		planned	
-docs/agents/determinism-and-steering.md	agent-engineering	engineering-coordinator		planned	
-docs/agents/diagnostic-traps.md	agent-engineering	engineering-coordinator		planned	
+docs/agents/coding-standards.md	agent-engineering	engineering-coordinator	agent-engineering:docs/agents/coding-standards.md	moved	agent-engineering@0917e681
+docs/agents/determinism-and-steering.md	agent-engineering	engineering-coordinator	agent-engineering:docs/agents/determinism-and-steering.md	moved	agent-engineering@0917e681
+docs/agents/diagnostic-traps.md	agent-engineering	engineering-coordinator	agent-engineering:docs/agents/diagnostic-traps.md	moved	agent-engineering@0917e681
 docs/agents/email.md	delete-after-inline	wiki-coordinator		planned	
 docs/agents/herdr-cast.md	skills-private	skills-coordinator		planned	
 docs/agents/herdr-control.md	skills-private	skills-coordinator		planned	
 docs/agents/herdr-projects.md	skills-private	skills-coordinator		planned	
 docs/agents/herdr-terminal.md	skills-private	skills-coordinator		planned	
-docs/agents/instruction-maintenance.md	agent-engineering	engineering-coordinator		planned	
+docs/agents/instruction-maintenance.md	agent-engineering	engineering-coordinator	agent-engineering:docs/agents/instruction-maintenance.md	moved	agent-engineering@0917e681
 docs/agents/mac-storage.md	nathanvale-skills	skills-coordinator		planned	
 docs/agents/model-selection.md	skills-private	skills-coordinator		planned	
 docs/agents/personal-bills.md	skills-private	skills-coordinator		planned	
 docs/agents/session-history.md	skills-private	skills-coordinator		planned	
 docs/agents/skills.md	wiki-personal	wiki-coordinator		planned	
-docs/agents/startup-prompt-budget.md	agent-engineering	engineering-coordinator		planned	
+docs/agents/startup-prompt-budget.md	agent-engineering	engineering-coordinator	agent-engineering:docs/agents/startup-prompt-budget.md	moved	agent-engineering@0917e681
 docs/agents/tart-vm-qualification.md	wiki-personal	wiki-coordinator		planned	
 docs/agents/third-party-skills.md	wiki-personal	wiki-coordinator		planned	
 docs/agents/work-placement.md	wiki-personal	wiki-coordinator		planned	
@@ -1714,8 +1714,8 @@ docs/research/2026-09-09-night-owl-palette-audit.md	wiki-personal	wiki-coordinat
 docs/research/2026-09-09-tart-vm-qualification.md	wiki-personal	wiki-coordinator		planned	
 docs/research/2026-09-12-agent-hook-timing.md	wiki-personal	wiki-coordinator		planned	
 docs/research/terminal-colour-environment-boundary.md	wiki-personal	wiki-coordinator		planned	
-docs/standards/CODING_STANDARDS.md	agent-engineering	engineering-coordinator		planned	
-docs/standards/lessons.md	agent-engineering	engineering-coordinator		planned	
+docs/standards/CODING_STANDARDS.md	agent-engineering	engineering-coordinator	agent-engineering:docs/standards/CODING_STANDARDS.md	moved	agent-engineering@0917e681
+docs/standards/lessons.md	agent-engineering	engineering-coordinator	agent-engineering:docs/standards/lessons.md	moved	agent-engineering@0917e681
 receipts/standards-research-connectors-upstream.md	archive	dotfiles		planned	
 tooling/plugin-preparation.json	follow-plugins	skills-coordinator		planned	
 tooling/plugin-preparation.test.ts	follow-plugins	skills-coordinator		planned	
