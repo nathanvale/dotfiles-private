@@ -58,7 +58,7 @@ Source availability is part of the result:
 ## Explicit Register Refresh
 
 1. Resolve the configured vault from `~/.config/context/vault.md`.
-2. Use `context-advisor` when the target register is missing or ownership is
+2. Stop and ask Nathan when the target register is missing or ownership is
    ambiguous.
 3. Update the existing session-register owner. Do not create a second register.
 4. Record only safe metadata and short synthesis: session ID, title, source,

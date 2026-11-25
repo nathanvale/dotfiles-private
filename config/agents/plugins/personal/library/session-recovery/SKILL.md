@@ -39,7 +39,6 @@ durable projects or captures. Never write from the initial scan.
 ## Dependencies
 
 - Bun: hard dependency for scan, extract, and ledger validation.
-- `context-advisor`: hard dependency before owner selection or durable writes.
 - `grilling`: hard dependency before candidate approval.
 - Configured Super-vault: write owner. Missing state blocks writes; never create
   a fallback vault.

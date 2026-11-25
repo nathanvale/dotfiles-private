@@ -52,7 +52,7 @@ workflow is requested; its primary-session prerequisites remain its own.
 | Wayfinder | Vault Analyst for questions/options; current planning owner holds unresolved state |
 | Teacher | Vault Analyst proposes lessons; owning skill/code receives authorized improvements |
 | Idea Scout | Vault Analyst proposes ideas; coordinator routes and Nathan resolves consequential choices |
-| Context Librarian | Vault Analyst using context-advisor for placement advice; content stays with its steward |
+| Context Librarian | Vault Analyst for placement advice; content stays with its steward |
 | Vault Caretaker | Vault Steward runs approved checks; fixes and maintenance remain separately scoped |
 | Continuity Keeper | Existing checkpoint and vault-steward workflows; no new Git manager |
 | Casting Director | Coordinator resolves installed capabilities through their existing supply-chain owner |

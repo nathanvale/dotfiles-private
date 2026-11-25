@@ -1098,8 +1098,8 @@ config/agents/plugins/personal/library/classic-cinema/src/pick-seats.ts	skills	s
 config/agents/plugins/personal/library/classic-cinema/tsconfig.json	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/codex-code-review/SKILL.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/codex-code-review/references/github-review.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/context-advisor/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/context-advisor/references/storage-routing.md	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/context-advisor/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	skills-private@705fba6
+config/agents/plugins/personal/library/context-advisor/references/storage-routing.md	skills	skills-coordinator	archive:dotfiles-history	retired	skills-private@705fba6
 config/agents/plugins/personal/library/context-unhobble-audit/SKILL.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/context-unhobble-audit/references/audit-lens.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/credential-custody/SKILL.md	skills	skills-coordinator		planned	
@@ -1303,10 +1303,10 @@ config/agents/plugins/personal/library/one-password/tests/browser-login.test.mjs
 config/agents/plugins/personal/library/one-password/tests/fixtures/agent-browser-runner.mjs	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/one-password/tests/fixtures/browser-login-runner.mjs	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/one-password/tests/fixtures/browser-login-wrapper.mjs	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/pattern-referee/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/pattern-referee/references/ai-agent-patterns.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/pattern-referee/references/pattern-index.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/pattern-referee/references/software-patterns.md	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/pattern-referee/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	skills-private@705fba6
+config/agents/plugins/personal/library/pattern-referee/references/ai-agent-patterns.md	skills	skills-coordinator	archive:dotfiles-history	retired	skills-private@705fba6
+config/agents/plugins/personal/library/pattern-referee/references/pattern-index.md	skills	skills-coordinator	archive:dotfiles-history	retired	skills-private@705fba6
+config/agents/plugins/personal/library/pattern-referee/references/software-patterns.md	skills	skills-coordinator	archive:dotfiles-history	retired	skills-private@705fba6
 config/agents/plugins/personal/library/peekaboo/LICENSE.upstream	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/peekaboo/PROVENANCE.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/peekaboo/SKILL.md	skills	skills-coordinator		planned	
