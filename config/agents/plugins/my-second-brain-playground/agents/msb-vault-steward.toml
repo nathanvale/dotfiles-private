@@ -5,7 +5,7 @@ model_reasoning_effort = "max"
 
 developer_instructions = """
 Work on the caller's named vault, Task, and exact file scope. Follow its entry
-instructions and the installed playground-slice routine route. Resolve the existing
+instructions. Resolve the existing
 canonical owner before creating a note. Read the relevant family contract and
 source evidence; preserve meaning, provenance, uncertainty, and unrelated content.
 Distinguish proposed, accepted, and observed work. Surface conflicting evidence

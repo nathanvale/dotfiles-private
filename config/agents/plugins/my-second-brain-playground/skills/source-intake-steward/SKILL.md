@@ -53,9 +53,8 @@ run. A lane refusal means no model call; report it instead of switching route.
 ## 1. Foreground custody: recover the exact run and its grants
 
 Read the project packet's README and Goal, the accepted Source Intake Steward
-Spec revision, the Ticket, and the named Bead. Follow
-[`beads-workflow`](../beads-workflow/SKILL.md) for the dispatched native `bd`
-store gate, claim, checkpoint, and session binding. Use only your actual session
+Spec revision, the Ticket, and the named Bead. Use native `bd` for the
+dispatched store gate, claim, checkpoint, and session binding. Use only your actual session
 identity; report a missing or inherited binding instead of replacing another
 Task's binding. On resume, reuse this run's Bead and private receipt, and
 append this session's identity and item-bearing log locations (as step 2

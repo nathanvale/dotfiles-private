@@ -1,15 +1,10 @@
 # My Second Brain Playground
 
 Build new My Second Brain skills here, one usable vertical slice at a time.
-Use [playground-slice](skills/playground-slice/SKILL.md) to resume the baseline,
-choose the next experiment, and prove an agreed improvement through real use.
-Use [evaluate-slice](skills/evaluate-slice/SKILL.md) to define observable criteria
-and obtain independent process, persistence, and recovery evidence. Track new
-work by its project's declared owner: a Beads-adopted project tracks Tasks in
-Beads through native `bd` and beads-workflow, with msb-workflow for session
-binding and recovery only; an already-adopted legacy project keeps its Agent
-Ledger Task route; a vault-native project may have no execution store. The
-slice skill owns each route.
+Track new work by its project's declared owner: a Beads-adopted project tracks
+Tasks in Beads through native `bd`, with `msb-workflow` for session binding and
+recovery only; an already-adopted legacy project keeps its Agent Ledger Task
+route; a vault-native project may have no execution store.
 The first slice gives Codex and Claude Code isolated Git commits for concurrent
 playground-vault work.
 
@@ -66,9 +61,7 @@ Both hook manifests (`hooks/claude/hooks.json`, `hooks/codex/hooks.json`)
 register `bin/msb-workflow hook`;
 [`packages/workflow-cli/README.md`](packages/workflow-cli/README.md) owns
 that hook's contract and the source-only boundary (installation, hook trust,
-and activation are Ticket #52 evidence, not claims here). The
-[beads-workflow](skills/beads-workflow/SKILL.md) skill owns the LKR Beads
-route.
+and activation are Ticket #52 evidence, not claims here).
 
 The legacy checkpoint contract (`hooks/recovery-checkpoint`, the Python
 checkpoint owner, schema-v2 checkpoints) is provenance under Spec #57: kept
@@ -97,14 +90,10 @@ launcher's `recover` returns verified pointers and one fixed recovery action. Ra
 remain with their Harness and never become checkpoint or binding input.
 
 Recovery traces are private operational evidence under XDG state. They do not
-own project knowledge, task state, decisions, or completion proof. Follow the
-slice skill's [trace inspection and cleanup route](skills/playground-slice/references/compaction-recovery.md#inspect-recovery-traces)
-for storage limits, excluded content, deletion ownership, and interpretation.
+own project knowledge, task state, decisions, or completion proof. Use
+`bin/recovery-traces --help` for trace inspection and cleanup.
 
-For delegated task tracking and evidence-based reconciliation on an
-already-adopted legacy project's Agent Ledger Task, use the slice skill's
-[Ledger Steward route](skills/playground-slice/references/tasks-first.md#ledger-steward).
-The [specification](specs/ledger-steward.md) records this role's boundary and
-proof. A project that has explicitly adopted Beads tracks a new Task through
-[beads-workflow](skills/beads-workflow/SKILL.md) instead; a vault-native
+The [Ledger Steward specification](specs/ledger-steward.md) records the
+historical legacy Agent Ledger delegation boundary and proof. A project that has
+explicitly adopted Beads tracks a new Task through native `bd`; a vault-native
 project without an adopted execution store invents no Task.

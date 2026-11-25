@@ -634,10 +634,10 @@ config/agents/plugins/my-second-brain-playground/AGENTS.md	skills-private	skills
 config/agents/plugins/my-second-brain-playground/CLAUDE.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/CONTEXT.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/README.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/agents/msb-ledger-steward.toml	skills-private	skills-coordinator		planned	
+config/agents/plugins/my-second-brain-playground/agents/msb-ledger-steward.toml	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/my-second-brain-playground/agents/msb-source-intake-steward.toml	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/agents/msb-vault-analyst.toml	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/agents/msb-vault-evaluator.toml	skills-private	skills-coordinator		planned	
+config/agents/plugins/my-second-brain-playground/agents/msb-vault-evaluator.toml	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/my-second-brain-playground/agents/msb-vault-steward.toml	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/bin/agent-router	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/bin/cli-design	skills-private	skills-coordinator		planned	
@@ -919,22 +919,22 @@ config/agents/plugins/my-second-brain-playground/runtime/source-intake-dispatch.
 config/agents/plugins/my-second-brain-playground/runtime/vault-notes.js	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/runtime/vault-steward.js	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/skills/.gitkeep	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/beads-workflow/SKILL.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/beads-workflow/references/engineering.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/beads-workflow/references/planning-research-r2.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/beads-workflow/references/planning-research.md	skills-private	skills-coordinator		planned	
+config/agents/plugins/my-second-brain-playground/skills/beads-workflow/SKILL.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/my-second-brain-playground/skills/beads-workflow/references/engineering.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/my-second-brain-playground/skills/beads-workflow/references/planning-research-r2.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/my-second-brain-playground/skills/beads-workflow/references/planning-research.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/my-second-brain-playground/skills/cli-design/SKILL.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/skills/cli-design/references/complex-profile.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/skills/cli-design/references/contract-core.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/skills/cli-design/references/logtape.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/skills/cli-design/references/qualification.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/skills/cli-design/references/simple-profile.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/evaluate-slice/SKILL.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/playground-slice/SKILL.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/playground-slice/references/compaction-recovery.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/playground-slice/references/system-direction.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/playground-slice/references/tasks-first.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/playground-slice/references/vault-agents.md	skills-private	skills-coordinator		planned	
+config/agents/plugins/my-second-brain-playground/skills/evaluate-slice/SKILL.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/my-second-brain-playground/skills/playground-slice/SKILL.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/my-second-brain-playground/skills/playground-slice/references/compaction-recovery.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/my-second-brain-playground/skills/playground-slice/references/system-direction.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/my-second-brain-playground/skills/playground-slice/references/tasks-first.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/my-second-brain-playground/skills/playground-slice/references/vault-agents.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/my-second-brain-playground/skills/source-intake-steward/SKILL.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/skills/stage-manager/SKILL.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/skills/stage-manager/agents/openai.yaml	skills-private	skills-coordinator		planned	
