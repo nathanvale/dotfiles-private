@@ -54,10 +54,11 @@ run. A lane refusal means no model call; report it instead of switching route.
 
 Read the project packet's README and Goal, the accepted Source Intake Steward
 Spec revision, the Ticket, and the named Bead. Use native `bd` for the
-dispatched store gate, claim, checkpoint, and session binding. Use only your actual session
-identity; report a missing or inherited binding instead of replacing another
-Task's binding. On resume, reuse this run's Bead and private receipt, and
-append this session's identity and item-bearing log locations (as step 2
+dispatched store gate, claim, and checkpoint, and use `msb-workflow bind` and
+`msb-workflow recover` for session binding and recovery. Use only your actual
+session identity; report a missing or inherited binding instead of replacing
+another Task's binding. On resume, reuse this run's Bead and private receipt,
+and append this session's identity and item-bearing log locations (as step 2
 records them) to the receipt before resuming any step. A verified
 Drive-complete receipt resumes at step 5 after the step 6 inspection. Already
 filed Wöhr and Virgin Australia items are outside this route.

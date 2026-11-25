@@ -268,6 +268,9 @@ apps/vault/lib/monorepo-detect.sh	archive	nathan		planned
 apps/vault/vault	archive	nathan		planned	
 apps/vault/vault.backup-20251016-095306	archive	nathan		planned	
 bin/agent-skills-inventory	delete-after-skillshare	nathan		planned	
+bin/lib/teams-automation.sh	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+bin/teams-reply	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+bin/teams-send	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 bin/test/agent-skills-inventory.test.ts	delete-after-skillshare	nathan		planned	
 config/agents/claude/rules-archived/README.md	archive	dotfiles		planned	
 config/agents/claude/rules-archived/code-comments.md	archive	dotfiles		planned	
