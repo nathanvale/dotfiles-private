@@ -54,12 +54,15 @@ run. A lane refusal means no model call; report it instead of switching route.
 
 Read the project packet's README and Goal, the accepted Source Intake Steward
 Spec revision, the Ticket, and the named Bead. Use the dispatched native `bd`
-for claim and checkpoint, with `BEADS_DIR=<store root>/.beads` exported.
-Before any `bd` write, run `msb-workflow inspect --workspace <store root>`
-(with `MSB_WORKFLOW_BD_EXECUTABLE` set to that `bd`): it proves `bd where`
-reports `.path` equal to `$BEADS_DIR`, and refuses a wrong or ancestor store as
-`DOMAIN_STORE_MISMATCH`. A missing or wrong `BEADS_DIR` falls back silently to
-a store above the working directory, so never trust the exit status alone.
+for claim and checkpoint. In the shell that runs each `bd` write, export
+`BEADS_DIR=<store root>/.beads` and, before the write, confirm that
+`"$BD_EXECUTABLE" where --readonly --json` reports `.path` equal to
+`$BEADS_DIR`; refuse on any mismatch. A missing or wrong `BEADS_DIR` falls back
+silently to a store above the working directory, so path equality is the
+guard, never the exit status. `msb-workflow inspect --workspace <store root>`
+(with `MSB_WORKFLOW_BD_EXECUTABLE` set to that `bd`) checks the executable pin
+and the store at `<store root>/.beads`, refusing a wrong or ancestor store as
+`DOMAIN_STORE_MISMATCH`; it does not check the write shell's `BEADS_DIR`.
 Bind once per session with `msb-workflow bind --workspace <store root> --bead
 <id> --session <id>`, and on resume run `msb-workflow recover --workspace
 <store root> --session <id>`; `packages/workflow-cli/README.md` owns both
