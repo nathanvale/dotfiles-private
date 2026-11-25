@@ -152,8 +152,6 @@ config/bead-me-up-scotty/config.json
 # Personal plugin executable payloads, built from root-owned workspaces.
 !config/agents/plugins/personal/library/classic-cinema/dist/
 !config/agents/plugins/personal/library/classic-cinema/dist/*.js
-!config/agents/plugins/personal/library/session-recovery/dist/
-!config/agents/plugins/personal/library/session-recovery/dist/*.js
 !config/agents/plugins/personal/library/test-runner/dist/
 !config/agents/plugins/personal/library/test-runner/dist/*.js
 !config/agents/plugins/personal/library/xero/dist/

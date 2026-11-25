@@ -7,14 +7,11 @@ const repoRoot = resolve(import.meta.dir, "../..");
 const pluginRoot = join(repoRoot, "config/agents/plugins/personal");
 // Independent oracle: preserved identities from the pre-migration discovery matrix.
 const codexNames = [
-	"agent-reliability-guardrails", "apple-reminders", "bestie", "bestie-chapter-design", "ci-reproduce", "ci-testbed",
-	"classic-cinema", "context-advisor", "context-unhobble-audit", "credential-custody",
-	"delivery-slice", "design-parity-session", "draft-message", "ecosystem-review", "figma", "gh-account-switch", "heal-skill", "home-assistant-use",
-	"imazing-archive", "imessage-reader", "kate-berry-creative-director", "last30days", "linear-intake", "mcp-doctor", "notion", "one-password",
-	"pattern-referee", "retro-scrum-master",
-	"session-recovery", "stream-deck-author", "stream-deck-use", "summarize",
-	"teams", "test-design", "test-runner", "timesheets", "vocab-refresh",
-	"xero", "xero-cash-coding",
+	"bestie", "bestie-chapter-design", "ci-reproduce", "ci-testbed", "classic-cinema", "context-advisor", "credential-custody",
+	"delivery-slice", "design-parity-session", "draft-message", "ecosystem-review", "gh-account-switch", "home-assistant-use",
+	"imazing-archive", "imessage-reader", "kate-berry-creative-director", "last30days", "linear-intake", "one-password", "pattern-referee",
+	"summarize",
+	"test-design", "test-runner", "timesheets", "xero", "xero-cash-coding",
 ];
 const claudeNames = [
 	"bestie", "bestie-chapter-design", "ci-reproduce", "ci-testbed", "classic-cinema", "context-advisor", "credential-custody",
@@ -27,7 +24,7 @@ const bundleEntries = [
 	"classic-cinema/dist/list-movies.js", "classic-cinema/dist/check-availability.js",
 	"classic-cinema/dist/parse-tickets.js", "classic-cinema/dist/pick-seats.js",
 	"classic-cinema/dist/fill-ticket.js", "classic-cinema/dist/heal-skill.js",
-	"session-recovery/dist/cli.js", "test-runner/dist/test-runner.js",
+	"test-runner/dist/test-runner.js",
 	"test-runner/dist/test-runner.benchmark.js",
 	"xero/dist/quarter-ledger.js",
 ];

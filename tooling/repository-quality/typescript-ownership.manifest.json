@@ -9,14 +9,6 @@
       "reason": "ci-repro creates a fresh worktree, installs dependencies, and runs a caller-supplied test; this slice records it for review without claiming that workflow as TypeScript proof."
     },
     {
-      "path": "config/agents/plugins/personal/library/mcp-doctor/scripts/mcp-doctor.ts",
-      "owner": "named-command",
-      "qualification": "separate-qualification",
-      "qualification_name": "mcp-doctor-fixture-test-verified",
-      "command": "bun test config/agents/plugins/personal/library/mcp-doctor/scripts/mcp-doctor.test.ts",
-      "source": "config/agents/plugins/personal/library/mcp-doctor/scripts/mcp-doctor.test.ts"
-    },
-    {
       "path": "bin/teams/lib/lines.ts",
       "owner": "named-command",
       "qualification": "separate-qualification",
@@ -70,14 +62,6 @@
       "qualification_name": "agent-skills-inventory-fixture-test",
       "command": "bun test bin/test/agent-skills-inventory.test.ts",
       "source": "bin/test/agent-skills-inventory.test.ts"
-    },
-    {
-      "path": "config/agents/plugins/personal/library/mcp-doctor/scripts/mcp-doctor.test.ts",
-      "owner": "named-command",
-      "qualification": "separate-qualification",
-      "qualification_name": "mcp-doctor-fixture-test-verified",
-      "command": "bun test config/agents/plugins/personal/library/mcp-doctor/scripts/mcp-doctor.test.ts",
-      "source": "config/agents/plugins/personal/library/mcp-doctor/scripts/mcp-doctor.test.ts"
     },
     {
       "path": "config/agents/plugins/personal/library/imessage-reader/scripts/fixtures.ts",
