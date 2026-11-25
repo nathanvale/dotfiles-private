@@ -223,37 +223,37 @@ old_path	destination	owner	new_path	state	source_commit
 .agents/runtime/session-corpus/src/repository.ts	skills	skills-coordinator		planned	
 .agents/runtime/session-corpus/src/session-corpus.test.ts	skills	skills-coordinator		planned	
 .agents/runtime/session-corpus/tsconfig.json	skills	skills-coordinator		planned	
-.agents/skills/verify-delivery-slice/SKILL.md	skills	skills-coordinator		planned	
-.agents/skills/verify-delivery-slice/features/README.md	skills	skills-coordinator		planned	
-.agents/skills/verify-delivery-slice/features/agreed-outcome.md	skills	skills-coordinator		planned	
-.agents/skills/verify-delivery-slice/features/dependencies.md	skills	skills-coordinator		planned	
-.agents/skills/verify-delivery-slice/features/draft-boundary.md	skills	skills-coordinator		planned	
-.agents/skills/verify-delivery-slice/features/material-choice.md	skills	skills-coordinator		planned	
-.agents/skills/verify-delivery-slice/features/proposal-audit.md	skills	skills-coordinator		planned	
-.agents/skills/verify-delivery-slice/features/publication.md	skills	skills-coordinator		planned	
-.agents/skills/verify-delivery-slice/fixtures/branch.md	skills	skills-coordinator		planned	
-.agents/skills/verify-delivery-slice/fixtures/composition.md	skills	skills-coordinator		planned	
-.agents/skills/verify-delivery-slice/fixtures/flawed-proposal.md	skills	skills-coordinator		planned	
-.agents/skills/verify-delivery-slice/fixtures/independent-edits.md	skills	skills-coordinator		planned	
-.agents/skills/verify-delivery-slice/fixtures/material-choice.md	skills	skills-coordinator		planned	
-.agents/skills/verify-delivery-slice/fixtures/missing-source.md	skills	skills-coordinator		planned	
-.agents/skills/verify-delivery-slice/references/codex-candidate.md	skills	skills-coordinator		planned	
-.agents/skills/verify-delivery-slice/references/handoff-checks.md	skills	skills-coordinator		planned	
-.agents/skills/verify-ecosystem-review/SKILL.md	skills	skills-coordinator		planned	
-.agents/skills/verify-ecosystem-review/features/README.md	skills	skills-coordinator		planned	
-.agents/skills/verify-ecosystem-review/features/comparison.md	skills	skills-coordinator		planned	
-.agents/skills/verify-ecosystem-review/features/daily-focus.md	skills	skills-coordinator		planned	
-.agents/skills/verify-ecosystem-review/features/delivery.md	skills	skills-coordinator		planned	
-.agents/skills/verify-ecosystem-review/features/evidence.md	skills	skills-coordinator		planned	
-.agents/skills/verify-ecosystem-review/features/partial.md	skills	skills-coordinator		planned	
-.agents/skills/verify-ecosystem-review/features/printables.md	skills	skills-coordinator		planned	
-.agents/skills/verify-ecosystem-review/features/snapshot.md	skills	skills-coordinator		planned	
-.agents/skills/verify-ecosystem-review/fixtures/daily-focus.md	skills	skills-coordinator		planned	
-.agents/skills/verify-ecosystem-review/fixtures/delivery-flow.md	skills	skills-coordinator		planned	
-.agents/skills/verify-ecosystem-review/fixtures/handoff-gaps.md	skills	skills-coordinator		planned	
-.agents/skills/verify-ecosystem-review/fixtures/previous-review.md	skills	skills-coordinator		planned	
-.agents/skills/verify-ecosystem-review/fixtures/records.md	skills	skills-coordinator		planned	
-.agents/skills/verify-ecosystem-review/references/native-capabilities.md	skills	skills-coordinator		planned	
+.agents/skills/verify-delivery-slice/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-delivery-slice/features/README.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-delivery-slice/features/agreed-outcome.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-delivery-slice/features/dependencies.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-delivery-slice/features/draft-boundary.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-delivery-slice/features/material-choice.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-delivery-slice/features/proposal-audit.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-delivery-slice/features/publication.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-delivery-slice/fixtures/branch.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-delivery-slice/fixtures/composition.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-delivery-slice/fixtures/flawed-proposal.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-delivery-slice/fixtures/independent-edits.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-delivery-slice/fixtures/material-choice.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-delivery-slice/fixtures/missing-source.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-delivery-slice/references/codex-candidate.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-delivery-slice/references/handoff-checks.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-ecosystem-review/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-ecosystem-review/features/README.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-ecosystem-review/features/comparison.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-ecosystem-review/features/daily-focus.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-ecosystem-review/features/delivery.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-ecosystem-review/features/evidence.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-ecosystem-review/features/partial.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-ecosystem-review/features/printables.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-ecosystem-review/features/snapshot.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-ecosystem-review/fixtures/daily-focus.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-ecosystem-review/fixtures/delivery-flow.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-ecosystem-review/fixtures/handoff-gaps.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-ecosystem-review/fixtures/previous-review.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-ecosystem-review/fixtures/records.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
+.agents/skills/verify-ecosystem-review/references/native-capabilities.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@0343e9c3
 .wayfinder/skill-corpus-addressing.md	archive	dotfiles		planned	
 .wayfinder/tickets/01-true-listing-measurement.md	archive	dotfiles		planned	
 .wayfinder/tickets/02-marketplace-removal.md	archive	dotfiles		planned	
