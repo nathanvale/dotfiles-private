@@ -269,7 +269,8 @@ function pluginMarketplaceViolations(root: string): string[] {
 	for (const pluginName of discoverPluginNames(root, claude.entries, codex.entries)) {
 		validateCatalogPresence(pluginName, claude, codex, violations);
 		validateMarketplaceSources(pluginName, claude, codex, violations);
-		const manifests = loadPluginManifests(root, pluginName, violations);
+		const manifests =
+			pluginName === "connectors" ? [] : loadPluginManifests(root, pluginName, violations);
 		validatePluginManifestNames(pluginName, manifests, violations);
 		validatePluginVersions(pluginName, claude, codex, manifests, violations);
 	}
@@ -480,16 +481,6 @@ test("connectors remote sources reject unpinned or mismatched commits", () => {
 	try {
 		mkdirSync(path.join(tempDir, ".claude-plugin"), { recursive: true });
 		mkdirSync(path.join(tempDir, ".agents", "plugins"), { recursive: true });
-		mkdirSync(path.join(tempDir, "connectors", ".claude-plugin"), { recursive: true });
-		mkdirSync(path.join(tempDir, "connectors", ".codex-plugin"), { recursive: true });
-		writeFileSync(
-			path.join(tempDir, "connectors", claudePluginManifestRelativePath),
-			JSON.stringify({ name: "connectors", version: "0.9.2" }),
-		);
-		writeFileSync(
-			path.join(tempDir, "connectors", codexPluginManifestRelativePath),
-			JSON.stringify({ name: "connectors", version: "0.9.2" }),
-		);
 
 		// Mismatched pinned commits across Claude and Codex catalogues.
 		writeFileSync(

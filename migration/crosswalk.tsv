@@ -294,308 +294,308 @@ config/agents/evaluation/src/grade.ts	archive	dotfiles		planned
 config/agents/evaluation/tests/grade.test.ts	archive	dotfiles		planned	
 config/agents/plugins/.agents/plugins/marketplace.json	skills-private	skills-coordinator		planned	
 config/agents/plugins/.claude-plugin/marketplace.json	skills-private	skills-coordinator		planned	
-config/agents/plugins/connectors/.claude-plugin/plugin.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/.codex-plugin/plugin.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/AGENTS.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/CODING_STANDARDS.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/CONTEXT.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/account-key/index.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/account-key/provider.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/account-key/registration.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/adapters/challenge-auth.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/adapters/contract.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/adapters/index.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/adapters/test-auth.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/connectors	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/connectors-keychain-setup	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/connectors.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/credential-item.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/delivered-credential.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/dependency-status.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/deps-repair.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/diagnostic-record.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/evidence-record.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/evidence-state.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/keychain-read.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/manifest.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/mcporter-custody.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/mcporter-packaged.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/mcporter-release.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/one-password-custody.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/private-input.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/private-state.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/provider-process.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/provider-route.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/safe-environment.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/setup/download.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/setup/keychain-helper.c	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/setup/keychain.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/setup/mise.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/setup/op.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/bin/setup/uv.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/config/mcporter-linux/bun.lock	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/config/mcporter-linux/package.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/config/mise.lock	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/config/mise.toml	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/docs/adr/0001-route-atlassian-through-mcporter.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/docs/adr/0002-own-canva-per-user-oauth-below-mcporter.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/docs/adr/0003-scope-native-mcporter-oauth-to-figma.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/docs/adr/0004-move-canva-custody-into-mcporter-native-vault.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/docs/adr/0005-admit-figma-catalog-by-effect-class.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/docs/adr/0006-add-notion-complete-mcp-route.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/docs/adr/0007-admit-notebooklm-vendor-managed-profile.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/docs/adr/0008-add-owned-jev-inference-provider.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/docs/adr/0009-run-connectors-in-the-linux-pilot.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/package.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/pilot/build.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/requirements.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/SKILL.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/adapter.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/agents/openai.yaml	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/config/manifest.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/config/mcporter.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/config/route.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/atlassian-community-provider.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/atlassian-dispatch.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/atlassian-rest-provider.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/custody/channel.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/custody/child.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/custody/index.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/custody/item.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/custody/one-password.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/custody/registration.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/contract.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/discovery.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/engine.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/flows.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/journal.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/rest.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/runtime.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/translate.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/writes.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/outbox.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/scripts/provider-process.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/attended-keychain.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/custody.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/dispatch.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/fixtures/attended-keychain.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/fixtures/community-mcp-fake.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/fixtures/custody-fixture.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/fixtures/hostile-mcporter.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/fixtures/hostile-recorder.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/fixtures/journal-worker.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/fixtures/keychain-read-fake.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/fixtures/op-fake.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/fixtures/plugin-copy.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/fixtures/process-table.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/fixtures/rest-provider-fake.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/journal.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/keychain-isolation.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/outbox.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/packaged.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/plugin-copy-cleanup.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/providers.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/rest-packaged.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/rest.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/runtime-diagnostics.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/translate.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/atlassian/tests/writes.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/canva/SKILL.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/canva/adapter.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/canva/agents/openai.yaml	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/canva/config/client.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/canva/config/manifest.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/canva/config/mcporter.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/canva/config/route.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/canva/scripts/contract.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/canva/scripts/custody/index.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/canva/tests/canva.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/context7/SKILL.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/context7/adapter.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/context7/config/manifest.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/context7/config/mcporter.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/context7/config/route.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/context7/scripts/endpoint.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/context7/tests/context7.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/SKILL.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/adapter.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/config/manifest.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/config/mcporter.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/config/route.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/scripts/catalogue.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/scripts/endpoint.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/scripts/evidence.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/scripts/journal.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/scripts/transport.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/scripts/uploads.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/scripts/vault.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/scripts/writes.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/tests/figma.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/tests/fixtures/endpoint-fake.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/tests/fixtures/figma-machine.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/tests/fixtures/figma-stub.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/figma/tests/packaged.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/firecrawl/SKILL.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/firecrawl/adapter.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/firecrawl/config/manifest.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/firecrawl/config/mcporter.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/firecrawl/config/route.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/firecrawl/scripts/endpoint.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/firecrawl/tests/firecrawl.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/SKILL.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/adapter.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/config/manifest.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/config/mcporter.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/config/route.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/references/research.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/scripts/catalogue.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/scripts/custody/index.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/scripts/custody/one-password.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/scripts/custody/registration.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/scripts/endpoint.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/scripts/ledger.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/scripts/provider.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/scripts/transport.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/tests/fixtures/account-fixture.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/tests/fixtures/endpoint-fake.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/tests/jev-batch-runtime.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/tests/jev-batch.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/tests/jev.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/jev/tests/measure-batch.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/SKILL.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/adapter.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/config/manifest.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/config/mcporter.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/config/route.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/scripts/catalogue.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/scripts/custody/index.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/scripts/custody/one-password.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/scripts/custody/registration.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/scripts/diagrams.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/scripts/endpoint.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/scripts/journal.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/scripts/provider.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/scripts/relay.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/scripts/transport.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/scripts/writes.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/tests/account.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/tests/fixtures/account-fixture.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/tests/fixtures/account-stub.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/tests/fixtures/endpoint-fake.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/tests/fixtures/mermaid-mcp-stub.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/mermaid/tests/mermaid.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/SKILL.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/adapter.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/agents/openai.yaml	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/config/catalogue.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/config/manifest.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/config/mcporter.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/config/route.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/references/desktop-session.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/references/learning-pack.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/references/operations.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/references/templates/audio.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/references/templates/map.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/references/templates/mission.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/references/templates/reference.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/references/templates/start-here.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/scripts/desktop-command.py	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/scripts/desktop-command.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/scripts/pack/manifest.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/scripts/pack/markdown.d.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/scripts/pack/provenance.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/scripts/pack/reads.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/scripts/pack/reconcile.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/scripts/pack/sources.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/scripts/pack/start-here.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/scripts/policy.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/scripts/projection.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/scripts/provider.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/scripts/python.d.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/scripts/transport.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/tests/desktop.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/tests/fixtures/desktop-launchctl.py	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/tests/fixtures/server.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/tests/fixtures/swap-on-open.c	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/tests/pack.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notebooklm/tests/packaged.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/SKILL.md	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/adapter.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/config/catalogue.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/config/manifest.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/config/mcporter.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/config/route.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/scripts/catalogue.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/scripts/contract.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/scripts/custody.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/scripts/endpoint.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/scripts/journal.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/scripts/schema.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/scripts/transport.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/scripts/writes.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/tests/boundary.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/tests/fixtures/endpoint-fake.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/tests/fixtures/notion-machine.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/tests/packaged.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/skills/notion/tests/schema.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/account-key.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/canva-packaged.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/challenge-auth.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/command-discovery.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/compile-front-door.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/config-provenance.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/deps-repair.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/deps-sandbox.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/deps-status.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/deps-update.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/evidence-record.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/evidence-state.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/faulted-front-door.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixture-auth.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixture-schema-process.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/account-key-machine.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/account-key-stub.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/adapter-fixture-skill/config/manifest.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/adapter-fixture-skill/config/mcporter.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/challenge-authority-fake.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/challenge-fixture-skill/config/manifest.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/challenge-fixture-skill/config/mcporter.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/fixture-authority-fake.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/keyless-fixture-skill/config/manifest.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/keyless-fixture-skill/config/mcporter.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/loopback-fixture-skill/config/manifest.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/loopback-fixture-skill/config/mcporter.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/loopback-fixture-skill/config/route.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/loopback-mcp-stub.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/mcporter-fake.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/native-oauth.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/no-allowlist-skill/config/mcporter.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/no-allowlist-skill/config/route.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/probe-skill/config/mcporter.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/probe-skill/config/route.json	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/provider-route-fixture.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/fixtures/stdio-probe-server.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/front-door.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/harness.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/keychain-helper.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/keyless-data-root.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/linux-pilot.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/manifest-core.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/manifest-extensibility.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/manifest-pins.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/mcporter-custody-process.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/mcporter-download.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/mcporter-release.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/mise-setup.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/op-setup.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/private-state.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/provider-route.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/safe-environment.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/schema-selection-lock.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/setup-download.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/setup-process.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tests/uv-setup.test.ts	own-repo:connectors	dotfiles-coordinator		planned	
-config/agents/plugins/connectors/tsconfig.json	own-repo:connectors	dotfiles-coordinator		planned	
+config/agents/plugins/connectors/.claude-plugin/plugin.json	own-repo:connectors	dotfiles-coordinator	connectors:.claude-plugin/plugin.json	moved	connectors@10163b77
+config/agents/plugins/connectors/.codex-plugin/plugin.json	own-repo:connectors	dotfiles-coordinator	connectors:.codex-plugin/plugin.json	moved	connectors@10163b77
+config/agents/plugins/connectors/AGENTS.md	own-repo:connectors	dotfiles-coordinator	connectors:AGENTS.md	moved	connectors@10163b77
+config/agents/plugins/connectors/CODING_STANDARDS.md	own-repo:connectors	dotfiles-coordinator	connectors:CODING_STANDARDS.md	moved	connectors@10163b77
+config/agents/plugins/connectors/CONTEXT.md	own-repo:connectors	dotfiles-coordinator	connectors:CONTEXT.md	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/account-key/index.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/account-key/index.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/account-key/provider.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/account-key/provider.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/account-key/registration.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/account-key/registration.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/adapters/challenge-auth.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/adapters/challenge-auth.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/adapters/contract.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/adapters/contract.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/adapters/index.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/adapters/index.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/adapters/test-auth.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/adapters/test-auth.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/connectors	own-repo:connectors	dotfiles-coordinator	connectors:bin/connectors	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/connectors-keychain-setup	own-repo:connectors	dotfiles-coordinator	connectors:bin/connectors-keychain-setup	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/connectors.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/connectors.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/credential-item.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/credential-item.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/delivered-credential.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/delivered-credential.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/dependency-status.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/dependency-status.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/deps-repair.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/deps-repair.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/diagnostic-record.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/diagnostic-record.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/evidence-record.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/evidence-record.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/evidence-state.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/evidence-state.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/keychain-read.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/keychain-read.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/manifest.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/manifest.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/mcporter-custody.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/mcporter-custody.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/mcporter-packaged.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/mcporter-packaged.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/mcporter-release.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/mcporter-release.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/one-password-custody.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/one-password-custody.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/private-input.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/private-input.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/private-state.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/private-state.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/provider-process.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/provider-process.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/provider-route.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/provider-route.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/safe-environment.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/safe-environment.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/setup/download.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/setup/download.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/setup/keychain-helper.c	own-repo:connectors	dotfiles-coordinator	connectors:bin/setup/keychain-helper.c	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/setup/keychain.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/setup/keychain.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/setup/mise.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/setup/mise.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/setup/op.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/setup/op.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/bin/setup/uv.ts	own-repo:connectors	dotfiles-coordinator	connectors:bin/setup/uv.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/config/mcporter-linux/bun.lock	own-repo:connectors	dotfiles-coordinator	connectors:config/mcporter-linux/bun.lock	moved	connectors@10163b77
+config/agents/plugins/connectors/config/mcporter-linux/package.json	own-repo:connectors	dotfiles-coordinator	connectors:config/mcporter-linux/package.json	moved	connectors@10163b77
+config/agents/plugins/connectors/config/mise.lock	own-repo:connectors	dotfiles-coordinator	connectors:config/mise.lock	moved	connectors@10163b77
+config/agents/plugins/connectors/config/mise.toml	own-repo:connectors	dotfiles-coordinator	connectors:config/mise.toml	moved	connectors@10163b77
+config/agents/plugins/connectors/docs/adr/0001-route-atlassian-through-mcporter.md	own-repo:connectors	dotfiles-coordinator	connectors:docs/adr/0001-route-atlassian-through-mcporter.md	moved	connectors@10163b77
+config/agents/plugins/connectors/docs/adr/0002-own-canva-per-user-oauth-below-mcporter.md	own-repo:connectors	dotfiles-coordinator	connectors:docs/adr/0002-own-canva-per-user-oauth-below-mcporter.md	moved	connectors@10163b77
+config/agents/plugins/connectors/docs/adr/0003-scope-native-mcporter-oauth-to-figma.md	own-repo:connectors	dotfiles-coordinator	connectors:docs/adr/0003-scope-native-mcporter-oauth-to-figma.md	moved	connectors@10163b77
+config/agents/plugins/connectors/docs/adr/0004-move-canva-custody-into-mcporter-native-vault.md	own-repo:connectors	dotfiles-coordinator	connectors:docs/adr/0004-move-canva-custody-into-mcporter-native-vault.md	moved	connectors@10163b77
+config/agents/plugins/connectors/docs/adr/0005-admit-figma-catalog-by-effect-class.md	own-repo:connectors	dotfiles-coordinator	connectors:docs/adr/0005-admit-figma-catalog-by-effect-class.md	moved	connectors@10163b77
+config/agents/plugins/connectors/docs/adr/0006-add-notion-complete-mcp-route.md	own-repo:connectors	dotfiles-coordinator	connectors:docs/adr/0006-add-notion-complete-mcp-route.md	moved	connectors@10163b77
+config/agents/plugins/connectors/docs/adr/0007-admit-notebooklm-vendor-managed-profile.md	own-repo:connectors	dotfiles-coordinator	connectors:docs/adr/0007-admit-notebooklm-vendor-managed-profile.md	moved	connectors@10163b77
+config/agents/plugins/connectors/docs/adr/0008-add-owned-jev-inference-provider.md	own-repo:connectors	dotfiles-coordinator	connectors:docs/adr/0008-add-owned-jev-inference-provider.md	moved	connectors@10163b77
+config/agents/plugins/connectors/docs/adr/0009-run-connectors-in-the-linux-pilot.md	own-repo:connectors	dotfiles-coordinator	connectors:docs/adr/0009-run-connectors-in-the-linux-pilot.md	moved	connectors@10163b77
+config/agents/plugins/connectors/package.json	own-repo:connectors	dotfiles-coordinator	connectors:package.json	moved	connectors@10163b77
+config/agents/plugins/connectors/pilot/build.ts	own-repo:connectors	dotfiles-coordinator	connectors:pilot/build.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/requirements.json	own-repo:connectors	dotfiles-coordinator	connectors:requirements.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/SKILL.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/SKILL.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/adapter.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/adapter.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/agents/openai.yaml	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/agents/openai.yaml	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/config/manifest.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/config/manifest.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/config/mcporter.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/config/mcporter.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/config/route.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/config/route.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/atlassian-community-provider.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/atlassian-community-provider.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/atlassian-dispatch.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/atlassian-dispatch.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/atlassian-rest-provider.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/atlassian-rest-provider.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/custody/channel.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/custody/channel.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/custody/child.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/custody/child.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/custody/index.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/custody/index.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/custody/item.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/custody/item.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/custody/one-password.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/custody/one-password.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/custody/registration.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/custody/registration.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/contract.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/dispatch/contract.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/discovery.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/dispatch/discovery.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/engine.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/dispatch/engine.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/flows.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/dispatch/flows.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/journal.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/dispatch/journal.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/rest.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/dispatch/rest.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/runtime.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/dispatch/runtime.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/translate.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/dispatch/translate.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/dispatch/writes.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/dispatch/writes.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/outbox.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/outbox.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/scripts/provider-process.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/scripts/provider-process.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/attended-keychain.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/attended-keychain.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/custody.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/custody.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/dispatch.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/dispatch.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/fixtures/attended-keychain.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/fixtures/attended-keychain.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/fixtures/community-mcp-fake.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/fixtures/community-mcp-fake.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/fixtures/custody-fixture.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/fixtures/custody-fixture.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/fixtures/hostile-mcporter.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/fixtures/hostile-mcporter.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/fixtures/hostile-recorder.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/fixtures/hostile-recorder.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/fixtures/journal-worker.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/fixtures/journal-worker.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/fixtures/keychain-read-fake.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/fixtures/keychain-read-fake.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/fixtures/op-fake.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/fixtures/op-fake.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/fixtures/plugin-copy.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/fixtures/plugin-copy.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/fixtures/process-table.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/fixtures/process-table.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/fixtures/rest-provider-fake.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/fixtures/rest-provider-fake.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/journal.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/journal.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/keychain-isolation.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/keychain-isolation.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/outbox.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/outbox.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/packaged.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/packaged.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/plugin-copy-cleanup.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/plugin-copy-cleanup.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/providers.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/providers.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/rest-packaged.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/rest-packaged.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/rest.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/rest.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/runtime-diagnostics.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/runtime-diagnostics.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/translate.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/translate.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/atlassian/tests/writes.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/atlassian/tests/writes.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/canva/SKILL.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/canva/SKILL.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/canva/adapter.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/canva/adapter.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/canva/agents/openai.yaml	own-repo:connectors	dotfiles-coordinator	connectors:skills/canva/agents/openai.yaml	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/canva/config/client.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/canva/config/client.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/canva/config/manifest.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/canva/config/manifest.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/canva/config/mcporter.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/canva/config/mcporter.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/canva/config/route.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/canva/config/route.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/canva/scripts/contract.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/canva/scripts/contract.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/canva/scripts/custody/index.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/canva/scripts/custody/index.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/canva/tests/canva.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/canva/tests/canva.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/context7/SKILL.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/context7/SKILL.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/context7/adapter.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/context7/adapter.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/context7/config/manifest.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/context7/config/manifest.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/context7/config/mcporter.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/context7/config/mcporter.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/context7/config/route.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/context7/config/route.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/context7/scripts/endpoint.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/context7/scripts/endpoint.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/context7/tests/context7.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/context7/tests/context7.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/SKILL.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/SKILL.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/adapter.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/adapter.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/config/manifest.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/config/manifest.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/config/mcporter.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/config/mcporter.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/config/route.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/config/route.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/scripts/catalogue.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/scripts/catalogue.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/scripts/endpoint.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/scripts/endpoint.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/scripts/evidence.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/scripts/evidence.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/scripts/journal.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/scripts/journal.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/scripts/transport.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/scripts/transport.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/scripts/uploads.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/scripts/uploads.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/scripts/vault.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/scripts/vault.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/scripts/writes.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/scripts/writes.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/tests/figma.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/tests/figma.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/tests/fixtures/endpoint-fake.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/tests/fixtures/endpoint-fake.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/tests/fixtures/figma-machine.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/tests/fixtures/figma-machine.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/tests/fixtures/figma-stub.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/tests/fixtures/figma-stub.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/figma/tests/packaged.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/figma/tests/packaged.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/firecrawl/SKILL.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/firecrawl/SKILL.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/firecrawl/adapter.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/firecrawl/adapter.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/firecrawl/config/manifest.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/firecrawl/config/manifest.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/firecrawl/config/mcporter.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/firecrawl/config/mcporter.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/firecrawl/config/route.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/firecrawl/config/route.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/firecrawl/scripts/endpoint.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/firecrawl/scripts/endpoint.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/firecrawl/tests/firecrawl.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/firecrawl/tests/firecrawl.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/SKILL.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/SKILL.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/adapter.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/adapter.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/config/manifest.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/config/manifest.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/config/mcporter.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/config/mcporter.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/config/route.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/config/route.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/references/research.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/references/research.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/scripts/catalogue.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/scripts/catalogue.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/scripts/custody/index.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/scripts/custody/index.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/scripts/custody/one-password.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/scripts/custody/one-password.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/scripts/custody/registration.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/scripts/custody/registration.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/scripts/endpoint.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/scripts/endpoint.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/scripts/ledger.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/scripts/ledger.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/scripts/provider.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/scripts/provider.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/scripts/transport.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/scripts/transport.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/tests/fixtures/account-fixture.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/tests/fixtures/account-fixture.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/tests/fixtures/endpoint-fake.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/tests/fixtures/endpoint-fake.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/tests/jev-batch-runtime.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/tests/jev-batch-runtime.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/tests/jev-batch.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/tests/jev-batch.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/tests/jev.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/tests/jev.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/jev/tests/measure-batch.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/jev/tests/measure-batch.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/SKILL.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/SKILL.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/adapter.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/adapter.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/config/manifest.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/config/manifest.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/config/mcporter.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/config/mcporter.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/config/route.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/config/route.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/scripts/catalogue.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/scripts/catalogue.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/scripts/custody/index.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/scripts/custody/index.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/scripts/custody/one-password.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/scripts/custody/one-password.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/scripts/custody/registration.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/scripts/custody/registration.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/scripts/diagrams.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/scripts/diagrams.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/scripts/endpoint.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/scripts/endpoint.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/scripts/journal.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/scripts/journal.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/scripts/provider.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/scripts/provider.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/scripts/relay.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/scripts/relay.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/scripts/transport.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/scripts/transport.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/scripts/writes.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/scripts/writes.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/tests/account.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/tests/account.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/tests/fixtures/account-fixture.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/tests/fixtures/account-fixture.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/tests/fixtures/account-stub.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/tests/fixtures/account-stub.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/tests/fixtures/endpoint-fake.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/tests/fixtures/endpoint-fake.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/tests/fixtures/mermaid-mcp-stub.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/tests/fixtures/mermaid-mcp-stub.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/mermaid/tests/mermaid.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/mermaid/tests/mermaid.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/SKILL.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/SKILL.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/adapter.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/adapter.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/agents/openai.yaml	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/agents/openai.yaml	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/config/catalogue.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/config/catalogue.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/config/manifest.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/config/manifest.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/config/mcporter.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/config/mcporter.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/config/route.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/config/route.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/references/desktop-session.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/references/desktop-session.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/references/learning-pack.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/references/learning-pack.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/references/operations.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/references/operations.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/references/templates/audio.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/references/templates/audio.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/references/templates/map.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/references/templates/map.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/references/templates/mission.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/references/templates/mission.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/references/templates/reference.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/references/templates/reference.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/references/templates/start-here.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/references/templates/start-here.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/scripts/desktop-command.py	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/scripts/desktop-command.py	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/scripts/desktop-command.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/scripts/desktop-command.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/scripts/pack/manifest.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/scripts/pack/manifest.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/scripts/pack/markdown.d.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/scripts/pack/markdown.d.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/scripts/pack/provenance.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/scripts/pack/provenance.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/scripts/pack/reads.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/scripts/pack/reads.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/scripts/pack/reconcile.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/scripts/pack/reconcile.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/scripts/pack/sources.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/scripts/pack/sources.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/scripts/pack/start-here.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/scripts/pack/start-here.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/scripts/policy.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/scripts/policy.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/scripts/projection.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/scripts/projection.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/scripts/provider.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/scripts/provider.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/scripts/python.d.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/scripts/python.d.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/scripts/transport.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/scripts/transport.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/tests/desktop.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/tests/desktop.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/tests/fixtures/desktop-launchctl.py	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/tests/fixtures/desktop-launchctl.py	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/tests/fixtures/server.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/tests/fixtures/server.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/tests/fixtures/swap-on-open.c	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/tests/fixtures/swap-on-open.c	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/tests/pack.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/tests/pack.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notebooklm/tests/packaged.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notebooklm/tests/packaged.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/SKILL.md	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/SKILL.md	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/adapter.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/adapter.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/config/catalogue.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/config/catalogue.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/config/manifest.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/config/manifest.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/config/mcporter.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/config/mcporter.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/config/route.json	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/config/route.json	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/scripts/catalogue.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/scripts/catalogue.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/scripts/contract.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/scripts/contract.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/scripts/custody.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/scripts/custody.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/scripts/endpoint.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/scripts/endpoint.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/scripts/journal.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/scripts/journal.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/scripts/schema.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/scripts/schema.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/scripts/transport.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/scripts/transport.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/scripts/writes.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/scripts/writes.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/tests/boundary.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/tests/boundary.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/tests/fixtures/endpoint-fake.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/tests/fixtures/endpoint-fake.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/tests/fixtures/notion-machine.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/tests/fixtures/notion-machine.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/tests/packaged.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/tests/packaged.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/skills/notion/tests/schema.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:skills/notion/tests/schema.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/account-key.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/account-key.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/canva-packaged.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/canva-packaged.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/challenge-auth.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/challenge-auth.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/command-discovery.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/command-discovery.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/compile-front-door.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/compile-front-door.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/config-provenance.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/config-provenance.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/deps-repair.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/deps-repair.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/deps-sandbox.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/deps-sandbox.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/deps-status.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/deps-status.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/deps-update.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/deps-update.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/evidence-record.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/evidence-record.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/evidence-state.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/evidence-state.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/faulted-front-door.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/faulted-front-door.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixture-auth.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixture-auth.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixture-schema-process.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixture-schema-process.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/account-key-machine.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/account-key-machine.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/account-key-stub.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/account-key-stub.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/adapter-fixture-skill/config/manifest.json	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/adapter-fixture-skill/config/manifest.json	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/adapter-fixture-skill/config/mcporter.json	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/adapter-fixture-skill/config/mcporter.json	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/challenge-authority-fake.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/challenge-authority-fake.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/challenge-fixture-skill/config/manifest.json	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/challenge-fixture-skill/config/manifest.json	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/challenge-fixture-skill/config/mcporter.json	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/challenge-fixture-skill/config/mcporter.json	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/fixture-authority-fake.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/fixture-authority-fake.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/keyless-fixture-skill/config/manifest.json	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/keyless-fixture-skill/config/manifest.json	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/keyless-fixture-skill/config/mcporter.json	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/keyless-fixture-skill/config/mcporter.json	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/loopback-fixture-skill/config/manifest.json	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/loopback-fixture-skill/config/manifest.json	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/loopback-fixture-skill/config/mcporter.json	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/loopback-fixture-skill/config/mcporter.json	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/loopback-fixture-skill/config/route.json	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/loopback-fixture-skill/config/route.json	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/loopback-mcp-stub.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/loopback-mcp-stub.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/mcporter-fake.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/mcporter-fake.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/native-oauth.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/native-oauth.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/no-allowlist-skill/config/mcporter.json	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/no-allowlist-skill/config/mcporter.json	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/no-allowlist-skill/config/route.json	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/no-allowlist-skill/config/route.json	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/probe-skill/config/mcporter.json	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/probe-skill/config/mcporter.json	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/probe-skill/config/route.json	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/probe-skill/config/route.json	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/provider-route-fixture.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/provider-route-fixture.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/fixtures/stdio-probe-server.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/fixtures/stdio-probe-server.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/front-door.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/front-door.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/harness.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/harness.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/keychain-helper.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/keychain-helper.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/keyless-data-root.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/keyless-data-root.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/linux-pilot.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/linux-pilot.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/manifest-core.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/manifest-core.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/manifest-extensibility.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/manifest-extensibility.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/manifest-pins.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/manifest-pins.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/mcporter-custody-process.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/mcporter-custody-process.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/mcporter-download.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/mcporter-download.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/mcporter-release.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/mcporter-release.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/mise-setup.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/mise-setup.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/op-setup.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/op-setup.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/private-state.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/private-state.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/provider-route.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/provider-route.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/safe-environment.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/safe-environment.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/schema-selection-lock.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/schema-selection-lock.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/setup-download.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/setup-download.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/setup-process.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/setup-process.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tests/uv-setup.test.ts	own-repo:connectors	dotfiles-coordinator	connectors:tests/uv-setup.test.ts	moved	connectors@10163b77
+config/agents/plugins/connectors/tsconfig.json	own-repo:connectors	dotfiles-coordinator	connectors:tsconfig.json	moved	connectors@10163b77
 config/agents/plugins/monash/.claude-plugin/plugin.json	own-repo:monash-plugins	employer		planned	
 config/agents/plugins/monash/.codex-plugin/plugin.json	own-repo:monash-plugins	employer		planned	
 config/agents/plugins/monash/README.md	own-repo:monash-plugins	employer		planned	
@@ -1330,7 +1330,7 @@ config/agents/plugins/personal/library/session-recovery/src/session-recovery-eng
 config/agents/plugins/personal/library/session-recovery/src/session-recovery-engine.ts	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/session-recovery/src/session-recovery-model.ts	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/session-recovery/tsconfig.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/storybook-matrix/SKILL.md	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/storybook-matrix/SKILL.md	own-repo:monash-plugins	skills-coordinator	monash-plugins:plugins/monash-tools/skills/storybook-matrix/SKILL.md	retired	monash-plugins@81bcede1
 config/agents/plugins/personal/library/stream-deck-author/SKILL.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/stream-deck-use/SKILL.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/summarize/LICENSE.upstream	skills	skills-coordinator		planned	
