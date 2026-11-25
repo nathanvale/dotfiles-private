@@ -77,14 +77,10 @@ Run the public-process regressions with `bun run test:model-selection`.
   use `monash-worker` through
   [Monash workers](../../config/agents/plugins/monash/skills/monash-foundry/workers.md).
   Its receipt checks the route's model on every run.
-- To hand one bounded unit to a Gemini 4 Neon worker on Nathan's Google AI
-  subscription, use `gemini-worker` (`bin/gemini-worker`; read its `--help`).
-  Its receipt checks the model and the subscription route on every run.
-  Grant a worker tools with `--toolchain` (mise by default) and `--read-only`,
-  never with agy's `--dangerously-skip-permissions`, which opens all of home
-  and the network. The launcher pins agy's Default agent mode so a worker
-  cannot run commands outside the sandbox. Check a sandbox change with
-  `bin/test/gemini_worker_sandbox_probe.py`; it spends one real worker run.
+- To hand one bounded unit to a Gemini 4 Neon worker, start
+  `agy --model gemini-4-neon-medium --sandbox --print-timeout <n>s --print "<brief>" < /dev/null`
+  at the root of a standalone clone; never add `--dangerously-skip-permissions`,
+  which opens all of home and the network.
 - Use the selected provider's supported launcher and the installed Herdr or
   Herdr Projects contract. Inspect the effective role or task settings,
   including fallback settings, so a fallback cannot silently change the request.
