@@ -103,7 +103,7 @@ For generation and composition, `--source-packet PATH_OR_URL` records an absolut
 vault-packet path or HTTP(S) URL verbatim in the generated README or
 `.cli-design-template.json`. Neither command reads the packet. URLs admit no
 username, password, or query. The bootstrap also rejects newline,
-carriage-return, and backtick characters. Dotfiles `docs/agents/work-placement.md` owns packet placement.
+carriage-return, and backtick characters. `$HOME/code/wiki-personal/wiki/systems/work-placement.md` owns packet placement.
 
 Completion criterion: the selected route's public help confirms the invocation,
 prerequisites pass, and the resulting diff preserves existing owners.

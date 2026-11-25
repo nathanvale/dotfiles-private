@@ -55,7 +55,7 @@ path remains valid when a caller has not activated the managed tree.
 | public | `bin/agent-lane-launch` | `agent-lane-launch [LANE]` | Source: self. Covering command: `bin/test/agent-lane-launch-test.sh`. |
 | public | `bin/agent-lane-receipt` | `agent-lane-receipt --lane NAME ...` | Source: self. Covering command: `bin/test/agent-lane-receipt-test.sh`. |
 | public | `bin/agent-lane-zsh` | `CLAUDE_CODE_SHELL=.../bin/agent-lane-zsh ...` | Source: self. Covering commands: `bin/test/agent-lane-zsh-test.sh` and `bin/test/toolchain-bootstrap-test.sh`. |
-| public | `bin/agent-skills-inventory` | `agent-skills-inventory [--json]` | Source: self. Owner docs: `docs/agents/skills.md:199`; covering command: `bun test bin/test/agent-skills-inventory.test.ts` (the test is non-executable). |
+| public | `bin/agent-skills-inventory` | `agent-skills-inventory [--json]` | Source: self. Owner docs: [its contract below](#agent-skills-inventory-contract); covering command: `bun test bin/test/agent-skills-inventory.test.ts` (the test is non-executable). |
 | public | `bin/atuin-agent-history` | `atuin-agent-history search ...` | Source: self. Covering command: `bin/test/atuin-agent-history-test.sh`. |
 | unqualified | `bin/claude-migrate-native` | `bin/claude-migrate-native` | Source: self. It is an effectful migration route; current tracked caller and dedicated covering test are unverified. |
 | public | `bin/cloudflare-access-headers` | `bin/cloudflare-access-headers` | Source: self. Owner doc: `.claude/skills/dotfiles/references/sensitive-material-access.md:96`; covering command: `bin/test/cloudflare-access-headers-test.sh`. |
@@ -214,3 +214,19 @@ repository-relative paths for callers, tests, config, launch agents, and package
 owners. Read the caller when a match is found. Record an unresolved route as
 `unverified` with the search boundary and leave the command available until its
 owner makes a retirement decision.
+
+## agent-skills-inventory contract
+
+Kept here when its owner notes moved to wiki-personal (the wiki's rewrite left
+this out). The command retires with the `npx skills` route.
+
+`bin/agent-skills-inventory --json` accepts any skill with a machine-lock entry
+as installer-owned at the installer-created addresses, whatever its upstream
+source: the payload at `~/.agents/skills/<name>`, and links to that payload
+from `~/.claude/skills` and `~/.codex/skills`, with no topology or
+repository-lock declaration. It reports a link to any other target (including
+the obsolete repository sources), an independent copy at a link address,
+broken links, and an entry with no lock entry and no other owner as
+`unknown-provenance`. It also checks the vendors pending migration, project
+addresses and obsolete links. Personal enablement belongs to the native
+manifests; third-party installation belongs to the installer lock.

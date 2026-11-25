@@ -79,6 +79,6 @@ personal plugin version. Keep recovery material until the cutover is accepted.
 The draft does not claim live activation. Its pre-change inventory recorded
 19 pre-existing issues; these are not attributed to the source migration.
 
-See [skill ownership](../../../../docs/agents/skills.md),
-[third-party commands](../../../../docs/agents/third-party-skills.md), and
+See skill ownership (`$HOME/code/wiki-personal/wiki/systems/skills.md`),
+third-party commands (`$HOME/code/wiki-personal/wiki/systems/third-party-skills.md`), and
 [the proposed decision](../../../../docs/adr/0013-native-personal-and-matt-skills.md).
