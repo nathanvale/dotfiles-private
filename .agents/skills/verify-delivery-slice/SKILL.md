@@ -29,8 +29,7 @@ git rev-parse HEAD > "$run_dir/base.txt"
 git status --short > "$run_dir/worktree-before.txt"
 git diff --binary > "$run_dir/candidate.diff"
 cp -R .agents/skills/verify-delivery-slice "$run_dir/verifier-source"
-cp -R config/agents/plugins/personal/library/delivery-slice "$run_dir/skill-source"
-shasum -a 256 config/agents/plugins/personal/library/delivery-slice/SKILL.md   config/agents/plugins/personal/library/delivery-slice/references/publication.md   > "$run_dir/source-hashes.txt"
+# Copy and hash the candidate `delivery-slice` skill source from its owning plugin checkout.
 ```
 
 The parent state directory must already exist. If absent, create only the chosen

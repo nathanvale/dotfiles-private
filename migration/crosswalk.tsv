@@ -1001,139 +1001,139 @@ config/agents/plugins/personal/library/agent-reliability-guardrails/templates/er
 config/agents/plugins/personal/library/agent-reliability-guardrails/templates/test-cases.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/apple-reminders/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/apple-reminders/agents/openai.yaml	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
-config/agents/plugins/personal/library/bestie-chapter-design/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/.cli-design-template.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/dist/bestie-chapter-check.js	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/package.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/baseline.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/book-input.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/book-native.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/book-pdf-checks.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/book-pdf.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/book-source.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/book-template.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/book.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/check-result.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/cli.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/contract.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/copy.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/dispatch.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/frames.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/geometry.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/handback.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/input.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/production.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/protected.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/story.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/src/usage.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/tests/book-fixtures.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/tests/book.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/tests/checks.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/tests/cli.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/tests/fixtures.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/tests/production.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/helper/tsconfig.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/references/check-inputs.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/references/design-contract.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie-chapter-design/references/production-checks.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/agents/openai.yaml	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/assets/style-references/birthday-song.png	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/assets/style-references/brain-swap-and-heart.png	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/assets/style-references/caption-weight-c-approved.png	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/assets/style-references/first-glimpse-storybook-r2.jpg	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/assets/style-references/missing-ingredient.png	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/assets/style-references/mystery-date.png	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/assets/style-references/phone-after-the-call-r9.png	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/assets/style-references/phone-before-the-call-r9.png	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/assets/style-references/phone-big-bad-phone-r9.png	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/assets/style-references/phone-just-another-bum-dial-r9.png	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/assets/style-references/phone-off-the-hook-r9.png	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/assets/style-references/phone-press-play-r9.png	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/references/bestie-os-verbatim.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/references/comic-frames-original-comparison.png	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/references/comic-frames-soft-simple.png	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/references/transparent-backgrounds.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/bestie/references/visual-style.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/ci-reproduce/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/ci-reproduce/references/compiler-config-case.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/ci-reproduce/references/environment.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/ci-reproduce/scripts/match-macos-runner.sh	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/ci-testbed/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/ci-testbed/references/ci-diagnosis.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/ci-testbed/scripts/ci-repro.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/dist/check-availability.js	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/dist/fill-ticket.js	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/dist/heal-skill.js	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/dist/list-movies.js	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/dist/parse-tickets.js	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/dist/pick-seats.js	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/package.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/references/arg-parsing.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/references/assets/ticket-template.html	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/references/assets/ticket-template.sha256	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/references/booking-flow.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/references/booking-log.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/references/email-send.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/references/retirement-criteria.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/references/template-fill.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/scripts/check-availability.py	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/scripts/fill-ticket.py	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/scripts/list-movies.py	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/scripts/parse-tickets.py	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/scripts/pick-seats.py	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/scripts/test_fill_ticket.py	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/booking-log.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/booking-log.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/check-availability.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/cinema-api.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/cinema-api.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/cli-entrypoint.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/cli-entrypoint.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/command-contract.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/fill-ticket.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/fill-ticket.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/heal-engine.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/heal-skill.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/heal-skill.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/list-movies.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/parse-tickets.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/pick-seats.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/src/pick-seats.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/classic-cinema/tsconfig.json	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/bestie-chapter-design/SKILL.md	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/SKILL.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/.cli-design-template.json	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/.cli-design-template.json	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/dist/bestie-chapter-check.js	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/dist/bestie-chapter-check.js	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/package.json	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/package.json	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/baseline.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/baseline.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/book-input.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/book-input.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/book-native.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/book-native.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/book-pdf-checks.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/book-pdf-checks.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/book-pdf.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/book-pdf.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/book-source.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/book-source.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/book-template.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/book-template.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/book.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/book.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/check-result.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/check-result.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/cli.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/cli.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/contract.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/contract.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/copy.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/copy.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/dispatch.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/dispatch.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/frames.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/frames.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/geometry.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/geometry.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/handback.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/handback.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/input.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/input.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/production.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/production.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/protected.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/protected.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/story.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/story.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/src/usage.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/src/usage.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/tests/book-fixtures.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/tests/book-fixtures.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/tests/book.test.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/tests/book.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/tests/checks.test.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/tests/checks.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/tests/cli.test.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/tests/cli.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/tests/fixtures.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/tests/fixtures.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/tests/production.test.ts	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/tests/production.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/helper/tsconfig.json	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/helper/tsconfig.json	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/references/check-inputs.md	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/references/check-inputs.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/references/design-contract.md	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/references/design-contract.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie-chapter-design/references/production-checks.md	skills	skills-coordinator	skills-private:skills/productivity/bestie-chapter-design/references/production-checks.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/SKILL.md	skills	skills-coordinator	skills-private:skills/productivity/bestie/SKILL.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/agents/openai.yaml	skills	skills-coordinator	skills-private:skills/productivity/bestie/agents/openai.yaml	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/assets/style-references/birthday-song.png	skills	skills-coordinator	skills-private:skills/productivity/bestie/assets/style-references/birthday-song.png	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/assets/style-references/brain-swap-and-heart.png	skills	skills-coordinator	skills-private:skills/productivity/bestie/assets/style-references/brain-swap-and-heart.png	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/assets/style-references/caption-weight-c-approved.png	skills	skills-coordinator	skills-private:skills/productivity/bestie/assets/style-references/caption-weight-c-approved.png	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/assets/style-references/first-glimpse-storybook-r2.jpg	skills	skills-coordinator	skills-private:skills/productivity/bestie/assets/style-references/first-glimpse-storybook-r2.jpg	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/assets/style-references/missing-ingredient.png	skills	skills-coordinator	skills-private:skills/productivity/bestie/assets/style-references/missing-ingredient.png	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/assets/style-references/mystery-date.png	skills	skills-coordinator	skills-private:skills/productivity/bestie/assets/style-references/mystery-date.png	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/assets/style-references/phone-after-the-call-r9.png	skills	skills-coordinator	skills-private:skills/productivity/bestie/assets/style-references/phone-after-the-call-r9.png	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/assets/style-references/phone-before-the-call-r9.png	skills	skills-coordinator	skills-private:skills/productivity/bestie/assets/style-references/phone-before-the-call-r9.png	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/assets/style-references/phone-big-bad-phone-r9.png	skills	skills-coordinator	skills-private:skills/productivity/bestie/assets/style-references/phone-big-bad-phone-r9.png	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/assets/style-references/phone-just-another-bum-dial-r9.png	skills	skills-coordinator	skills-private:skills/productivity/bestie/assets/style-references/phone-just-another-bum-dial-r9.png	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/assets/style-references/phone-off-the-hook-r9.png	skills	skills-coordinator	skills-private:skills/productivity/bestie/assets/style-references/phone-off-the-hook-r9.png	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/assets/style-references/phone-press-play-r9.png	skills	skills-coordinator	skills-private:skills/productivity/bestie/assets/style-references/phone-press-play-r9.png	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/references/bestie-os-verbatim.md	skills	skills-coordinator	skills-private:skills/productivity/bestie/references/bestie-os-verbatim.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/references/comic-frames-original-comparison.png	skills	skills-coordinator	skills-private:skills/productivity/bestie/references/comic-frames-original-comparison.png	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/references/comic-frames-soft-simple.png	skills	skills-coordinator	skills-private:skills/productivity/bestie/references/comic-frames-soft-simple.png	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/references/transparent-backgrounds.md	skills	skills-coordinator	skills-private:skills/productivity/bestie/references/transparent-backgrounds.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/bestie/references/visual-style.md	skills	skills-coordinator	skills-private:skills/productivity/bestie/references/visual-style.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/ci-reproduce/SKILL.md	skills	skills-coordinator	skills:skills/engineering/ci-reproduce/SKILL.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/ci-reproduce/references/compiler-config-case.md	skills	skills-coordinator	skills:skills/engineering/ci-reproduce/references/compiler-config-case.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/ci-reproduce/references/environment.md	skills	skills-coordinator	skills:skills/engineering/ci-reproduce/references/environment.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/ci-reproduce/scripts/match-macos-runner.sh	skills	skills-coordinator	skills:skills/engineering/ci-reproduce/scripts/match-macos-runner.sh	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/ci-testbed/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@c3b45054
+config/agents/plugins/personal/library/ci-testbed/references/ci-diagnosis.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@c3b45054
+config/agents/plugins/personal/library/ci-testbed/scripts/ci-repro.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@c3b45054
+config/agents/plugins/personal/library/classic-cinema/SKILL.md	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/SKILL.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/dist/check-availability.js	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/dist/check-availability.js	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/dist/fill-ticket.js	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/dist/fill-ticket.js	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/dist/heal-skill.js	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/dist/heal-skill.js	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/dist/list-movies.js	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/dist/list-movies.js	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/dist/parse-tickets.js	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/dist/parse-tickets.js	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/dist/pick-seats.js	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/dist/pick-seats.js	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/package.json	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/package.json	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/references/arg-parsing.md	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/references/arg-parsing.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/references/assets/ticket-template.html	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/references/assets/ticket-template.html	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/references/assets/ticket-template.sha256	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/references/assets/ticket-template.sha256	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/references/booking-flow.md	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/references/booking-flow.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/references/booking-log.md	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/references/booking-log.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/references/email-send.md	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/references/email-send.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/references/retirement-criteria.md	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/references/retirement-criteria.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/references/template-fill.md	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/references/template-fill.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/scripts/check-availability.py	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/scripts/check-availability.py	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/scripts/fill-ticket.py	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/scripts/fill-ticket.py	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/scripts/list-movies.py	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/scripts/list-movies.py	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/scripts/parse-tickets.py	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/scripts/parse-tickets.py	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/scripts/pick-seats.py	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/scripts/pick-seats.py	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/scripts/test_fill_ticket.py	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/scripts/test_fill_ticket.py	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/booking-log.test.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/booking-log.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/booking-log.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/booking-log.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/check-availability.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/check-availability.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/cinema-api.test.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/cinema-api.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/cinema-api.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/cinema-api.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/cli-entrypoint.test.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/cli-entrypoint.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/cli-entrypoint.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/cli-entrypoint.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/command-contract.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/command-contract.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/fill-ticket.test.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/fill-ticket.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/fill-ticket.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/fill-ticket.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/heal-engine.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/heal-engine.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/heal-skill.test.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/heal-skill.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/heal-skill.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/heal-skill.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/list-movies.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/list-movies.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/parse-tickets.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/parse-tickets.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/pick-seats.test.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/pick-seats.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/src/pick-seats.ts	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/src/pick-seats.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/classic-cinema/tsconfig.json	skills	skills-coordinator	skills-private:skills/productivity/classic-cinema/tsconfig.json	moved	skills-private@3074e43f
 config/agents/plugins/personal/library/codex-code-review/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/codex-code-review/references/github-review.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/context-advisor/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	skills-private@705fba6
 config/agents/plugins/personal/library/context-advisor/references/storage-routing.md	skills	skills-coordinator	archive:dotfiles-history	retired	skills-private@705fba6
 config/agents/plugins/personal/library/context-unhobble-audit/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/context-unhobble-audit/references/audit-lens.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
-config/agents/plugins/personal/library/credential-custody/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/credential-custody/references/causes.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/credential-custody/references/handoff.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/credential-custody/references/native-harness.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/credential-custody/scripts/doctor.py	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/credential-custody/tests/test_doctor.py	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/delivery-slice/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/delivery-slice/references/publication.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/design-parity-session/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/draft-message/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/draft-message/references/comms-style.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/draft-message/references/design-feedback.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/draft-message/references/extension-handover.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/draft-message/references/jira-comments.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/draft-message/references/message-types.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/draft-message/references/open-questions.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/draft-message/references/verification/README.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/draft-message/references/verification/draft-custody.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/draft-message/references/verification/jira-map.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/draft-message/references/verification/preview-links.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/draft-message/references/verify-handover.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/ecosystem-review/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/ecosystem-review/assets/inkwell-a2-layout-reference.png	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/ecosystem-review/assets/inkwell-style-reference.png	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/ecosystem-review/references/daily-focus.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/ecosystem-review/references/printables.md	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/credential-custody/SKILL.md	skills	skills-coordinator	skills-private:skills/engineering/credential-custody/SKILL.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/credential-custody/references/causes.md	skills	skills-coordinator	skills-private:skills/engineering/credential-custody/references/causes.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/credential-custody/references/handoff.md	skills	skills-coordinator	skills-private:skills/engineering/credential-custody/references/handoff.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/credential-custody/references/native-harness.md	skills	skills-coordinator	skills-private:skills/engineering/credential-custody/references/native-harness.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/credential-custody/scripts/doctor.py	skills	skills-coordinator	skills-private:skills/engineering/credential-custody/scripts/doctor.py	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/credential-custody/tests/test_doctor.py	skills	skills-coordinator	skills-private:skills/engineering/credential-custody/tests/test_doctor.py	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/delivery-slice/SKILL.md	skills	skills-coordinator	skills:skills/experimental/delivery-slice/SKILL.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/delivery-slice/references/publication.md	skills	skills-coordinator	skills:skills/experimental/delivery-slice/references/publication.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/design-parity-session/SKILL.md	skills	skills-coordinator	skills-private:skills/engineering/design-parity-session/SKILL.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/draft-message/SKILL.md	skills	skills-coordinator	skills-private:skills/productivity/draft-message/SKILL.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/draft-message/references/comms-style.md	skills	skills-coordinator	skills-private:skills/productivity/draft-message/references/comms-style.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/draft-message/references/design-feedback.md	skills	skills-coordinator	skills-private:skills/productivity/draft-message/references/design-feedback.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/draft-message/references/extension-handover.md	skills	skills-coordinator	skills-private:skills/productivity/draft-message/references/extension-handover.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/draft-message/references/jira-comments.md	skills	skills-coordinator	skills-private:skills/productivity/draft-message/references/jira-comments.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/draft-message/references/message-types.md	skills	skills-coordinator	skills-private:skills/productivity/draft-message/references/message-types.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/draft-message/references/open-questions.md	skills	skills-coordinator	skills-private:skills/productivity/draft-message/references/open-questions.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/draft-message/references/verification/README.md	skills	skills-coordinator	skills-private:skills/productivity/draft-message/references/verification/README.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/draft-message/references/verification/draft-custody.md	skills	skills-coordinator	skills-private:skills/productivity/draft-message/references/verification/draft-custody.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/draft-message/references/verification/jira-map.md	skills	skills-coordinator	skills-private:skills/productivity/draft-message/references/verification/jira-map.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/draft-message/references/verification/preview-links.md	skills	skills-coordinator	skills-private:skills/productivity/draft-message/references/verification/preview-links.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/draft-message/references/verify-handover.md	skills	skills-coordinator	skills-private:skills/productivity/draft-message/references/verify-handover.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/ecosystem-review/SKILL.md	skills	skills-coordinator	skills-private:skills/productivity/ecosystem-review/SKILL.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/ecosystem-review/assets/inkwell-a2-layout-reference.png	skills	skills-coordinator	skills-private:skills/productivity/ecosystem-review/assets/inkwell-a2-layout-reference.png	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/ecosystem-review/assets/inkwell-style-reference.png	skills	skills-coordinator	skills-private:skills/productivity/ecosystem-review/assets/inkwell-style-reference.png	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/ecosystem-review/references/daily-focus.md	skills	skills-coordinator	skills-private:skills/productivity/ecosystem-review/references/daily-focus.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/ecosystem-review/references/printables.md	skills	skills-coordinator	skills-private:skills/productivity/ecosystem-review/references/printables.md	moved	skills-private@3074e43f
 config/agents/plugins/personal/library/figma/CONTEXT.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/figma/PROVENANCE.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/figma/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
@@ -1141,45 +1141,45 @@ config/agents/plugins/personal/library/figma/references/code-connect-workflow.md
 config/agents/plugins/personal/library/figma/references/design-to-code-workflow.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/figma/references/figma-mcp-state-machine.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/figma/references/tips-and-tricks.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
-config/agents/plugins/personal/library/gh-account-switch/SKILL.md	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/gh-account-switch/SKILL.md	skills	skills-coordinator	skills-private:skills/engineering/gh-account-switch/SKILL.md	moved	skills-private@3074e43f
 config/agents/plugins/personal/library/heal-skill/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
-config/agents/plugins/personal/library/home-assistant-use/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/home-assistant-use/agents/openai.yaml	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/home-assistant-use/references/browser-access.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/home-assistant-use/references/calm-operation.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/home-assistant-use/references/climate-troubleshooting.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/home-assistant-use/references/troubleshooting.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/.cli-design-template.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/dist/imazing-archive.js	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/package.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/src/branch-station-catalog.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/src/cli.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/src/command-contract.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/src/csv.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/src/derived.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/src/diagnostics.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/src/engine.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/src/journal.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/src/model.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/src/planner.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/src/process-lifecycle.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/src/runtime.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/tests/catalog/catalog.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/tests/fixtures/exports.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/tests/integration/integration.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/tests/unit/unit.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/helper/tsconfig.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imazing-archive/references/archive-format.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imessage-reader/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imessage-reader/scripts/fixtures.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imessage-reader/scripts/lib.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imessage-reader/scripts/lib.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imessage-reader/scripts/query-imessage.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imessage-reader/scripts/runtime-shims.d.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/imessage-reader/tsconfig.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/kate-berry-creative-director/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/kate-berry-creative-director/agents/openai.yaml	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/home-assistant-use/SKILL.md	skills	skills-coordinator	skills-private:skills/productivity/home-assistant-use/SKILL.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/home-assistant-use/agents/openai.yaml	skills	skills-coordinator	skills-private:skills/productivity/home-assistant-use/agents/openai.yaml	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/home-assistant-use/references/browser-access.md	skills	skills-coordinator	skills-private:skills/productivity/home-assistant-use/references/browser-access.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/home-assistant-use/references/calm-operation.md	skills	skills-coordinator	skills-private:skills/productivity/home-assistant-use/references/calm-operation.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/home-assistant-use/references/climate-troubleshooting.md	skills	skills-coordinator	skills-private:skills/productivity/home-assistant-use/references/climate-troubleshooting.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/home-assistant-use/references/troubleshooting.md	skills	skills-coordinator	skills-private:skills/productivity/home-assistant-use/references/troubleshooting.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/SKILL.md	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/SKILL.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/.cli-design-template.json	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/.cli-design-template.json	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/dist/imazing-archive.js	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/dist/imazing-archive.js	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/package.json	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/package.json	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/src/branch-station-catalog.ts	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/src/branch-station-catalog.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/src/cli.ts	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/src/cli.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/src/command-contract.ts	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/src/command-contract.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/src/csv.ts	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/src/csv.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/src/derived.ts	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/src/derived.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/src/diagnostics.ts	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/src/diagnostics.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/src/engine.ts	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/src/engine.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/src/journal.ts	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/src/journal.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/src/model.ts	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/src/model.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/src/planner.ts	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/src/planner.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/src/process-lifecycle.ts	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/src/process-lifecycle.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/src/runtime.ts	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/src/runtime.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/tests/catalog/catalog.test.ts	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/tests/catalog/catalog.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/tests/fixtures/exports.ts	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/tests/fixtures/exports.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/tests/integration/integration.test.ts	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/tests/integration/integration.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/tests/unit/unit.test.ts	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/tests/unit/unit.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/helper/tsconfig.json	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/helper/tsconfig.json	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imazing-archive/references/archive-format.md	skills	skills-coordinator	skills-private:skills/productivity/imazing-archive/references/archive-format.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/imessage-reader/SKILL.md	skills	skills-coordinator	skills:skills/productivity/imessage-reader/SKILL.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/imessage-reader/scripts/fixtures.ts	skills	skills-coordinator	skills:skills/productivity/imessage-reader/scripts/fixtures.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/imessage-reader/scripts/lib.test.ts	skills	skills-coordinator	skills:skills/productivity/imessage-reader/scripts/lib.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/imessage-reader/scripts/lib.ts	skills	skills-coordinator	skills:skills/productivity/imessage-reader/scripts/lib.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/imessage-reader/scripts/query-imessage.ts	skills	skills-coordinator	skills:skills/productivity/imessage-reader/scripts/query-imessage.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/imessage-reader/scripts/runtime-shims.d.ts	skills	skills-coordinator	skills:skills/productivity/imessage-reader/scripts/runtime-shims.d.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/imessage-reader/tsconfig.json	skills	skills-coordinator	skills:skills/productivity/imessage-reader/tsconfig.json	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/kate-berry-creative-director/SKILL.md	skills	skills-coordinator	skills-private:skills/productivity/kate-berry-creative-director/SKILL.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/kate-berry-creative-director/agents/openai.yaml	skills	skills-coordinator	skills-private:skills/productivity/kate-berry-creative-director/agents/openai.yaml	moved	skills-private@3074e43f
 config/agents/plugins/personal/library/last30days/.skillignore	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/last30days/SKILL.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/last30days/agents/openai.yaml	skills	skills-coordinator		planned	
@@ -1286,29 +1286,29 @@ config/agents/plugins/personal/library/last30days/scripts/test-v1-vs-v2.sh	skill
 config/agents/plugins/personal/library/last30days/scripts/test_device_auth.py	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/last30days/scripts/verify_v3.py	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/last30days/scripts/watchlist.py	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/linear-intake/SKILL.md	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/linear-intake/SKILL.md	skills	skills-coordinator	skills:skills/productivity/linear-intake/SKILL.md	moved	skills@9bb35b5c
 config/agents/plugins/personal/library/mcp-doctor/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/mcp-doctor/scripts/mcp-doctor.test.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/mcp-doctor/scripts/mcp-doctor.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/notion/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
-config/agents/plugins/personal/library/one-password/CONTEXT.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/LICENSE.upstream	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/PROVENANCE.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/dist/agent-browser-one-password	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/references/agent-browser.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/references/browser-login.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/references/cli-examples.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/references/get-started.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/references/security.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/scripts/agent-browser-fill.mjs	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/scripts/agent-browser-provider.mjs	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/scripts/browser-login.mjs	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/tests/agent-browser-provider.test.mjs	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/tests/browser-login.test.mjs	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/tests/fixtures/agent-browser-runner.mjs	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/tests/fixtures/browser-login-runner.mjs	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/one-password/tests/fixtures/browser-login-wrapper.mjs	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/one-password/CONTEXT.md	skills	skills-coordinator	skills-private:skills/engineering/one-password/CONTEXT.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/LICENSE.upstream	skills	skills-coordinator	skills-private:skills/engineering/one-password/LICENSE.upstream	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/PROVENANCE.md	skills	skills-coordinator	skills-private:skills/engineering/one-password/PROVENANCE.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/SKILL.md	skills	skills-coordinator	skills-private:skills/engineering/one-password/SKILL.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/dist/agent-browser-one-password	skills	skills-coordinator	skills-private:skills/engineering/one-password/dist/agent-browser-one-password	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/references/agent-browser.md	skills	skills-coordinator	skills-private:skills/engineering/one-password/references/agent-browser.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/references/browser-login.md	skills	skills-coordinator	skills-private:skills/engineering/one-password/references/browser-login.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/references/cli-examples.md	skills	skills-coordinator	skills-private:skills/engineering/one-password/references/cli-examples.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/references/get-started.md	skills	skills-coordinator	skills-private:skills/engineering/one-password/references/get-started.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/references/security.md	skills	skills-coordinator	skills-private:skills/engineering/one-password/references/security.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/scripts/agent-browser-fill.mjs	skills	skills-coordinator	skills-private:skills/engineering/one-password/scripts/agent-browser-fill.mjs	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/scripts/agent-browser-provider.mjs	skills	skills-coordinator	skills-private:skills/engineering/one-password/scripts/agent-browser-provider.mjs	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/scripts/browser-login.mjs	skills	skills-coordinator	skills-private:skills/engineering/one-password/scripts/browser-login.mjs	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/tests/agent-browser-provider.test.mjs	skills	skills-coordinator	skills-private:skills/engineering/one-password/tests/agent-browser-provider.test.mjs	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/tests/browser-login.test.mjs	skills	skills-coordinator	skills-private:skills/engineering/one-password/tests/browser-login.test.mjs	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/tests/fixtures/agent-browser-runner.mjs	skills	skills-coordinator	skills-private:skills/engineering/one-password/tests/fixtures/agent-browser-runner.mjs	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/tests/fixtures/browser-login-runner.mjs	skills	skills-coordinator	skills-private:skills/engineering/one-password/tests/fixtures/browser-login-runner.mjs	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/one-password/tests/fixtures/browser-login-wrapper.mjs	skills	skills-coordinator	skills-private:skills/engineering/one-password/tests/fixtures/browser-login-wrapper.mjs	moved	skills-private@3074e43f
 config/agents/plugins/personal/library/pattern-referee/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	skills-private@705fba6
 config/agents/plugins/personal/library/pattern-referee/references/ai-agent-patterns.md	skills	skills-coordinator	archive:dotfiles-history	retired	skills-private@705fba6
 config/agents/plugins/personal/library/pattern-referee/references/pattern-index.md	skills	skills-coordinator	archive:dotfiles-history	retired	skills-private@705fba6
@@ -1355,76 +1355,76 @@ config/agents/plugins/personal/library/teams/scripts/teams_output.py	skills	skil
 config/agents/plugins/personal/library/teams/scripts/teams_reader.py	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/teams/scripts/teams_reader_test.py	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/teams/teams-reader.example.yaml	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
-config/agents/plugins/personal/library/test-design/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-design/evals/pairwise-scenarios.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-design/evals/smoke-definitions.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-design/references/browser-and-ui.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-design/references/influences.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-design/references/installation-host-hosted.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-design/references/pattern-library.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-design/references/process-and-cli.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-design/references/runner-execution.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-design/references/runtime-ci-platform.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-design/references/state-concurrency-recovery.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-design/tests/skill-contract.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/.gitignore	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/PROVENANCE.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/coloured-bun-output.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/coverage-target.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/coverage.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/deep-nested.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/fail.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/fallback-incomplete.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/long-message.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/multi-fail.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/pass.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/runtime-error.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/snapshot-inline.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/string-commas.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/string-newlines.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/string-quotes.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/three-plus-fail.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/thrown-error.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/timeout.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/top-level-fail.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/fixtures/top-level-mixed.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/test-runner.benchmark.js	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/test-runner.js	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/dist/test-runner.sh	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/docs/README.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/docs/adr-exceptions.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/package.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/command-contract.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/coloured-bun-output.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/coverage-target.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/coverage.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/deep-nested.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/fail.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/fallback-incomplete.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/long-message.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/multi-fail.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/pass.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/runtime-error.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/snapshot-inline.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/string-commas.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/string-newlines.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/string-quotes.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/three-plus-fail.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/thrown-error.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/timeout.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/top-level-fail.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/fixtures/top-level-mixed.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/test-runner.benchmark.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/test-runner.sh	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/test-runner.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/src/test-runner.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/test-runner/tsconfig.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/timesheets/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/timesheets/agents/openai.yaml	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/timesheets/references/fasttrack.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/timesheets/references/friday.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/timesheets/references/oncore.md	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/test-design/SKILL.md	skills	skills-coordinator	skills:skills/engineering/test-design/SKILL.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-design/evals/pairwise-scenarios.json	skills	skills-coordinator	skills:skills/engineering/test-design/evals/pairwise-scenarios.json	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-design/evals/smoke-definitions.ts	skills	skills-coordinator	skills:skills/engineering/test-design/evals/smoke-definitions.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-design/references/browser-and-ui.md	skills	skills-coordinator	skills:skills/engineering/test-design/references/browser-and-ui.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-design/references/influences.md	skills	skills-coordinator	skills:skills/engineering/test-design/references/influences.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-design/references/installation-host-hosted.md	skills	skills-coordinator	skills:skills/engineering/test-design/references/installation-host-hosted.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-design/references/pattern-library.md	skills	skills-coordinator	skills:skills/engineering/test-design/references/pattern-library.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-design/references/process-and-cli.md	skills	skills-coordinator	skills:skills/engineering/test-design/references/process-and-cli.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-design/references/runner-execution.md	skills	skills-coordinator	skills:skills/engineering/test-design/references/runner-execution.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-design/references/runtime-ci-platform.md	skills	skills-coordinator	skills:skills/engineering/test-design/references/runtime-ci-platform.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-design/references/state-concurrency-recovery.md	skills	skills-coordinator	skills:skills/engineering/test-design/references/state-concurrency-recovery.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-design/tests/skill-contract.test.ts	skills	skills-coordinator	skills:skills/engineering/test-design/tests/skill-contract.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/.gitignore	skills	skills-coordinator	skills:skills/experimental/test-runner/.gitignore	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/PROVENANCE.md	skills	skills-coordinator	skills:skills/experimental/test-runner/PROVENANCE.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/SKILL.md	skills	skills-coordinator	skills:skills/experimental/test-runner/SKILL.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/coloured-bun-output.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/coloured-bun-output.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/coverage-target.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/coverage-target.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/coverage.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/coverage.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/deep-nested.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/deep-nested.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/fail.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/fail.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/fallback-incomplete.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/fallback-incomplete.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/long-message.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/long-message.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/multi-fail.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/multi-fail.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/pass.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/pass.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/runtime-error.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/runtime-error.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/snapshot-inline.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/snapshot-inline.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/string-commas.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/string-commas.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/string-newlines.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/string-newlines.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/string-quotes.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/string-quotes.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/three-plus-fail.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/three-plus-fail.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/thrown-error.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/thrown-error.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/timeout.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/timeout.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/top-level-fail.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/top-level-fail.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/fixtures/top-level-mixed.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/fixtures/top-level-mixed.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/test-runner.benchmark.js	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/test-runner.benchmark.js	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/test-runner.js	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/test-runner.js	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/dist/test-runner.sh	skills	skills-coordinator	skills:skills/experimental/test-runner/dist/test-runner.sh	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/docs/README.md	skills	skills-coordinator	skills:skills/experimental/test-runner/docs/README.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/docs/adr-exceptions.md	skills	skills-coordinator	skills:skills/experimental/test-runner/docs/adr-exceptions.md	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/package.json	skills	skills-coordinator	skills:skills/experimental/test-runner/package.json	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/command-contract.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/command-contract.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/coloured-bun-output.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/coloured-bun-output.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/coverage-target.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/coverage-target.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/coverage.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/coverage.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/deep-nested.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/deep-nested.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/fail.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/fail.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/fallback-incomplete.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/fallback-incomplete.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/long-message.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/long-message.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/multi-fail.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/multi-fail.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/pass.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/pass.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/runtime-error.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/runtime-error.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/snapshot-inline.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/snapshot-inline.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/string-commas.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/string-commas.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/string-newlines.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/string-newlines.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/string-quotes.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/string-quotes.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/three-plus-fail.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/three-plus-fail.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/thrown-error.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/thrown-error.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/timeout.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/timeout.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/top-level-fail.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/top-level-fail.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/fixtures/top-level-mixed.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/fixtures/top-level-mixed.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/test-runner.benchmark.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/test-runner.benchmark.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/test-runner.sh	skills	skills-coordinator	skills:skills/experimental/test-runner/src/test-runner.sh	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/test-runner.test.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/test-runner.test.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/src/test-runner.ts	skills	skills-coordinator	skills:skills/experimental/test-runner/src/test-runner.ts	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/test-runner/tsconfig.json	skills	skills-coordinator	skills:skills/experimental/test-runner/tsconfig.json	moved	skills@9bb35b5c
+config/agents/plugins/personal/library/timesheets/SKILL.md	skills	skills-coordinator	skills-private:skills/productivity/timesheets/SKILL.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/timesheets/agents/openai.yaml	skills	skills-coordinator	skills-private:skills/productivity/timesheets/agents/openai.yaml	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/timesheets/references/fasttrack.md	skills	skills-coordinator	skills-private:skills/productivity/timesheets/references/fasttrack.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/timesheets/references/friday.md	skills	skills-coordinator	skills-private:skills/productivity/timesheets/references/friday.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/timesheets/references/oncore.md	skills	skills-coordinator	skills-private:skills/productivity/timesheets/references/oncore.md	moved	skills-private@3074e43f
 config/agents/plugins/personal/library/verify-credentials/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/verify-credentials/features/README.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/verify-credentials/features/gog.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
@@ -1452,35 +1452,35 @@ config/agents/plugins/personal/library/worktree/src/worktree.integration.test.ts
 config/agents/plugins/personal/library/worktree/src/worktree.test.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/worktree/src/worktree.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/worktree/tsconfig.json	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
-config/agents/plugins/personal/library/xero-cash-coding/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero-cash-coding/helper/.cli-design-template.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero-cash-coding/helper/dist/xero-history.js	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero-cash-coding/helper/package.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero-cash-coding/helper/src/branch-station-catalog.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero-cash-coding/helper/src/cache.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero-cash-coding/helper/src/cli.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero-cash-coding/helper/src/command-contract.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero-cash-coding/helper/src/model.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero-cash-coding/helper/src/process-lifecycle.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero-cash-coding/helper/tests/bundle/bundle.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero-cash-coding/helper/tests/catalog/catalog.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero-cash-coding/helper/tests/integration/integration.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero-cash-coding/helper/tests/integration/lifecycle.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero-cash-coding/helper/tests/unit/unit.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero-cash-coding/helper/tsconfig.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero-cash-coding/references/history-cache.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero/dist/quarter-ledger.js	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero/evals/evals.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero/package.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero/references/ato-quarter-due-dates.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero/references/bas-workpaper-recording.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero/references/capability-stubs.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero/references/pay-run-recording.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero/references/quarter-reconciliation.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero/scripts/quarter-ledger.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero/scripts/quarter-ledger.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/xero/tsconfig.json	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/xero-cash-coding/SKILL.md	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/SKILL.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero-cash-coding/helper/.cli-design-template.json	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/helper/.cli-design-template.json	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero-cash-coding/helper/dist/xero-history.js	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/helper/dist/xero-history.js	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero-cash-coding/helper/package.json	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/helper/package.json	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero-cash-coding/helper/src/branch-station-catalog.ts	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/helper/src/branch-station-catalog.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero-cash-coding/helper/src/cache.ts	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/helper/src/cache.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero-cash-coding/helper/src/cli.ts	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/helper/src/cli.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero-cash-coding/helper/src/command-contract.ts	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/helper/src/command-contract.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero-cash-coding/helper/src/model.ts	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/helper/src/model.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero-cash-coding/helper/src/process-lifecycle.ts	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/helper/src/process-lifecycle.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero-cash-coding/helper/tests/bundle/bundle.test.ts	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/helper/tests/bundle/bundle.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero-cash-coding/helper/tests/catalog/catalog.test.ts	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/helper/tests/catalog/catalog.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero-cash-coding/helper/tests/integration/integration.test.ts	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/helper/tests/integration/integration.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero-cash-coding/helper/tests/integration/lifecycle.test.ts	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/helper/tests/integration/lifecycle.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero-cash-coding/helper/tests/unit/unit.test.ts	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/helper/tests/unit/unit.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero-cash-coding/helper/tsconfig.json	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/helper/tsconfig.json	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero-cash-coding/references/history-cache.md	skills	skills-coordinator	skills-private:skills/productivity/xero-cash-coding/references/history-cache.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero/SKILL.md	skills	skills-coordinator	skills-private:skills/productivity/xero/SKILL.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero/dist/quarter-ledger.js	skills	skills-coordinator	skills-private:skills/productivity/xero/dist/quarter-ledger.js	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero/evals/evals.json	skills	skills-coordinator	skills-private:skills/productivity/xero/evals/evals.json	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero/package.json	skills	skills-coordinator	skills-private:skills/productivity/xero/package.json	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero/references/ato-quarter-due-dates.md	skills	skills-coordinator	skills-private:skills/productivity/xero/references/ato-quarter-due-dates.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero/references/bas-workpaper-recording.md	skills	skills-coordinator	skills-private:skills/productivity/xero/references/bas-workpaper-recording.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero/references/capability-stubs.md	skills	skills-coordinator	skills-private:skills/productivity/xero/references/capability-stubs.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero/references/pay-run-recording.md	skills	skills-coordinator	skills-private:skills/productivity/xero/references/pay-run-recording.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero/references/quarter-reconciliation.md	skills	skills-coordinator	skills-private:skills/productivity/xero/references/quarter-reconciliation.md	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero/scripts/quarter-ledger.test.ts	skills	skills-coordinator	skills-private:skills/productivity/xero/scripts/quarter-ledger.test.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero/scripts/quarter-ledger.ts	skills	skills-coordinator	skills-private:skills/productivity/xero/scripts/quarter-ledger.ts	moved	skills-private@3074e43f
+config/agents/plugins/personal/library/xero/tsconfig.json	skills	skills-coordinator	skills-private:skills/productivity/xero/tsconfig.json	moved	skills-private@3074e43f
 config/agents/plugins/personal/optional/fix-microphone/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/proof/.claude-plugin/plugin.json	nathanvale-skills	skills-coordinator		planned	
 config/agents/plugins/proof/.codex-plugin/plugin.json	nathanvale-skills	skills-coordinator		planned	

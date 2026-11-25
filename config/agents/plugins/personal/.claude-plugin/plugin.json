@@ -1,42 +1,17 @@
 {
   "name": "personal",
-  "version": "0.4.78",
+  "version": "0.4.79",
   "description": "Nathan's personal workflows for Codex and Claude Code.",
   "author": {
     "name": "Nathan Vale"
   },
   "keywords": [
     "personal",
-    "bestie",
-    "timesheets",
-    "fasttrack360",
-    "oncore",
-    "home-assistant"
+    "last30days",
+    "summarize"
   ],
   "skills": [
-    "./library/bestie",
-    "./library/bestie-chapter-design",
-    "./library/ci-reproduce",
-    "./library/ci-testbed",
-    "./library/classic-cinema",
-    "./library/credential-custody",
-    "./library/delivery-slice",
-    "./library/design-parity-session",
-    "./library/draft-message",
-    "./library/ecosystem-review",
-    "./library/gh-account-switch",
-    "./library/home-assistant-use",
-    "./library/imazing-archive",
-    "./library/imessage-reader",
-    "./library/kate-berry-creative-director",
     "./library/last30days",
-    "./library/linear-intake",
-    "./library/one-password",
-    "./library/summarize",
-    "./library/test-design",
-    "./library/test-runner",
-    "./library/timesheets",
-    "./library/xero",
-    "./library/xero-cash-coding"
+    "./library/summarize"
   ]
 }

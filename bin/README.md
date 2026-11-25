@@ -83,7 +83,7 @@ path remains valid when a caller has not activated the managed tree.
 | unqualified | `bin/test-plugin-without-symlink.sh` | `bin/test-plugin-without-symlink.sh <setup\|restore\|status>` | Source: self. It is a manual, effectful test with hard-coded machine paths; current tracked caller and covering route are unverified. |
 | public | `bin/tode-diff` | `tode-diff BEFORE AFTER` | Source: self. Owner doc: `docs/dev-shortcuts.md:52`; covering route is `git difftool` through Herdr. |
 | unqualified | `bin/trimmy` | `trimmy [arguments]` | Source: `/Applications/Trimmy.app/Contents/Helpers/TrimmyCLI` through the wrapper. Current tracked caller and dedicated covering test are unverified. |
-| public | `bin/with-one-password-token` | `with-one-password-token <check\|op\|inject\|inject-stdin> ...` | Source: self. Owner docs: `.claude/skills/dotfiles/references/sensitive-material-access.md:51` and `config/agents/plugins/personal/library/one-password/SKILL.md`; covering command: `bin/test/with-one-password-token-test.sh`. |
+| public | `bin/with-one-password-token` | `with-one-password-token <check\|op\|inject\|inject-stdin> ...` | Source: self. Owner docs: `.claude/skills/dotfiles/references/sensitive-material-access.md:51` and the `one-password` skill; covering command: `bin/test/with-one-password-token-test.sh`. |
 | unqualified | `bin/worktree-recency` | `worktree-recency` | Source: self. It emits Git worktree recency rows; current tracked caller and dedicated covering test are unverified. |
 
 ## Direct production commands and helpers

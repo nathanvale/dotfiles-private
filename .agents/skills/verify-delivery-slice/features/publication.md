@@ -13,8 +13,8 @@ tracker target. Default offline verification grants no write authority.
 ## How to get to it (user POV)
 
 Ask to qualify publication on a dedicated synthetic project after separately
-approving its exact effect boundary. Read the product's
-[publication owner](../../../../config/agents/plugins/personal/library/delivery-slice/references/publication.md)
+approving its exact effect boundary. Read the `delivery-slice` skill's
+publication reference
 and the current approval receipt. A prior test approval is not standing permission
 to create another project or more records.
 

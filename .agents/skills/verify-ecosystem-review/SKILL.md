@@ -89,7 +89,7 @@ git status --short > "$run_dir/worktree-before.txt"
 
 Require the candidate to be enabled, with the expected version and marketplace
 root. Read its `installedPath` from `install.json`; compare its skill bytes with
-`config/agents/plugins/personal/library/ecosystem-review/SKILL.md` using `cmp`.
+the candidate `ecosystem-review` skill's `SKILL.md` using `cmp`.
 Record the installed path and SHA-256. Save untracked candidate source files
 alongside the diff, because `git diff` does not include them. A missing login,
 wrong bytes, or absent skill is a failed readiness check. Repair through the

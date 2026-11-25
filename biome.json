@@ -5,7 +5,6 @@
 		"includes": [
 			"**",
 			"!**/docs/**/*.html",
-			"!config/agents/plugins/personal/library/classic-cinema/references/assets/ticket-template.html",
 			"!config/herdr/plugins",
 			"!**/actions/assets",
 			"!**/dist",

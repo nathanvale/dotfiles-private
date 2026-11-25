@@ -1,6 +1,0 @@
-interface:
-  display_name: "Timesheets"
-  short_description: "Prepare weekly drafts and show approval screenshots"
-  default_prompt: "Use $timesheets to log in automatically, prepare both weekly drafts, and show screenshots for my approval before submission."
-policy:
-  allow_implicit_invocation: false
