@@ -14,8 +14,7 @@
 
 The personal plugin replaces the transitional personal skill directory.
 Its native manifests select enabled skills. Claude reads explicit directories;
-Codex reads `library/`. `optional/fix-microphone/` remains available to Claude
-and excluded from Codex. Keep disabled and absent skills out of that Harness's
+Codex reads `library/`. Keep disabled and absent skills out of that Harness's
 manifest selection. Claude's `skillOverrides` does not apply to plugin skills.
 
 ## Matt Pocock and pstack installations

@@ -15,8 +15,7 @@ separately. Until then, the installed personal copy stays the Bitbucket fallback
 personal/
   .claude-plugin/plugin.json   # Claude's enabled directories.
   .codex-plugin/plugin.json    # Codex selects library/.
-  library/<skill>/            # 40 skill trees, including existing workflows.
-  optional/fix-microphone/    # Claude enabled; Codex disabled.
+  library/<skill>/            # Skill trees, including existing workflows.
 ```
 
 Claude's explicit native manifest preserves the existing enabled set. Skills

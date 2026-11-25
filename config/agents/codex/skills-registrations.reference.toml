@@ -173,10 +173,6 @@ path = "~/code/claude-code-config/skills/ce-work-inspect/SKILL.md"
 enabled = false
 
 [[skills.config]]
-path = "~/code/claude-code-config/skills/fix-microphone/SKILL.md"
-enabled = false
-
-[[skills.config]]
 path = "~/code/claude-code-config/skills/lll-account-switch/SKILL.md"
 enabled = false
 

@@ -9,22 +9,6 @@
       "reason": "ci-repro creates a fresh worktree, installs dependencies, and runs a caller-supplied test; this slice records it for review without claiming that workflow as TypeScript proof."
     },
     {
-      "path": "config/agents/plugins/personal/library/session-picker/scripts/archived-sessions.ts",
-      "owner": "named-command",
-      "qualification": "separate-qualification",
-      "qualification_name": "session-picker-archived-test-verified",
-      "command": "bun test config/agents/plugins/personal/library/session-picker/scripts/archived-sessions.test.ts",
-      "source": "config/agents/plugins/personal/library/session-picker/SKILL.md:116"
-    },
-    {
-      "path": "config/agents/plugins/personal/library/session-picker/scripts/archived-sessions.test.ts",
-      "owner": "named-command",
-      "qualification": "separate-qualification",
-      "qualification_name": "session-picker-archived-test-verified",
-      "command": "bun test config/agents/plugins/personal/library/session-picker/scripts/archived-sessions.test.ts",
-      "source": "config/agents/plugins/personal/library/session-picker/SKILL.md:116"
-    },
-    {
       "path": "config/agents/plugins/personal/library/mcp-doctor/scripts/mcp-doctor.ts",
       "owner": "named-command",
       "qualification": "separate-qualification",

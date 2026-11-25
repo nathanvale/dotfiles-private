@@ -8,27 +8,27 @@ const pluginRoot = join(repoRoot, "config/agents/plugins/personal");
 // Independent oracle: preserved identities from the pre-migration discovery matrix.
 const codexNames = [
 	"agent-reliability-guardrails", "apple-reminders", "bestie", "bestie-chapter-design", "ci-reproduce", "ci-testbed",
-	"classic-cinema", "codex-code-review", "context-advisor", "context-unhobble-audit", "credential-custody",
+	"classic-cinema", "context-advisor", "context-unhobble-audit", "credential-custody",
 	"delivery-slice", "design-parity-session", "draft-message", "ecosystem-review", "figma", "gh-account-switch", "heal-skill", "home-assistant-use",
 	"imazing-archive", "imessage-reader", "kate-berry-creative-director", "last30days", "linear-intake", "mcp-doctor", "notion", "one-password",
-	"pattern-referee", "peekaboo", "resume-handoff", "retro-scrum-master", "session-picker",
+	"pattern-referee", "retro-scrum-master",
 	"session-recovery", "stream-deck-author", "stream-deck-use", "summarize",
-	"teams", "test-design", "test-runner", "timesheets", "verify-credentials", "vocab-refresh", "work-music", "worktree",
+	"teams", "test-design", "test-runner", "timesheets", "vocab-refresh",
 	"xero", "xero-cash-coding",
 ];
 const claudeNames = [
-	"bestie", "bestie-chapter-design", "ci-reproduce", "ci-testbed", "classic-cinema", "codex-code-review", "context-advisor", "credential-custody",
-	"delivery-slice", "design-parity-session", "draft-message", "ecosystem-review", "fix-microphone", "gh-account-switch", "home-assistant-use",
+	"bestie", "bestie-chapter-design", "ci-reproduce", "ci-testbed", "classic-cinema", "context-advisor", "credential-custody",
+	"delivery-slice", "design-parity-session", "draft-message", "ecosystem-review", "gh-account-switch", "home-assistant-use",
 	"imazing-archive", "imessage-reader", "kate-berry-creative-director", "last30days", "linear-intake", "one-password", "pattern-referee",
-	"peekaboo", "resume-handoff", "session-picker", "summarize",
-	"test-design", "test-runner", "timesheets", "verify-credentials", "work-music", "worktree", "xero", "xero-cash-coding",
+	"summarize",
+	"test-design", "test-runner", "timesheets", "xero", "xero-cash-coding",
 ];
 const bundleEntries = [
 	"classic-cinema/dist/list-movies.js", "classic-cinema/dist/check-availability.js",
 	"classic-cinema/dist/parse-tickets.js", "classic-cinema/dist/pick-seats.js",
 	"classic-cinema/dist/fill-ticket.js", "classic-cinema/dist/heal-skill.js",
 	"session-recovery/dist/cli.js", "test-runner/dist/test-runner.js",
-	"test-runner/dist/test-runner.benchmark.js", "worktree/dist/worktree.js",
+	"test-runner/dist/test-runner.benchmark.js",
 	"xero/dist/quarter-ledger.js",
 ];
 let copiedRoot: string;
@@ -61,7 +61,6 @@ test("native manifests preserve the independent per-Harness enabled sets", () =>
 	expect(readdirSync(join(pluginRoot, "library")).sort()).toEqual(codexNames);
 	expect(claude.skills.map((entry: string) => entry.split("/").at(-1)).sort()).toEqual(claudeNames);
 	for (const entry of claude.skills) expect(existsSync(join(pluginRoot, entry, "SKILL.md"))).toBe(true);
-	expect(existsSync(join(pluginRoot, "optional/fix-microphone/SKILL.md"))).toBe(true);
 	expect(existsSync(join(pluginRoot, "library/bitbucket"))).toBe(false);
 	expect(existsSync(join(pluginRoot, "skills"))).toBe(false);
 	expect(existsSync(join(repoRoot, "config/agents/skills/personal"))).toBe(false);

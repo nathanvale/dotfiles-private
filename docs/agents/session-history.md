@@ -4,15 +4,8 @@ Recover access to a selected session after its rollout moved to Scratch.
 
 ## Find a session
 
-1. Use the [session-picker skill](../../config/agents/plugins/personal/library/session-picker/SKILL.md).
-2. Search the expanded private snapshot by title or full session ID:
-
-   ```sh
-   bun run "$HOME/code/dotfiles/config/agents/plugins/personal/library/session-picker/scripts/archived-sessions.ts" search --query 'SEARCH TERMS' --limit 12 --json
-   ```
-
-3. Read the [Scratch session register](/Volumes/Scratch/Codex-History/session-register.md)
-   for the exact source file and expected local destination. Scratch must be mounted.
+Read the [Scratch session register](/Volumes/Scratch/Codex-History/session-register.md)
+for the exact source file and expected local destination. Scratch must be mounted.
 
 The register covers July 1 through September 10, 2026, in Australia/Melbourne.
 It contains 727 Codex sessions, including 35 file-only entries whose titles and
@@ -59,25 +52,10 @@ state through Codex; preserve its database rather than editing SQL rows.
   evidence outside dotfiles; session titles can contain personal or employer details.
 - Recheck metadata and files when refreshing. Index presence does not prove that
   a rollout exists, and a Scratch location does not prove native archive state.
-- The picker's ordinary `snapshot` command replaces its cache and caps it at
-  200 entries, discarding full-inventory coverage. Use the full-refresh
-  procedure below when the register must stay complete.
 - For another full refresh, reconcile the local Codex metadata, local rollout
   paths, and every Scratch batch. Deduplicate by UUID, exclude explicit subagents
   and the current session, and preserve unknown dates and titles as unknown.
-  Write the existing private snapshot schema atomically, then verify an oldest
-  July ID through `session-picker search`. Keep the register and snapshot ID sets equal.
-- Read the [private recovery inventory](/Users/nathanvale/.local/state/session-picker/recovery-20260910/inventory.json)
-  for exact paths and historical receipt hashes. Recompute hashes before restoration.
 - Restore the selected session only. A broader restore needs an explicit batch
   scope; catalogue creation supplies no authority to copy every archived rollout.
 - Nathan owns retention. Keep the register while Scratch history is retained;
   private worker receipts can be removed after acceptance. Preserve session originals.
-
-## Snapshot rollback
-
-The previous snapshot is preserved at
-`~/.local/state/session-picker/recovery-20260910/snapshot-before.json`.
-Before rollback, preserve any newer snapshot; replace only
-`~/.local/state/session-picker/session-index.json` with the saved copy and retain
-mode `0600`. Snapshot rollback does not change rollout files.
