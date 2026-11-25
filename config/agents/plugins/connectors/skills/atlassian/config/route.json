@@ -1,7 +1,0 @@
-{
-	"defaultProvider": "atlassian-community-jira",
-	"dispatcherOwned": true,
-	"selectors": {
-		"tenant": "ATLASSIAN_TENANT"
-	}
-}

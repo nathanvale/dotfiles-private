@@ -1,8 +1,0 @@
-{
-	"imports": [],
-	"mcpServers": {
-		"open": {
-			"command": "../../stdio-probe-server.ts"
-		}
-	}
-}
