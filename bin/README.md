@@ -55,7 +55,7 @@ path remains valid when a caller has not activated the managed tree.
 | public | `bin/agent-lane-launch` | `agent-lane-launch [LANE]` | Source: self. Covering command: `bin/test/agent-lane-launch-test.sh`. |
 | public | `bin/agent-lane-receipt` | `agent-lane-receipt --lane NAME ...` | Source: self. Covering command: `bin/test/agent-lane-receipt-test.sh`. |
 | public | `bin/agent-lane-zsh` | `CLAUDE_CODE_SHELL=.../bin/agent-lane-zsh ...` | Source: self. Covering commands: `bin/test/agent-lane-zsh-test.sh` and `bin/test/toolchain-bootstrap-test.sh`. |
-| public | `bin/agent-skills-inventory` | `agent-skills-inventory [--json]` | Source: self. Owner docs: `docs/agents/skills.md:199`; covering command: `bun test bin/test/agent-skills-inventory.test.ts` (the test is non-executable). |
+| public | `bin/agent-skills-inventory` | `agent-skills-inventory [--json]` | Source: self. Owner docs: `$HOME/code/wiki-personal/wiki/systems/skills.md`; covering command: `bun test bin/test/agent-skills-inventory.test.ts` (the test is non-executable). |
 | public | `bin/atuin-agent-history` | `atuin-agent-history search ...` | Source: self. Covering command: `bin/test/atuin-agent-history-test.sh`. |
 | unqualified | `bin/claude-migrate-native` | `bin/claude-migrate-native` | Source: self. It is an effectful migration route; current tracked caller and dedicated covering test are unverified. |
 | public | `bin/cloudflare-access-headers` | `bin/cloudflare-access-headers` | Source: self. Owner doc: `.claude/skills/dotfiles/references/sensitive-material-access.md:96`; covering command: `bin/test/cloudflare-access-headers-test.sh`. |

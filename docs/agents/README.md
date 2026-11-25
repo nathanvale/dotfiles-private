@@ -18,7 +18,7 @@ Scope, admission, and the edit rule:
 | [`session-history.md`](session-history.md) | Finding a moved Codex session, restoring its rollout, or refreshing the Scratch history register |
 | [`instruction-maintenance.md`](instruction-maintenance.md) | Changing `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, or a document they point to |
 | `$HOME/code/wiki-personal/wiki/systems/work-placement.md` | Choosing or changing the owner of code, repositories, project packets, notes, plans, evidence, or runtime output |
-| [`skills.md`](skills.md) | Skill or plugin creation, review, installation, updates, enablement, sources or migration, including Matt Pocock, pstack and Pi |
+| `$HOME/code/wiki-personal/wiki/systems/skills.md` | Skill or plugin creation, review, installation, updates, enablement, sources or migration, including Matt Pocock, pstack and Pi |
 | `$HOME/code/wiki-personal/startup.md` (Accessible email question) | Answering a question about an accessible email |
 | `$HOME/code/wiki-personal/wiki/systems/browser-access.md` | Opening, reading, or acting on a page in Codex or Claude Code; Ovis or Home Assistant access; home network or WireGuard access to the Mini; starting or sharing local apps, Storybook or Herdr review pages across devices |
 | [`browser-authorization.md`](browser-authorization.md) | A connector, integration, or login needs browser consent, a provider-issued authorization link, or OAuth or device-code sign-in |
@@ -27,7 +27,7 @@ Scope, admission, and the edit rule:
 | [`issue-tracker.md`](issue-tracker.md) | Creating or publishing repository Specs or Tickets; creating, reading, labelling, or closing an issue |
 | [`triage-labels.md`](triage-labels.md) | Applying a triage label |
 | [`domain.md`](domain.md) | Exploring the codebase, or naming a domain concept in output |
-| [`third-party-skills.md`](third-party-skills.md) | Installing or updating a skill you did not write |
+| `$HOME/code/wiki-personal/wiki/systems/third-party-skills.md` | Installing or updating a skill you did not write |
 | [`hooks.md`](hooks.md) | Configuring or diagnosing Claude or Codex hooks and quality gates |
 | [`startup-prompt-budget.md`](startup-prompt-budget.md) | Trimming startup context, or setting a `disable*` key in `settings.json` |
 | [`architecture-decisions.md`](architecture-decisions.md) | Proposing, accepting, rejecting, deprecating, or superseding an architecture decision |

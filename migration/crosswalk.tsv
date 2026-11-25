@@ -1709,10 +1709,10 @@ docs/agents/mac-storage.md	nathanvale-skills	skills-coordinator		planned
 docs/agents/model-selection.md	skills-private	skills-coordinator		planned	
 docs/agents/personal-bills.md	skills-private	skills-coordinator		planned	
 docs/agents/session-history.md	skills-private	skills-coordinator		planned	
-docs/agents/skills.md	wiki-personal	wiki-coordinator		planned	
+docs/agents/skills.md	wiki-personal	wiki-coordinator	wiki-personal:wiki/systems/skills.md	moved	wiki-personal@66d2be83
 docs/agents/startup-prompt-budget.md	agent-engineering	engineering-coordinator	agent-engineering:docs/agents/startup-prompt-budget.md	moved	agent-engineering@0917e681
 docs/agents/tart-vm-qualification.md	wiki-personal	wiki-coordinator	wiki-personal:wiki/systems/tart-clean-macos-qualification.md	moved	wiki-personal@5d395779
-docs/agents/third-party-skills.md	wiki-personal	wiki-coordinator		planned	
+docs/agents/third-party-skills.md	wiki-personal	wiki-coordinator	wiki-personal:wiki/systems/third-party-skills.md	moved	wiki-personal@66d2be83
 docs/agents/work-placement.md	wiki-personal	wiki-coordinator	wiki-personal:wiki/systems/work-placement.md	moved	wiki-personal@5d395779
 docs/research/2026-08-27-browser-use-adr-recovery-manifest.md	wiki-personal	wiki-coordinator	wiki-personal:wiki/research/browser-use-adr-recovery-manifest.md	moved	wiki-personal@5d395779
 docs/research/2026-09-08-herdr-ctrl-g-prefix.md	wiki-personal	wiki-coordinator	wiki-personal:wiki/research/herdr-ctrl-g-prefix-research.md	moved	wiki-personal@5d395779

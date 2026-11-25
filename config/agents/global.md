@@ -87,7 +87,7 @@
   `$HOME/code/dotfiles/docs/agents/instruction-maintenance.md` before changing
   `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, or a document they point to.
 - Skill or plugin authoring, installation, or routing (personal, Matt Pocock,
-  pstack, Pi): read `$HOME/code/dotfiles/docs/agents/skills.md` and follow its
+  pstack, Pi): read `$HOME/code/wiki-personal/wiki/systems/skills.md` and follow its
   owner map.
 - Generated file: edit its named source, then regenerate the output.
 - New or relocated code, repository, project packet, note, plan,
