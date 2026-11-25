@@ -274,6 +274,7 @@ bin/teams-reply	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@bc5b0
 bin/teams-send	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 bin/test/agent-skills-inventory.test.ts	delete-after-skillshare	nathan		planned	
 bin/test/gemini_worker_sandbox_probe.py	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@253e450f
+bin/test/match-macos-runner-test.sh	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@c3b45054
 bin/test/test_gemini_worker.py	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@253e450f
 config/agents/claude/rules-archived/README.md	archive	dotfiles		planned	
 config/agents/claude/rules-archived/code-comments.md	archive	dotfiles		planned	
