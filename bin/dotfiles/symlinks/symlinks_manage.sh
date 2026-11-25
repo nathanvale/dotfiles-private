@@ -73,6 +73,7 @@ common_symlinks=(
 	# Agent startup instructions
 	"${HOME}/.codex/AGENTS.md|${DOTFILES}/config/agents/AGENTS.md"
 	"${HOME}/.pi/agent/AGENTS.md|${DOTFILES}/config/agents/AGENTS.md"
+	"${HOME}/.gemini/AGENTS.md|${DOTFILES}/config/agents/AGENTS.md"
 	"${HOME}/.codex/hooks.json|${DOTFILES}/config/agents/codex/hooks.json"
 	# Both native Fallow handlers use the same upstream-generated script.
 	"${HOME}/.codex/hooks/fallow-gate.sh|${DOTFILES}/config/agents/claude/hooks/fallow-gate.sh"

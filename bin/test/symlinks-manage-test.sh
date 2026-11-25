@@ -9,7 +9,7 @@ TEST_ROOT="$(CDPATH='' cd "$TEST_ROOT" && pwd -P)"
 FIXTURE_REPO="$TEST_ROOT/repository"
 FAKE_BIN="$TEST_ROOT/fake-bin"
 CLI="$FIXTURE_REPO/bin/dotfiles/symlinks/symlinks_manage.sh"
-EXPECTED_ASSERTIONS=28
+EXPECTED_ASSERTIONS=30
 DASHED_RAW_TARGET='-prior-raw-target'
 assertion_count=0
 wrong_home="$TEST_ROOT/wrong-home"
@@ -35,9 +35,12 @@ cleanup() {
 		"$TEST_ROOT/wrong-ln.log" "$TEST_ROOT/dangling-ln.log" "$TEST_ROOT/correct-ln.log" \
 		"$TEST_ROOT/missing-ln.log" "$FAKE_BIN/ln" \
 		"$FIXTURE_REPO/bin/dotfiles/symlinks/symlinks_manage.sh" "$FIXTURE_REPO/bin/colour_log.sh" \
-		"$correct_home/.codex/hooks/fallow-gate.sh" "$FIXTURE_REPO/config/agents/claude/hooks/fallow-gate.sh"
+		"$correct_home/.codex/hooks/fallow-gate.sh" "$FIXTURE_REPO/config/agents/claude/hooks/fallow-gate.sh" \
+		"$correct_home/.codex/AGENTS.md" "$correct_home/.pi/agent/AGENTS.md" \
+		"$correct_home/.gemini/AGENTS.md" "$FIXTURE_REPO/config/agents/AGENTS.md"
 	rmdir -- \
 		"$correct_home/.codex/hooks" "$correct_home/.codex" \
+		"$correct_home/.pi/agent" "$correct_home/.pi" "$correct_home/.gemini" \
 		"$FIXTURE_REPO/config/agents/claude/hooks" "$FIXTURE_REPO/config/agents/claude" "$FIXTURE_REPO/config/agents" \
 		"$wrong_former" "$wrong_home" "$dangling_home" "$correct_home" "$missing_home" \
 		"$creation_failure_former" "$creation_failure_home" \
@@ -216,12 +219,14 @@ assert_equals "$(<"$lying_former/sentinel")" 'lying-former-sentinel-bytes' 'lyin
 
 # The installed path must execute the shared payload on both supported profiles.
 mkdir -p "$FIXTURE_REPO/config/agents/claude/hooks"
+printf '# Shared agent pointer\n' >"$FIXTURE_REPO/config/agents/AGENTS.md"
 printf '#!/usr/bin/env bash\nexit 23\n' >"$FIXTURE_REPO/config/agents/claude/hooks/fallow-gate.sh"
 chmod 700 "$FIXTURE_REPO/config/agents/claude/hooks/fallow-gate.sh"
 for profile in server desktop; do
 	run_link "$correct_home" pass "$TEST_ROOT/correct-ln.log" "$profile"
 	assert_equals "$last_status" '0' "$profile native hook installation exits zero"
 	assert_equals "$(readlink "$correct_home/.codex/hooks/fallow-gate.sh")" "$FIXTURE_REPO/config/agents/claude/hooks/fallow-gate.sh" "$profile Codex path resolves to the shared Fallow source"
+	assert_equals "$(readlink "$correct_home/.gemini/AGENTS.md" 2>/dev/null || true)" "$FIXTURE_REPO/config/agents/AGENTS.md" "$profile Antigravity path resolves to the shared startup pointer"
 	set +e
 	"$correct_home/.codex/hooks/fallow-gate.sh"
 	gate_status=$?
