@@ -268,7 +268,10 @@ apps/vault/lib/monorepo-detect.sh	archive	nathan		planned
 apps/vault/vault	archive	nathan		planned	
 apps/vault/vault.backup-20251016-095306	archive	nathan		planned	
 bin/agent-skills-inventory	delete-after-skillshare	nathan		planned	
+bin/gemini-worker	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@253e450f
 bin/test/agent-skills-inventory.test.ts	delete-after-skillshare	nathan		planned	
+bin/test/gemini_worker_sandbox_probe.py	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@253e450f
+bin/test/test_gemini_worker.py	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@253e450f
 config/agents/claude/rules-archived/README.md	archive	dotfiles		planned	
 config/agents/claude/rules-archived/code-comments.md	archive	dotfiles		planned	
 config/agents/claude/rules-archived/context-routing.md	archive	dotfiles		planned	
