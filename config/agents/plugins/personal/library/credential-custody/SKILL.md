@@ -89,6 +89,6 @@ apps access, or change Keychain permissions to make a check pass.
 
 ## Verify a change
 
-Use [verify-credentials](../verify-credentials/SKILL.md) for the executable
-metadata journey and maintained feature map. Report source checks, synthetic
-tests, real host and harness proof, installation, and activation separately.
+Run the metadata doctor and unit tests (`bun run test:credential-custody`).
+Report source checks, synthetic tests, real host and harness proof,
+installation, and activation separately.

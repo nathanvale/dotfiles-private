@@ -2,8 +2,6 @@
 name: cli-agent-reliability-auditor
 description: Read-only specialist for auditing agent-facing CLI contracts, structured error hints, LogTape diagnostics, and observability events. Use after CLI/output/logging changes.
 model: sonnet
-skills:
-  - agent-reliability-guardrails
 disallowedTools:
   - Write
   - Edit
@@ -30,7 +28,7 @@ Also audit structured error envelopes and agent hints for:
 
 ## Workflow
 1. Read the task and target files.
-2. Apply `agent-reliability-guardrails` checklist and schema guidance.
+2. Audit against the three-channel contract and error-envelope requirements above.
 3. Report findings ordered by severity.
 4. Include required fixes and missing tests.
 5. End with `PASS` only when there are no Critical/High issues.

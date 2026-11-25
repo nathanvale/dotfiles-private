@@ -43,7 +43,7 @@ Status labels in the tables are deliberately narrow:
 
 ## Top-level commands
 
-These 38 executable files are exposed as `TOP` through the managed `HOME/bin`
+These 36 executable files are exposed as `TOP` through the managed `HOME/bin`
 directory. The command column shows the basename after activation; the direct
 path remains valid when a caller has not activated the managed tree.
 
@@ -80,8 +80,6 @@ path remains valid when a caller has not activated the managed tree.
 | unqualified | `bin/superwhisper-default` | `bin/superwhisper-default` | Source: self. The script documents a Karabiner trigger, but the current tracked route is unverified. |
 | unqualified | `bin/superwhisper-email` | `bin/superwhisper-email` | Source: self. The script documents a Karabiner trigger; the current tracked route is unverified. |
 | public | `bin/superwhisper-email-complete` | `bin/superwhisper-email-complete` | Source: self. Route: `config/macrowhisper/macrowhisper.json:78`; no dedicated test is recorded. |
-| public | `bin/teams-reply` | `teams-reply <search-text> <file\|->` | Source: self plus `bin/lib/teams-automation.sh`. Owner doc: `config/agents/plugins/personal/library/teams/SKILL.md:297`; no dedicated test is recorded. |
-| public | `bin/teams-send` | `teams-send <conversation> <file\|-> [--send]` | Source: self plus `bin/lib/teams-automation.sh`. Owner doc: `config/agents/plugins/personal/library/teams/SKILL.md:297`; no dedicated test is recorded. |
 | unqualified | `bin/test-plugin-without-symlink.sh` | `bin/test-plugin-without-symlink.sh <setup\|restore\|status>` | Source: self. It is a manual, effectful test with hard-coded machine paths; current tracked caller and covering route are unverified. |
 | public | `bin/tode-diff` | `tode-diff BEFORE AFTER` | Source: self. Owner doc: `docs/dev-shortcuts.md:52`; covering route is `git difftool` through Herdr. |
 | unqualified | `bin/trimmy` | `trimmy [arguments]` | Source: `/Applications/Trimmy.app/Contents/Helpers/TrimmyCLI` through the wrapper. Current tracked caller and dedicated covering test are unverified. |
@@ -180,7 +178,7 @@ invocation map and describes the process and qualification boundaries.
 
 ## Non-executable support files
 
-These 30 tracked support files have mode 100644. They are listed so a mode change,
+These 29 tracked support files have mode 100644. They are listed so a mode change,
 new caller, or retirement does not disappear from the ownership map. A
 non-executable shell file must be sourced, interpreted explicitly, or copied;
 it is not a public basename command.
@@ -190,7 +188,6 @@ it is not a public basename command.
 | unqualified | `bin/check_shell.sh` | `bash bin/check_shell.sh` if manually repaired | Source: self. Mode is non-executable; current caller and test are unverified. |
 | unqualified | `bin/dotfiles/preferences/preferences_backup.sh` | `bash bin/dotfiles/preferences/preferences_backup.sh` | Source: self. Mode is non-executable; current caller and test are unverified. |
 | unqualified | `bin/kill-all-zombies.sh` | `bash bin/kill-all-zombies.sh` | Source: self. Mode is non-executable; it has no current tracked caller or test verified. |
-| helper | `bin/lib/teams-automation.sh` | sourced by `bin/teams-send` and `bin/teams-reply` | Source owner: the two Teams commands; no dedicated covering test is recorded. |
 | unqualified | `bin/superwhisper-minimize-on-startup.sh` | `bash bin/superwhisper-minimize-on-startup.sh` | Source: self. Mode is non-executable; current tracked caller and test are unverified. |
 | unqualified | `bin/teams-meeting-helper.sh` | `bash bin/teams-meeting-helper.sh [--help\|--monitor\|--check]` | Source: self. Mode is non-executable; current tracked caller and test are unverified. |
 | helper | `bin/teams/lib/lines.ts` | imported by `bin/teams/teams-scraper.ts` | Source owner: `bin/teams/teams-scraper.ts`; covering command: `bun test bin/test/teams-scraper.test.ts`. |

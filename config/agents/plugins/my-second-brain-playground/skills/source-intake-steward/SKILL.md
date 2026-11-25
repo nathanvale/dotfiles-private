@@ -53,12 +53,24 @@ run. A lane refusal means no model call; report it instead of switching route.
 ## 1. Foreground custody: recover the exact run and its grants
 
 Read the project packet's README and Goal, the accepted Source Intake Steward
-Spec revision, the Ticket, and the named Bead. Follow
-[`beads-workflow`](../beads-workflow/SKILL.md) for the dispatched native `bd`
-store gate, claim, checkpoint, and session binding. Use only your actual session
-identity; report a missing or inherited binding instead of replacing another
-Task's binding. On resume, reuse this run's Bead and private receipt, and
-append this session's identity and item-bearing log locations (as step 2
+Spec revision, the Ticket, and the named Bead. Use the dispatched native `bd`
+for claim and checkpoint. In the shell that runs each `bd` write, set
+`BD_EXECUTABLE` to the absolute path of the dispatched `bd` (the same value
+`MSB_WORKFLOW_BD_EXECUTABLE` gets below), export
+`BEADS_DIR=<store root>/.beads` and, before the write, confirm that
+`"$BD_EXECUTABLE" where --readonly --json` reports `.path` equal to
+`$BEADS_DIR`; refuse on any mismatch. A missing or wrong `BEADS_DIR` falls back
+silently to a store above the working directory, so path equality is the
+guard, never the exit status. `msb-workflow inspect --workspace <store root>`
+(with `MSB_WORKFLOW_BD_EXECUTABLE` set to that `bd`) checks the executable pin
+and the store at `<store root>/.beads`, refusing a wrong or ancestor store as
+`DOMAIN_STORE_MISMATCH`; it does not check the write shell's `BEADS_DIR`.
+Bind once per session with `msb-workflow bind --workspace <store root> --bead
+<id> --session <id>`, and on resume run `msb-workflow recover --workspace
+<store root> --session <id>`; `packages/workflow-cli/README.md` owns both
+contracts. Use only your actual session identity; report a missing or inherited binding instead of replacing
+another Task's binding. On resume, reuse this run's Bead and private receipt,
+and append this session's identity and item-bearing log locations (as step 2
 records them) to the receipt before resuming any step. A verified
 Drive-complete receipt resumes at step 5 after the step 6 inspection. Already
 filed Wöhr and Virgin Australia items are outside this route.

@@ -56,7 +56,7 @@
 1. Route the requested work through the applicable owning skill, such as
    the native Harness browser ([`browser-automation.md`](browser-automation.md))
    for bill-payment portal work, `gog-gmail` for Gmail,
-   `gog-calendar` for calendar work, `apple-reminders` for reminders, and
+   `gog-calendar` for calendar work, and
    `draft-message` or the applicable channel skill for messages. Follow that
    skill's procedure and approval rules.
 2. Before a consequential action, identify the exact bill, payee, amount,

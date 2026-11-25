@@ -118,8 +118,9 @@
   takes one (`herdr worktree create --path`, VS Code prompt, `git worktree add`).
   Claude Code `--worktree` and worktree isolation land there through the
   `WorktreeCreate` hook.
-- Stray worktree: `worktree status` reports `stray_worktree_count`; relocate
-  with `git worktree move`. Deletion is Nathan's decision.
+- Stray worktree: a linked worktree outside `<repo>/.worktrees/` in
+  `git worktree list`; relocate it with `git worktree move`. Deletion is
+  Nathan's decision.
 - For Shepherdr-managed Experience SDK tasks only, retain native paths and
   branch names instead of the repository-local placement rule above. Follow
   the SDK `AGENTS.md` owner routes for creation and cleanup. A generic stray

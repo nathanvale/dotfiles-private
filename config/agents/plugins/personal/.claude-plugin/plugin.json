@@ -1,6 +1,6 @@
 {
   "name": "personal",
-  "version": "0.4.77",
+  "version": "0.4.78",
   "description": "Nathan's personal workflows for Codex and Claude Code.",
   "author": {
     "name": "Nathan Vale"
@@ -19,7 +19,6 @@
     "./library/ci-reproduce",
     "./library/ci-testbed",
     "./library/classic-cinema",
-    "./library/codex-code-review",
     "./library/credential-custody",
     "./library/delivery-slice",
     "./library/design-parity-session",
@@ -33,18 +32,11 @@
     "./library/last30days",
     "./library/linear-intake",
     "./library/one-password",
-    "./library/peekaboo",
-    "./library/resume-handoff",
-    "./library/session-picker",
     "./library/summarize",
     "./library/test-design",
     "./library/test-runner",
     "./library/timesheets",
-    "./library/verify-credentials",
-    "./library/work-music",
-    "./library/worktree",
     "./library/xero",
-    "./library/xero-cash-coding",
-    "./optional/fix-microphone"
+    "./library/xero-cash-coding"
   ]
 }

@@ -269,6 +269,9 @@ apps/vault/vault	archive	nathan		planned
 apps/vault/vault.backup-20251016-095306	archive	nathan		planned	
 bin/agent-skills-inventory	delete-after-skillshare	nathan		planned	
 bin/gemini-worker	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@253e450f
+bin/lib/teams-automation.sh	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+bin/teams-reply	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+bin/teams-send	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 bin/test/agent-skills-inventory.test.ts	delete-after-skillshare	nathan		planned	
 bin/test/gemini_worker_sandbox_probe.py	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@253e450f
 bin/test/test_gemini_worker.py	archive	dotfiles	archive:dotfiles-history	retired	dotfiles@253e450f
@@ -637,10 +640,10 @@ config/agents/plugins/my-second-brain-playground/AGENTS.md	skills-private	skills
 config/agents/plugins/my-second-brain-playground/CLAUDE.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/CONTEXT.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/README.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/agents/msb-ledger-steward.toml	skills-private	skills-coordinator		planned	
+config/agents/plugins/my-second-brain-playground/agents/msb-ledger-steward.toml	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/my-second-brain-playground/agents/msb-source-intake-steward.toml	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/agents/msb-vault-analyst.toml	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/agents/msb-vault-evaluator.toml	skills-private	skills-coordinator		planned	
+config/agents/plugins/my-second-brain-playground/agents/msb-vault-evaluator.toml	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/my-second-brain-playground/agents/msb-vault-steward.toml	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/bin/agent-router	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/bin/cli-design	skills-private	skills-coordinator		planned	
@@ -922,22 +925,22 @@ config/agents/plugins/my-second-brain-playground/runtime/source-intake-dispatch.
 config/agents/plugins/my-second-brain-playground/runtime/vault-notes.js	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/runtime/vault-steward.js	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/skills/.gitkeep	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/beads-workflow/SKILL.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/beads-workflow/references/engineering.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/beads-workflow/references/planning-research-r2.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/beads-workflow/references/planning-research.md	skills-private	skills-coordinator		planned	
+config/agents/plugins/my-second-brain-playground/skills/beads-workflow/SKILL.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/my-second-brain-playground/skills/beads-workflow/references/engineering.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/my-second-brain-playground/skills/beads-workflow/references/planning-research-r2.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/my-second-brain-playground/skills/beads-workflow/references/planning-research.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/my-second-brain-playground/skills/cli-design/SKILL.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/skills/cli-design/references/complex-profile.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/skills/cli-design/references/contract-core.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/skills/cli-design/references/logtape.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/skills/cli-design/references/qualification.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/skills/cli-design/references/simple-profile.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/evaluate-slice/SKILL.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/playground-slice/SKILL.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/playground-slice/references/compaction-recovery.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/playground-slice/references/system-direction.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/playground-slice/references/tasks-first.md	skills-private	skills-coordinator		planned	
-config/agents/plugins/my-second-brain-playground/skills/playground-slice/references/vault-agents.md	skills-private	skills-coordinator		planned	
+config/agents/plugins/my-second-brain-playground/skills/evaluate-slice/SKILL.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/my-second-brain-playground/skills/playground-slice/SKILL.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/my-second-brain-playground/skills/playground-slice/references/compaction-recovery.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/my-second-brain-playground/skills/playground-slice/references/system-direction.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/my-second-brain-playground/skills/playground-slice/references/tasks-first.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/my-second-brain-playground/skills/playground-slice/references/vault-agents.md	skills-private	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/my-second-brain-playground/skills/source-intake-steward/SKILL.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/skills/stage-manager/SKILL.md	skills-private	skills-coordinator		planned	
 config/agents/plugins/my-second-brain-playground/skills/stage-manager/agents/openai.yaml	skills-private	skills-coordinator		planned	
@@ -989,15 +992,15 @@ config/agents/plugins/my-second-brain-playground/tsconfig.json	skills-private	sk
 config/agents/plugins/personal/.claude-plugin/plugin.json	skills	skills-coordinator		planned	
 config/agents/plugins/personal/.codex-plugin/plugin.json	skills	skills-coordinator		planned	
 config/agents/plugins/personal/README.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/agent-reliability-guardrails/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/agent-reliability-guardrails/references/checklist.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/agent-reliability-guardrails/references/error-envelope-schema.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/agent-reliability-guardrails/references/logging-redaction-rules.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/agent-reliability-guardrails/references/test-matrix.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/agent-reliability-guardrails/templates/error-mapping.ts.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/agent-reliability-guardrails/templates/test-cases.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/apple-reminders/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/apple-reminders/agents/openai.yaml	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/agent-reliability-guardrails/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/agent-reliability-guardrails/references/checklist.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/agent-reliability-guardrails/references/error-envelope-schema.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/agent-reliability-guardrails/references/logging-redaction-rules.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/agent-reliability-guardrails/references/test-matrix.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/agent-reliability-guardrails/templates/error-mapping.ts.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/agent-reliability-guardrails/templates/test-cases.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/apple-reminders/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/apple-reminders/agents/openai.yaml	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/bestie-chapter-design/SKILL.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/bestie-chapter-design/helper/.cli-design-template.json	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/bestie-chapter-design/helper/dist/bestie-chapter-check.js	skills	skills-coordinator		planned	
@@ -1099,12 +1102,12 @@ config/agents/plugins/personal/library/classic-cinema/src/parse-tickets.ts	skill
 config/agents/plugins/personal/library/classic-cinema/src/pick-seats.test.ts	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/classic-cinema/src/pick-seats.ts	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/classic-cinema/tsconfig.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/codex-code-review/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/codex-code-review/references/github-review.md	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/codex-code-review/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/codex-code-review/references/github-review.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/context-advisor/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	skills-private@705fba6
 config/agents/plugins/personal/library/context-advisor/references/storage-routing.md	skills	skills-coordinator	archive:dotfiles-history	retired	skills-private@705fba6
-config/agents/plugins/personal/library/context-unhobble-audit/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/context-unhobble-audit/references/audit-lens.md	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/context-unhobble-audit/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/context-unhobble-audit/references/audit-lens.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/credential-custody/SKILL.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/credential-custody/references/causes.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/credential-custody/references/handoff.md	skills	skills-coordinator		planned	
@@ -1131,15 +1134,15 @@ config/agents/plugins/personal/library/ecosystem-review/assets/inkwell-a2-layout
 config/agents/plugins/personal/library/ecosystem-review/assets/inkwell-style-reference.png	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/ecosystem-review/references/daily-focus.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/ecosystem-review/references/printables.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/figma/CONTEXT.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/figma/PROVENANCE.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/figma/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/figma/references/code-connect-workflow.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/figma/references/design-to-code-workflow.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/figma/references/figma-mcp-state-machine.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/figma/references/tips-and-tricks.md	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/figma/CONTEXT.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/figma/PROVENANCE.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/figma/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/figma/references/code-connect-workflow.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/figma/references/design-to-code-workflow.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/figma/references/figma-mcp-state-machine.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/figma/references/tips-and-tricks.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/gh-account-switch/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/heal-skill/SKILL.md	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/heal-skill/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/home-assistant-use/SKILL.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/home-assistant-use/agents/openai.yaml	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/home-assistant-use/references/browser-access.md	skills	skills-coordinator		planned	
@@ -1284,10 +1287,10 @@ config/agents/plugins/personal/library/last30days/scripts/test_device_auth.py	sk
 config/agents/plugins/personal/library/last30days/scripts/verify_v3.py	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/last30days/scripts/watchlist.py	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/linear-intake/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/mcp-doctor/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/mcp-doctor/scripts/mcp-doctor.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/mcp-doctor/scripts/mcp-doctor.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/notion/SKILL.md	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/mcp-doctor/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/mcp-doctor/scripts/mcp-doctor.test.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/mcp-doctor/scripts/mcp-doctor.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/notion/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/one-password/CONTEXT.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/one-password/LICENSE.upstream	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/one-password/PROVENANCE.md	skills	skills-coordinator		planned	
@@ -1310,48 +1313,48 @@ config/agents/plugins/personal/library/pattern-referee/SKILL.md	skills	skills-co
 config/agents/plugins/personal/library/pattern-referee/references/ai-agent-patterns.md	skills	skills-coordinator	archive:dotfiles-history	retired	skills-private@705fba6
 config/agents/plugins/personal/library/pattern-referee/references/pattern-index.md	skills	skills-coordinator	archive:dotfiles-history	retired	skills-private@705fba6
 config/agents/plugins/personal/library/pattern-referee/references/software-patterns.md	skills	skills-coordinator	archive:dotfiles-history	retired	skills-private@705fba6
-config/agents/plugins/personal/library/peekaboo/LICENSE.upstream	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/peekaboo/PROVENANCE.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/peekaboo/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/resume-handoff/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/retro-scrum-master/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/retro-scrum-master/agents/openai.yaml	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/retro-scrum-master/references/meeting-playbook.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/session-picker/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/session-picker/prototypes/search-efficiency.prototype.html	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/session-picker/references/workflow.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/session-picker/scripts/archived-sessions.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/session-picker/scripts/archived-sessions.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/session-recovery/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/session-recovery/dist/cli.js	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/session-recovery/package.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/session-recovery/references/recovery-workflow.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/session-recovery/src/cli.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/session-recovery/src/cli.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/session-recovery/src/command-contract.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/session-recovery/src/session-recovery-engine.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/session-recovery/src/session-recovery-engine.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/session-recovery/src/session-recovery-model.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/session-recovery/tsconfig.json	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/peekaboo/LICENSE.upstream	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/peekaboo/PROVENANCE.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/peekaboo/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/resume-handoff/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/retro-scrum-master/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/retro-scrum-master/agents/openai.yaml	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/retro-scrum-master/references/meeting-playbook.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/session-picker/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/session-picker/prototypes/search-efficiency.prototype.html	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/session-picker/references/workflow.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/session-picker/scripts/archived-sessions.test.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/session-picker/scripts/archived-sessions.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/session-recovery/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/session-recovery/dist/cli.js	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/session-recovery/package.json	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/session-recovery/references/recovery-workflow.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/session-recovery/src/cli.test.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/session-recovery/src/cli.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/session-recovery/src/command-contract.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/session-recovery/src/session-recovery-engine.test.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/session-recovery/src/session-recovery-engine.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/session-recovery/src/session-recovery-model.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/session-recovery/tsconfig.json	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/storybook-matrix/SKILL.md	own-repo:monash-plugins	skills-coordinator	monash-plugins:plugins/monash-tools/skills/storybook-matrix/SKILL.md	retired	monash-plugins@81bcede1
-config/agents/plugins/personal/library/stream-deck-author/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/stream-deck-use/SKILL.md	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/stream-deck-author/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/stream-deck-use/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/summarize/LICENSE.upstream	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/summarize/PROVENANCE.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/summarize/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/teams/.gitignore	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/teams/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/teams/references/operations.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/teams/requirements.txt	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/teams/scripts/bootstrap.sh	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/teams/scripts/check_deps.py	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/teams/scripts/teams_cli.py	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/teams/scripts/teams_config.py	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/teams/scripts/teams_corpus.py	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/teams/scripts/teams_output.py	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/teams/scripts/teams_reader.py	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/teams/scripts/teams_reader_test.py	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/teams/teams-reader.example.yaml	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/teams/.gitignore	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/teams/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/teams/references/operations.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/teams/requirements.txt	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/teams/scripts/bootstrap.sh	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/teams/scripts/check_deps.py	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/teams/scripts/teams_cli.py	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/teams/scripts/teams_config.py	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/teams/scripts/teams_corpus.py	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/teams/scripts/teams_output.py	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/teams/scripts/teams_reader.py	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/teams/scripts/teams_reader_test.py	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/teams/teams-reader.example.yaml	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/test-design/SKILL.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/test-design/evals/pairwise-scenarios.json	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/test-design/evals/smoke-definitions.ts	skills	skills-coordinator		planned	
@@ -1422,33 +1425,33 @@ config/agents/plugins/personal/library/timesheets/agents/openai.yaml	skills	skil
 config/agents/plugins/personal/library/timesheets/references/fasttrack.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/timesheets/references/friday.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/timesheets/references/oncore.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/verify-credentials/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/verify-credentials/features/README.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/verify-credentials/features/gog.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/verify-credentials/features/metadata.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/verify-credentials/features/native-harness.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/verify-credentials/features/one-password.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/verify-credentials/features/setup.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/verify-credentials/features/ssh-handoff.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/vocab-refresh/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/work-music/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/work-music/agents/openai.yaml	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/worktree/CONTEXT.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/worktree/SKILL.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/worktree/dist/worktree.js	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/worktree/docs/cli-audits/worktree/audit.md	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/worktree/package.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/worktree/src/command-contract.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/worktree/src/fixtures/worktree-list.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/worktree/src/model.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/worktree/src/worktree-discovery.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/worktree/src/worktree-discovery.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/worktree/src/worktree-engine.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/worktree/src/worktree-engine.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/worktree/src/worktree.integration.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/worktree/src/worktree.test.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/worktree/src/worktree.ts	skills	skills-coordinator		planned	
-config/agents/plugins/personal/library/worktree/tsconfig.json	skills	skills-coordinator		planned	
+config/agents/plugins/personal/library/verify-credentials/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/verify-credentials/features/README.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/verify-credentials/features/gog.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/verify-credentials/features/metadata.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/verify-credentials/features/native-harness.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/verify-credentials/features/one-password.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/verify-credentials/features/setup.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/verify-credentials/features/ssh-handoff.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/vocab-refresh/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/work-music/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/work-music/agents/openai.yaml	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/worktree/CONTEXT.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/worktree/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/worktree/dist/worktree.js	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/worktree/docs/cli-audits/worktree/audit.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/worktree/package.json	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/worktree/src/command-contract.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/worktree/src/fixtures/worktree-list.json	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/worktree/src/model.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/worktree/src/worktree-discovery.test.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/worktree/src/worktree-discovery.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/worktree/src/worktree-engine.test.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/worktree/src/worktree-engine.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/worktree/src/worktree.integration.test.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/worktree/src/worktree.test.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/worktree/src/worktree.ts	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
+config/agents/plugins/personal/library/worktree/tsconfig.json	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/personal/library/xero-cash-coding/SKILL.md	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/xero-cash-coding/helper/.cli-design-template.json	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/xero-cash-coding/helper/dist/xero-history.js	skills	skills-coordinator		planned	
@@ -1478,7 +1481,7 @@ config/agents/plugins/personal/library/xero/references/quarter-reconciliation.md
 config/agents/plugins/personal/library/xero/scripts/quarter-ledger.test.ts	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/xero/scripts/quarter-ledger.ts	skills	skills-coordinator		planned	
 config/agents/plugins/personal/library/xero/tsconfig.json	skills	skills-coordinator		planned	
-config/agents/plugins/personal/optional/fix-microphone/SKILL.md	skills	skills-coordinator		planned	
+config/agents/plugins/personal/optional/fix-microphone/SKILL.md	skills	skills-coordinator	archive:dotfiles-history	retired	dotfiles@bc5b0dc4
 config/agents/plugins/proof/.claude-plugin/plugin.json	nathanvale-skills	skills-coordinator		planned	
 config/agents/plugins/proof/.codex-plugin/plugin.json	nathanvale-skills	skills-coordinator		planned	
 config/agents/plugins/proof/README.md	nathanvale-skills	skills-coordinator		planned	
