@@ -21,8 +21,8 @@ _Avoid_: Memory, system prompt, context file
 
 **Startup Entry Point**:
 The specific file a Harness discovers by its own convention to load Startup
-Instructions. `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` are the two
-entry points.
+Instructions. `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`,
+`~/.pi/agent/AGENTS.md`, and `~/.gemini/AGENTS.md` are the entry points.
 _Avoid_: AGENTS.md, CLAUDE.md, when speaking about the role rather than one file
 
 **Instruction Core**:
