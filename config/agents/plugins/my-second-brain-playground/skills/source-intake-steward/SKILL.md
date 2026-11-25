@@ -54,7 +54,9 @@ run. A lane refusal means no model call; report it instead of switching route.
 
 Read the project packet's README and Goal, the accepted Source Intake Steward
 Spec revision, the Ticket, and the named Bead. Use the dispatched native `bd`
-for claim and checkpoint. In the shell that runs each `bd` write, export
+for claim and checkpoint. In the shell that runs each `bd` write, set
+`BD_EXECUTABLE` to the absolute path of the dispatched `bd` (the same value
+`MSB_WORKFLOW_BD_EXECUTABLE` gets below), export
 `BEADS_DIR=<store root>/.beads` and, before the write, confirm that
 `"$BD_EXECUTABLE" where --readonly --json` reports `.path` equal to
 `$BEADS_DIR`; refuse on any mismatch. A missing or wrong `BEADS_DIR` falls back
