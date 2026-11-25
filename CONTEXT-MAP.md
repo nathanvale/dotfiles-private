@@ -7,7 +7,7 @@
 - [My Second Brain Playground](./config/agents/plugins/my-second-brain-playground/CONTEXT.md):
   owns the language for the executable plugin product, workflow graphs, cast,
   recovery, and proof-backed vertical slices.
-- [Connectors](./config/agents/plugins/connectors/CONTEXT.md): owns the language
+- Connectors (`nathanvale/connectors`): owns the language
   for external-service operations, Route Selection, provider compatibility
   evidence, and guarded write outcomes.
 

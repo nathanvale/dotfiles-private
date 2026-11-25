@@ -12,7 +12,7 @@ const codexNames = [
 	"delivery-slice", "design-parity-session", "draft-message", "ecosystem-review", "figma", "gh-account-switch", "heal-skill", "home-assistant-use",
 	"imazing-archive", "imessage-reader", "kate-berry-creative-director", "last30days", "linear-intake", "mcp-doctor", "notion", "one-password",
 	"pattern-referee", "peekaboo", "resume-handoff", "retro-scrum-master", "session-picker",
-	"session-recovery", "storybook-matrix", "stream-deck-author", "stream-deck-use", "summarize",
+	"session-recovery", "stream-deck-author", "stream-deck-use", "summarize",
 	"teams", "test-design", "test-runner", "timesheets", "verify-credentials", "vocab-refresh", "work-music", "worktree",
 	"xero", "xero-cash-coding",
 ];
@@ -20,7 +20,7 @@ const claudeNames = [
 	"bestie", "bestie-chapter-design", "ci-reproduce", "ci-testbed", "classic-cinema", "codex-code-review", "context-advisor", "credential-custody",
 	"delivery-slice", "design-parity-session", "draft-message", "ecosystem-review", "fix-microphone", "gh-account-switch", "home-assistant-use",
 	"imazing-archive", "imessage-reader", "kate-berry-creative-director", "last30days", "linear-intake", "one-password", "pattern-referee",
-	"peekaboo", "resume-handoff", "session-picker", "storybook-matrix", "summarize",
+	"peekaboo", "resume-handoff", "session-picker", "summarize",
 	"test-design", "test-runner", "timesheets", "verify-credentials", "work-music", "worktree", "xero", "xero-cash-coding",
 ];
 const bundleEntries = [
