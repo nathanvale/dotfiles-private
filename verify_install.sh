@@ -766,7 +766,7 @@ if [[ $FAIL_COUNT -gt 0 || $WARN_COUNT -gt 0 ]]; then
                 "Toolchain declaration manifest")
                     action "$RED" "Toolchain declaration manifest" "unreadable, malformed, or invalid toolchain JSON" \
                         "Check: $DOTFILES/bin/dotfiles/toolchain status --json" \
-                        "Repair: restore config/toolchain/versions.tsv with exactly Node, Bun, Python, Beads, Git, and npm rows"
+                        "Repair: restore config/toolchain/versions.tsv with exactly Node, Bun, Python, Beads, Greptile, Git, and npm rows"
                     ;;
                 "Mise")
                     action "$RED" "Mise" "declared package owner is unavailable" \
