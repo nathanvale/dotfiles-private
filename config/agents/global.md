@@ -98,11 +98,6 @@
 - All personal, project and engineering work: enter through
   `$HOME/.config/context/vault.md` before execution. Follow the selected vault's
   Repository Instructions and workflow owners.
-- Before any write to the configured vault, use the installed
-  `my-second-brain-playground:vault-steward` route: run `begin` for the exact
-  paths, then edit only its returned candidate worktree. Never edit the
-  canonical checkout directly; if the Steward route is unavailable, stop and
-  report it. The skill and CLI own preview, apply, and recovery.
 - Connector or integration needing browser consent: read
   `$HOME/code/dotfiles/docs/agents/browser-authorization.md` first, then run
   the login yourself and follow its handoff flow.
