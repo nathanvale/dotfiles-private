@@ -59,7 +59,7 @@ these two steps to Nathan and waits.
 2. Run one tiny Sol turn:
 
    ```sh
-   cd "$(mktemp -d)" && CODEX_HOME=$HOME/.codex-monash-sol codex exec --profile monash-sol --skip-git-repo-check --sandbox read-only "Reply with exactly: ok"
+   d="$(mktemp -d)" && (cd "$d" && CODEX_HOME=$HOME/.codex-monash-sol codex exec --profile monash-sol --skip-git-repo-check --sandbox read-only "Reply with exactly: ok"); rm -rf "$d"
    ```
 
    It replies `ok`. Then tell every coordinator holding Sol reviews to release

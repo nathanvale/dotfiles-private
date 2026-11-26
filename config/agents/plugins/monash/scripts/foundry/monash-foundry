@@ -795,7 +795,7 @@ def _parse_inventory(value: object) -> Optional[ModelInventory]:
                 routes=tuple(routes),
             )
         )
-    if set(model_ids) | {"claude-sonnet-5-5"} != set(MODEL_IDS):
+    if set(model_ids) != set(MODEL_IDS):
         raise ConfigError("config field inventory.models must contain the required stable catalogue IDs")
 
     return ModelInventory(

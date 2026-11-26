@@ -918,26 +918,19 @@ print(json.dumps([{{"name": name, "properties": {{"provisioningState": "Succeede
         self.assertEqual(selected_env["ANTHROPIC_FOUNDRY_RESOURCE"], CLAUDE_RESOURCE)
         self.assertFalse(self.wrapper_capture.exists())
 
-    def test_legacy_five_model_input_remains_valid_and_requires_stable_ids(self) -> None:
-        legacy = json.loads(self.config_file.read_text(encoding="utf-8"))
-        legacy["inventory"]["models"] = [model for model in legacy["inventory"]["models"]
-                                         if model["id"] != "claude-sonnet-5-5"]
-        self.config_file.write_text(json.dumps(legacy), encoding="utf-8")
-        result = self.run_cli("models", "--json")
-        self.assertEqual(result.returncode, 0, result.stderr)
-        ids = [model["id"] for model in json.loads(result.stdout)["models"]]
-        self.assertEqual(len(ids), 5)
-        self.assertNotIn("claude-sonnet-5-5", ids)
-        self.assertIn("gpt-6.1-sol", ids)
-
-        legacy["inventory"]["models"] = [model for model in legacy["inventory"]["models"]
-                                         if model["id"] != "gpt-5.5"]
-        self.config_file.write_text(json.dumps(legacy), encoding="utf-8")
-        refused = self.run_cli("models", "--json")
-        self.assertEqual(refused.returncode, 2)
-        self.assertIn("required stable catalogue IDs", refused.stderr)
-        self.assertFalse(self.child_capture.exists())
-        self.assertFalse(self.wrapper_capture.exists())
+    def test_inventory_missing_any_catalogue_id_is_refused(self) -> None:
+        complete = json.loads(self.config_file.read_text(encoding="utf-8"))
+        for missing in ("claude-sonnet-5-5", "gpt-5.5"):
+            with self.subTest(missing=missing):
+                config = json.loads(json.dumps(complete))
+                config["inventory"]["models"] = [model for model in config["inventory"]["models"]
+                                                 if model["id"] != missing]
+                self.config_file.write_text(json.dumps(config), encoding="utf-8")
+                refused = self.run_cli("models", "--json")
+                self.assertEqual(refused.returncode, 2, refused.stdout)
+                self.assertIn("required stable catalogue IDs", refused.stderr)
+                self.assertFalse(self.child_capture.exists())
+                self.assertFalse(self.wrapper_capture.exists())
 
     def test_legacy_codex_entry_point_remains_compatible(self) -> None:
         result = self.run_cli("codex", "--", "exec", "--ephemeral")
