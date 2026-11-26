@@ -75,10 +75,10 @@ link.
 
 ## Qualification and recovery
 
-All five implemented OpenCode routes are qualified on laptop and Mini by native
+All three implemented OpenCode routes are qualified on laptop and Mini by native
 inference and a harmless README file-read through the installed Monash
 launcher. All laptop routes used OpenCode 1.18.29. On Mini, Kimi K2.7 used
-1.18.27 and the other four routes used 1.18.30. Production launches no longer
+1.18.27 and the two DeepSeek routes used 1.18.30. Production launches no longer
 require `--qualification` for these routes. Read each route's `config.json`
 evidence for its receipt reference.
 
@@ -110,6 +110,10 @@ Codex receives only `AZURE_OPENAI_API_KEY` through
 Use the wrapper's `check` command for custody and an injected no-output command
 for access. Keep token and credential values out of output, files and shell
 state.
+
+Key rotated: when every Codex or Sol call returns 401 "invalid subscription
+key", read [references/key-rotation.md](references/key-rotation.md) to
+diagnose, fix and verify.
 
 Claude uses the validated Azure tenant and subscription through native Foundry
 support. A rejected account, endpoint, deployment, argument or credential stops

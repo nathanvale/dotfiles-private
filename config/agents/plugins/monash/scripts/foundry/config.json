@@ -81,16 +81,6 @@
             "provisioning_state": "Succeeded",
             "observed": true,
             "reason": null
-          },
-          {
-            "resource_id": "claude",
-            "deployment": "gpt-5.5",
-            "protocol": "unverified",
-            "model_format": "OpenAI",
-            "availability": "available",
-            "provisioning_state": "Succeeded",
-            "observed": true,
-            "reason": null
           }
         ],
         "routes": [
@@ -121,7 +111,7 @@
             "status": "untested",
             "implemented": false,
             "compatibility": "incompatible",
-            "binding_resource_id": "claude",
+            "binding_resource_id": null,
             "reason": "Claude Messages protocol is not documented for the OpenAI model format",
             "evidence": []
           },
@@ -132,148 +122,6 @@
             "compatibility": "incompatible",
             "binding_resource_id": null,
             "reason": "no documented OpenCode route for GPT-5.5",
-            "evidence": []
-          }
-        ]
-      },
-      {
-        "id": "gpt-5.4-nano",
-        "display_name": "GPT-5.4 Nano",
-        "availability": "available",
-        "bindings": [
-          {
-            "resource_id": "gpt",
-            "deployment": "gpt-5.4-nano",
-            "protocol": "azure-openai-responses",
-            "model_format": "OpenAI",
-            "availability": "available",
-            "provisioning_state": "Succeeded",
-            "observed": true,
-            "reason": null
-          },
-          {
-            "resource_id": "gpt",
-            "deployment": "gpt-5.4-nano",
-            "protocol": "azure-openai-chat-completions",
-            "model_format": "OpenAI",
-            "availability": "available",
-            "provisioning_state": "Succeeded",
-            "observed": true,
-            "reason": null
-          },
-          {
-            "resource_id": "claude",
-            "deployment": "gpt-5-4-nano",
-            "protocol": "unverified",
-            "model_format": "OpenAI",
-            "availability": "available",
-            "provisioning_state": "Succeeded",
-            "observed": true,
-            "reason": null
-          }
-        ],
-        "routes": [
-          {
-            "agent": "codex",
-            "status": "untested",
-            "implemented": false,
-            "compatibility": "candidate",
-            "binding_resource_id": "gpt",
-            "reason": "pinned Codex 0.153.4 catalogue lacks gpt-5.4-nano metadata",
-            "evidence": []
-          },
-          {
-            "agent": "claude",
-            "status": "untested",
-            "implemented": false,
-            "compatibility": "incompatible",
-            "binding_resource_id": "gpt",
-            "reason": "Claude Messages protocol is not documented for the OpenAI model format",
-            "evidence": []
-          },
-          {
-            "agent": "opencode",
-            "status": "qualified",
-            "implemented": true,
-            "compatibility": "compatible",
-            "binding_resource_id": "gpt",
-            "reason": "native OpenCode inference and harmless README file-read tool passed through the installed Monash launcher on laptop and Mini on 2026-09-10",
-            "evidence": [
-              {
-                "observed": true,
-                "kind": "native-inference-and-file-read-tool",
-                "host": "laptop",
-                "reference": "receipt:my-second-brain-playground/monash-foundry/integrated-opencode-qualification/gpt-5.4-nano-managed-laptop-9c2d50d0/receipt.json"
-              },
-              {
-                "observed": true,
-                "kind": "native-inference-and-file-read-tool",
-                "host": "mini",
-                "reference": "receipt:my-second-brain-playground/monash-foundry/integrated-opencode-qualification/gpt-5.4-nano-managed-mini-42f9a0c4/receipt.json"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "claude-sonnet-5",
-        "display_name": "Claude Sonnet 5",
-        "availability": "available",
-        "bindings": [
-          {
-            "resource_id": "gpt",
-            "deployment": "claude-sonnet-5",
-            "protocol": "unverified",
-            "model_format": "Anthropic",
-            "availability": "available",
-            "provisioning_state": "Succeeded",
-            "observed": true,
-            "reason": null
-          },
-          {
-            "resource_id": "claude",
-            "deployment": "claude-sonnet-5",
-            "protocol": "azure-anthropic-messages",
-            "model_format": "Anthropic",
-            "availability": "available",
-            "provisioning_state": "Succeeded",
-            "observed": true,
-            "reason": null
-          }
-        ],
-        "routes": [
-          {
-            "agent": "codex",
-            "status": "untested",
-            "implemented": false,
-            "compatibility": "incompatible",
-            "binding_resource_id": "gpt",
-            "reason": "Codex Responses protocol is not documented for the Anthropic model format",
-            "evidence": []
-          },
-          {
-            "agent": "claude",
-            "status": "qualified",
-            "implemented": true,
-            "compatibility": "compatible",
-            "binding_resource_id": "claude",
-            "reason": "Native inference and harmless file-read tool passed on laptop, 2026-09-09; other hosts require their own qualification.",
-            "evidence": [
-              {
-                "observed": true,
-                "kind": "native-inference-and-file-read-tool",
-                "host": "Nathans-MacBook-Pro",
-                "reference": "vault:projects/monash-foundry/proofs/foundry-launch-proof.md@08a3308#native-selection-vertical-slices-9-september-2026"
-              }
-            ]
-          },
-          {
-            "agent": "opencode",
-            "status": "untested",
-            "implemented": false,
-            "compatibility": "incompatible",
-            "binding_resource_id": null,
-            "reason": "no documented OpenCode route for Claude Sonnet 5",
             "evidence": []
           }
         ]
@@ -332,138 +180,6 @@
         ]
       },
       {
-        "id": "claude-sonnet-4.6",
-        "display_name": "Claude Sonnet 4.6",
-        "availability": "available",
-        "bindings": [
-          {
-            "resource_id": "gpt",
-            "deployment": "claude-sonnet-4-6",
-            "protocol": "unverified",
-            "model_format": "Anthropic",
-            "availability": "available",
-            "provisioning_state": "Succeeded",
-            "observed": true,
-            "reason": null
-          },
-          {
-            "resource_id": "claude",
-            "deployment": "claude-sonnet-4-6",
-            "protocol": "azure-anthropic-messages",
-            "model_format": "Anthropic",
-            "availability": "available",
-            "provisioning_state": "Succeeded",
-            "observed": true,
-            "reason": null
-          }
-        ],
-        "routes": [
-          {
-            "agent": "codex",
-            "status": "untested",
-            "implemented": false,
-            "compatibility": "incompatible",
-            "binding_resource_id": "gpt",
-            "reason": "Codex Responses protocol is not documented for the Anthropic model format",
-            "evidence": []
-          },
-          {
-            "agent": "claude",
-            "status": "qualified",
-            "implemented": true,
-            "compatibility": "compatible",
-            "binding_resource_id": "claude",
-            "reason": "Native inference and harmless file-read tool passed on laptop, 2026-09-09; other hosts require their own qualification.",
-            "evidence": [
-              {
-                "observed": true,
-                "kind": "native_request",
-                "host": "laptop",
-                "reference": "proofs/foundry-launch-proof.md#native-bounded-requests"
-              },
-              {
-                "observed": true,
-                "kind": "native-inference-and-file-read-tool",
-                "host": "Nathans-MacBook-Pro",
-                "reference": "vault:projects/monash-foundry/proofs/foundry-launch-proof.md@08a3308#native-selection-vertical-slices-9-september-2026"
-              }
-            ]
-          },
-          {
-            "agent": "opencode",
-            "status": "untested",
-            "implemented": false,
-            "compatibility": "incompatible",
-            "binding_resource_id": null,
-            "reason": "no documented OpenCode route for Claude Sonnet 4.6",
-            "evidence": []
-          }
-        ]
-      },
-      {
-        "id": "claude-haiku-4.5",
-        "display_name": "Claude Haiku 4.5",
-        "availability": "available",
-        "bindings": [
-          {
-            "resource_id": "gpt",
-            "deployment": "claude-haiku-4-5",
-            "protocol": "unverified",
-            "model_format": "Anthropic",
-            "availability": "available",
-            "provisioning_state": "Succeeded",
-            "observed": true,
-            "reason": null
-          },
-          {
-            "resource_id": "claude",
-            "deployment": "claude-haiku-4-5",
-            "protocol": "azure-anthropic-messages",
-            "model_format": "Anthropic",
-            "availability": "available",
-            "provisioning_state": "Succeeded",
-            "observed": true,
-            "reason": null
-          }
-        ],
-        "routes": [
-          {
-            "agent": "codex",
-            "status": "untested",
-            "implemented": false,
-            "compatibility": "incompatible",
-            "binding_resource_id": "gpt",
-            "reason": "Codex Responses protocol is not documented for the Anthropic model format",
-            "evidence": []
-          },
-          {
-            "agent": "claude",
-            "status": "qualified",
-            "implemented": true,
-            "compatibility": "compatible",
-            "binding_resource_id": "claude",
-            "reason": "Native inference and harmless file-read tool passed on laptop, 2026-09-09; other hosts require their own qualification.",
-            "evidence": [
-              {
-                "observed": true,
-                "kind": "native-inference-and-file-read-tool",
-                "host": "Nathans-MacBook-Pro",
-                "reference": "vault:projects/monash-foundry/proofs/foundry-launch-proof.md@08a3308#native-selection-vertical-slices-9-september-2026"
-              }
-            ]
-          },
-          {
-            "agent": "opencode",
-            "status": "untested",
-            "implemented": false,
-            "compatibility": "incompatible",
-            "binding_resource_id": null,
-            "reason": "no documented OpenCode route for Claude Haiku 4.5",
-            "evidence": []
-          }
-        ]
-      },
-      {
         "id": "deepseek-v4-pro",
         "display_name": "DeepSeek V4 Pro",
         "availability": "available",
@@ -482,16 +198,6 @@
             "resource_id": "gpt",
             "deployment": "DeepSeek-V4-Pro",
             "protocol": "azure-openai-chat-completions",
-            "model_format": "DeepSeek",
-            "availability": "available",
-            "provisioning_state": "Succeeded",
-            "observed": true,
-            "reason": null
-          },
-          {
-            "resource_id": "claude",
-            "deployment": "DeepSeek-V4-Pro",
-            "protocol": "unverified",
             "model_format": "DeepSeek",
             "availability": "available",
             "provisioning_state": "Succeeded",
@@ -566,16 +272,6 @@
             "provisioning_state": "Succeeded",
             "observed": true,
             "reason": null
-          },
-          {
-            "resource_id": "claude",
-            "deployment": "DeepSeek-V4-Flash",
-            "protocol": "unverified",
-            "model_format": "DeepSeek",
-            "availability": "available",
-            "provisioning_state": "Succeeded",
-            "observed": true,
-            "reason": null
           }
         ],
         "routes": [
@@ -645,16 +341,6 @@
             "provisioning_state": "Succeeded",
             "observed": true,
             "reason": null
-          },
-          {
-            "resource_id": "claude",
-            "deployment": "Kimi-K2.7-Code",
-            "protocol": "unverified",
-            "model_format": "MoonshotAI",
-            "availability": "available",
-            "provisioning_state": "Succeeded",
-            "observed": true,
-            "reason": null
           }
         ],
         "routes": [
@@ -695,65 +381,6 @@
                 "kind": "native-inference-and-file-read-tool",
                 "host": "mini",
                 "reference": "receipt:my-second-brain-playground/monash-foundry/integrated-opencode-qualification/kimi-k2.7-code-managed-mini-2631c50d/receipt.json"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "kimi-k2.6",
-        "display_name": "Kimi K2.6",
-        "availability": "available",
-        "bindings": [
-          {
-            "resource_id": "claude",
-            "deployment": "Kimi-K2.6",
-            "protocol": "azure-openai-chat-completions",
-            "model_format": "MoonshotAI",
-            "availability": "available",
-            "provisioning_state": "Succeeded",
-            "observed": true,
-            "reason": null
-          }
-        ],
-        "routes": [
-          {
-            "agent": "codex",
-            "status": "untested",
-            "implemented": false,
-            "compatibility": "incompatible",
-            "binding_resource_id": null,
-            "reason": "model is not deployed in the GPT resource",
-            "evidence": []
-          },
-          {
-            "agent": "claude",
-            "status": "untested",
-            "implemented": false,
-            "compatibility": "incompatible",
-            "binding_resource_id": "claude",
-            "reason": "wire protocol is unverified for Kimi K2.6",
-            "evidence": []
-          },
-          {
-            "agent": "opencode",
-            "status": "qualified",
-            "implemented": true,
-            "compatibility": "compatible",
-            "binding_resource_id": "claude",
-            "reason": "native OpenCode inference and harmless README file-read tool passed through the installed Monash launcher on laptop and Mini on 2026-09-10",
-            "evidence": [
-              {
-                "observed": true,
-                "kind": "native-inference-and-file-read-tool",
-                "host": "laptop",
-                "reference": "receipt:my-second-brain-playground/monash-foundry/integrated-opencode-qualification/kimi-k2.6-managed-laptop-9a3474dc/receipt.json"
-              },
-              {
-                "observed": true,
-                "kind": "native-inference-and-file-read-tool",
-                "host": "mini",
-                "reference": "receipt:my-second-brain-playground/monash-foundry/integrated-opencode-qualification/kimi-k2.6-managed-mini-9a690eb0/receipt.json"
               }
             ]
           }

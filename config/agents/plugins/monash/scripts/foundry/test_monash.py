@@ -693,26 +693,26 @@ class MonashProcessTest(unittest.TestCase):
 
     def test_claude_requires_the_exact_observed_model_argument(self) -> None:
         arguments = [
-            "spawn", "--host", "laptop", "--model", "claude-sonnet-5", "--agent", "claude",
+            "spawn", "--host", "laptop", "--model", "claude-sonnet-5-5", "--agent", "claude",
             "--cwd", str(self.workdir),
         ]
-        accepted = self.run_monash(*arguments, route_agent="claude", route_model="claude-sonnet-5")
+        accepted = self.run_monash(*arguments, route_agent="claude", route_model="claude-sonnet-5-5")
         self.assertEqual(accepted.returncode, 0, accepted.stderr)
         self.assertEqual(json.loads(accepted.stdout)["status"], "ready")
 
         self.log_path.unlink(missing_ok=True)
         self.fake_state.unlink(missing_ok=True)
         refused = self.run_monash(
-            *arguments, route_agent="claude", route_model="claude-sonnet-5",
-            observed_model="claude-sonnet-4-6",
+            *arguments, route_agent="claude", route_model="claude-sonnet-5-5",
+            observed_model="claude-haiku-5-5",
         )
         self.assertEqual(refused.returncode, 3)
         self.assertEqual(json.loads(refused.stdout)["error"]["code"], "native_process_unverified")
 
     def test_symlinked_native_path_matches_its_pinned_executable_identity(self) -> None:
         result = self.run_monash(
-            "spawn", "--host", "laptop", "--model", "claude-sonnet-5", "--agent", "claude",
-            "--cwd", str(self.workdir), route_agent="claude", route_model="claude-sonnet-5",
+            "spawn", "--host", "laptop", "--model", "claude-sonnet-5-5", "--agent", "claude",
+            "--cwd", str(self.workdir), route_agent="claude", route_model="claude-sonnet-5-5",
             real_native=self.real_native_link,
         )
         self.assertEqual(result.returncode, 0, result.stderr)

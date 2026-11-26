@@ -22,25 +22,14 @@ GPT_BASE_URL = f"https://{GPT_RESOURCE}.services.ai.azure.com/openai/v1"
 CLAUDE_BASE_URL = f"https://{CLAUDE_RESOURCE}.services.ai.azure.com/openai/v1"
 
 TARGETS = {
-    "gpt-5.4-nano": ("gpt", "gpt-5.4-nano", "OpenAI", GPT_BASE_URL),
     "deepseek-v4-pro": ("gpt", "DeepSeek-V4-Pro", "DeepSeek", GPT_BASE_URL),
     "deepseek-v4-flash": ("gpt", "DeepSeek-V4-Flash", "DeepSeek", GPT_BASE_URL),
     "kimi-k2.7-code": ("gpt", "Kimi-K2.7-Code", "MoonshotAI", GPT_BASE_URL),
-    "kimi-k2.6": ("claude", "Kimi-K2.6", "MoonshotAI", CLAUDE_BASE_URL),
 }
 
 # Independent oracle for the repository-shipped inventory. Keep this table
 # literal and separate from TARGETS, which feeds the disposable fixture.
 SHIPPED_OPENCODE_ROUTES = {
-    "gpt-5.4-nano": {
-        "status": "qualified",
-        "resource_id": "gpt",
-        "resource": "monash-edu-esol-smst-ai-dev-gpt",
-        "base_url": "https://monash-edu-esol-smst-ai-dev-gpt.services.ai.azure.com/openai/v1",
-        "deployment": "gpt-5.4-nano",
-        "protocol": "azure-openai-chat-completions",
-        "model_format": "OpenAI",
-    },
     "deepseek-v4-pro": {
         "status": "qualified",
         "resource_id": "gpt",
@@ -68,21 +57,8 @@ SHIPPED_OPENCODE_ROUTES = {
         "protocol": "azure-openai-chat-completions",
         "model_format": "MoonshotAI",
     },
-    "kimi-k2.6": {
-        "status": "qualified",
-        "resource_id": "claude",
-        "resource": "monash-edu-smst-ai-claude-code",
-        "base_url": "https://monash-edu-smst-ai-claude-code.services.ai.azure.com/openai/v1",
-        "deployment": "Kimi-K2.6",
-        "protocol": "azure-openai-chat-completions",
-        "model_format": "MoonshotAI",
-    },
 }
 SHIPPED_LAPTOP_QUALIFICATION_EVIDENCE = {
-    "gpt-5.4-nano": {
-        "observed": True, "kind": "native-inference-and-file-read-tool", "host": "laptop",
-        "reference": "receipt:my-second-brain-playground/monash-foundry/integrated-opencode-qualification/gpt-5.4-nano-managed-laptop-9c2d50d0/receipt.json",
-    },
     "deepseek-v4-pro": {
         "observed": True, "kind": "native-inference-and-file-read-tool", "host": "laptop",
         "reference": "receipt:my-second-brain-playground/monash-foundry/integrated-opencode-qualification/deepseek-v4-pro-managed-laptop-4b555364/receipt.json",
@@ -95,16 +71,8 @@ SHIPPED_LAPTOP_QUALIFICATION_EVIDENCE = {
         "observed": True, "kind": "native-inference-and-file-read-tool", "host": "laptop",
         "reference": "receipt:my-second-brain-playground/monash-foundry/integrated-opencode-qualification/kimi-k2.7-managed-laptop-6752d771/receipt.json",
     },
-    "kimi-k2.6": {
-        "observed": True, "kind": "native-inference-and-file-read-tool", "host": "laptop",
-        "reference": "receipt:my-second-brain-playground/monash-foundry/integrated-opencode-qualification/kimi-k2.6-managed-laptop-9a3474dc/receipt.json",
-    },
 }
 SHIPPED_MINI_QUALIFICATION_EVIDENCE = {
-    "gpt-5.4-nano": {
-        "observed": True, "kind": "native-inference-and-file-read-tool", "host": "mini",
-        "reference": "receipt:my-second-brain-playground/monash-foundry/integrated-opencode-qualification/gpt-5.4-nano-managed-mini-42f9a0c4/receipt.json",
-    },
     "deepseek-v4-pro": {
         "observed": True, "kind": "native-inference-and-file-read-tool", "host": "mini",
         "reference": "receipt:my-second-brain-playground/monash-foundry/integrated-opencode-qualification/deepseek-v4-pro-managed-mini-fae5b24b/receipt.json",
@@ -117,30 +85,19 @@ SHIPPED_MINI_QUALIFICATION_EVIDENCE = {
         "observed": True, "kind": "native-inference-and-file-read-tool", "host": "mini",
         "reference": "receipt:my-second-brain-playground/monash-foundry/integrated-opencode-qualification/kimi-k2.7-code-managed-mini-2631c50d/receipt.json",
     },
-    "kimi-k2.6": {
-        "observed": True, "kind": "native-inference-and-file-read-tool", "host": "mini",
-        "reference": "receipt:my-second-brain-playground/monash-foundry/integrated-opencode-qualification/kimi-k2.6-managed-mini-9a690eb0/receipt.json",
-    },
 }
 SHIPPED_OPENCODE_REFUSALS = (
     "gpt-5.5",
     "gpt-6.1-sol",
-    "claude-sonnet-5",
     "claude-sonnet-5-5",
-    "claude-sonnet-4.6",
-    "claude-haiku-4.5",
 )
 
 MODEL_IDS = (
     "gpt-5.5",
-    "gpt-5.4-nano",
-    "claude-sonnet-5",
-    "claude-sonnet-4.6",
-    "claude-haiku-4.5",
+    "claude-sonnet-5-5",
     "deepseek-v4-pro",
     "deepseek-v4-flash",
     "kimi-k2.7-code",
-    "kimi-k2.6",
     "gpt-6.1-sol",
 )
 
@@ -200,9 +157,7 @@ def fixture_config(opencode_command: str) -> Dict[str, object]:
     conventional_models = {
         "gpt-5.5": ("gpt", "gpt-5.5", "OpenAI"),
         "gpt-6.1-sol": ("gpt", "gpt-6.1-sol", "OpenAI"),
-        "claude-sonnet-5": ("claude", "claude-sonnet-5", "Anthropic"),
-        "claude-sonnet-4.6": ("claude", "claude-sonnet-4-6", "Anthropic"),
-        "claude-haiku-4.5": ("claude", "claude-haiku-4-5", "Anthropic"),
+        "claude-sonnet-5-5": ("claude", "claude-sonnet-5-5", "Anthropic"),
     }
     models: List[Dict[str, object]] = []
     for model_id in MODEL_IDS:
@@ -275,9 +230,9 @@ def fixture_config(opencode_command: str) -> Dict[str, object]:
         "claude": {
             "resource": CLAUDE_RESOURCE,
             "opus": None,
-            "sonnet": "claude-sonnet-4-6",
-            "haiku": "claude-haiku-4-5",
-            "sonnet5": "claude-sonnet-5",
+            "sonnet": "claude-sonnet-5-5",
+            "haiku": "claude-haiku-5-5",
+            "sonnet5": "claude-sonnet-5-5",
         },
         "opencode": {
             "resources": {
@@ -699,7 +654,7 @@ class OpenCodeProcessTests(unittest.TestCase):
         self.wrapper_capture.unlink(missing_ok=True)
         self.codex_capture.unlink(missing_ok=True)
 
-    def test_all_five_routes_use_exact_recipe_and_literal_native_suffix(self) -> None:
+    def test_all_three_routes_use_exact_recipe_and_literal_native_suffix(self) -> None:
         self.environment["FAKE_EXIT"] = "17"
         for model_id, (resource_id, deployment, model_format, base_url) in TARGETS.items():
             with self.subTest(model_id=model_id):
@@ -757,10 +712,7 @@ class OpenCodeProcessTests(unittest.TestCase):
                 )
                 model_config = provider["models"][model_id]
                 self.assertEqual(model_config["id"], deployment)
-                if model_id == "kimi-k2.6":
-                    self.assertEqual(model_config["options"], {"systemMessageMode": "system"})
-                else:
-                    self.assertNotIn("options", model_config)
+                self.assertNotIn("options", model_config)
                 if model_id == "kimi-k2.7-code":
                     self.assertEqual(model_config["provider"], {"npm": "@ai-sdk/openai-compatible"})
                     self.assertTrue(model_config["reasoning"])
@@ -778,7 +730,7 @@ class OpenCodeProcessTests(unittest.TestCase):
         result = self.run_launcher(
             "launch",
             "--model",
-            "gpt-5.4-nano",
+            "deepseek-v4-flash",
             "--agent",
             "opencode",
             "--qualification",
@@ -786,14 +738,14 @@ class OpenCodeProcessTests(unittest.TestCase):
             "run",
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(self.load_capture()["argv"], ["--model", "azure/gpt-5.4-nano", "run"])
+        self.assertEqual(self.load_capture()["argv"], ["--model", "azure/deepseek-v4-flash", "run"])
 
     def test_frontend_identity_contract_exposes_the_exact_configured_opencode_path(self) -> None:
         result = self.run_launcher(
             "--dry-run",
             "launch",
             "--model",
-            "gpt-5.4-nano",
+            "deepseek-v4-flash",
             "--agent",
             "opencode",
             "--qualification",
@@ -827,7 +779,7 @@ class OpenCodeProcessTests(unittest.TestCase):
                 result = self.run_launcher(
                     "launch",
                     "--model",
-                    "gpt-5.4-nano",
+                    "deepseek-v4-flash",
                     "--agent",
                     "opencode",
                     "--qualification",
@@ -852,7 +804,7 @@ class OpenCodeProcessTests(unittest.TestCase):
                 result = self.run_launcher(
                     "launch",
                     "--model",
-                    "gpt-5.4-nano",
+                    "deepseek-v4-flash",
                     "--agent",
                     "opencode",
                     "--qualification",
@@ -871,7 +823,7 @@ class OpenCodeProcessTests(unittest.TestCase):
                 result = self.run_launcher(
                     "launch",
                     "--model",
-                    "gpt-5.4-nano",
+                    "deepseek-v4-flash",
                     "--agent",
                     "opencode",
                     "--qualification",
@@ -937,7 +889,7 @@ class OpenCodeProcessTests(unittest.TestCase):
                 result = self.run_launcher(
                     "launch",
                     "--model",
-                    "gpt-5.4-nano",
+                    "deepseek-v4-flash",
                     "--agent",
                     "opencode",
                     "--qualification",
@@ -953,7 +905,7 @@ class OpenCodeProcessTests(unittest.TestCase):
         result = self.run_launcher(
             "launch",
             "--model",
-            "gpt-5.4-nano",
+            "deepseek-v4-flash",
             "--agent",
             "opencode",
             "--qualification",
@@ -966,7 +918,7 @@ class OpenCodeProcessTests(unittest.TestCase):
         self.assertEqual(environment["HOME"], str(Path.home()))
         self.assertEqual(environment["AZURE_CONFIG_DIR"], str((self.root / "azure-cache").resolve()))
         self.assertEqual(json.loads(environment["OPENCODE_AUTH_CONTENT"]), {"azure": {"type": "oauth"}})
-        self.assertEqual(json.loads(environment["OPENCODE_CONFIG_CONTENT"])["model"], "azure/gpt-5.4-nano")
+        self.assertEqual(json.loads(environment["OPENCODE_CONFIG_CONTENT"])["model"], "azure/deepseek-v4-flash")
         self.assertNotEqual(environment["OPENCODE_CONFIG_DIR"], str(self.ambient_opencode))
         self.assertEqual(environment["OPENCODE_DISABLE_PROJECT_CONFIG"], "1")
         self.assertEqual(environment["HERDR_AGENT"], "opencode")
@@ -979,7 +931,7 @@ class OpenCodeProcessTests(unittest.TestCase):
         result = self.run_launcher(
             "launch",
             "--model",
-            "gpt-5.4-nano",
+            "deepseek-v4-flash",
             "--agent",
             "opencode",
             "--qualification",
@@ -1019,7 +971,7 @@ class OpenCodeProcessTests(unittest.TestCase):
         result = self.run_launcher(
             "launch",
             "--model",
-            "gpt-5.4-nano",
+            "deepseek-v4-flash",
             "--agent",
             "opencode",
             "--qualification",
@@ -1034,7 +986,7 @@ class OpenCodeProcessTests(unittest.TestCase):
         result = self.run_launcher(
             "launch",
             "--model",
-            "gpt-5.4-nano",
+            "deepseek-v4-flash",
             "--agent",
             "opencode",
             "--qualification",
@@ -1055,7 +1007,7 @@ class OpenCodeProcessTests(unittest.TestCase):
         result = self.run_launcher(
             "launch",
             "--model",
-            "gpt-5.4-nano",
+            "deepseek-v4-flash",
             "--agent",
             "opencode",
             "--qualification",
@@ -1073,7 +1025,7 @@ class OpenCodeProcessTests(unittest.TestCase):
         result = self.run_launcher(
             "launch",
             "--model",
-            "gpt-5.4-nano",
+            "deepseek-v4-flash",
             "--agent",
             "opencode",
             "--qualification",
@@ -1087,7 +1039,7 @@ class OpenCodeProcessTests(unittest.TestCase):
         result = self.run_launcher(
             "launch",
             "--model",
-            "gpt-5.4-nano",
+            "deepseek-v4-flash",
             "--agent",
             "opencode",
         )
@@ -1098,14 +1050,14 @@ class OpenCodeProcessTests(unittest.TestCase):
 
     def test_qualified_production_route_omits_qualification_fixture_permissions(self) -> None:
         config = self.load_config()
-        model = next(model for model in config["inventory"]["models"] if model["id"] == "gpt-5.4-nano")
+        model = next(model for model in config["inventory"]["models"] if model["id"] == "deepseek-v4-flash")
         route = next(route for route in model["routes"] if route["agent"] == "opencode")
         route["status"] = "qualified"
         self.save_config(config)
         result = self.run_launcher(
             "launch",
             "--model",
-            "gpt-5.4-nano",
+            "deepseek-v4-flash",
             "--agent",
             "opencode",
         )
@@ -1114,7 +1066,7 @@ class OpenCodeProcessTests(unittest.TestCase):
         self.assertNotIn("permission", route_config)
         self.assertNotIn("agent", route_config)
 
-    def test_models_json_is_pure_and_lists_five_untested_opencode_routes(self) -> None:
+    def test_models_json_is_pure_and_lists_three_untested_opencode_routes(self) -> None:
         result = self.run_launcher("models", "--json")
         self.assertEqual(result.returncode, 0, result.stderr)
         payload = json.loads(result.stdout)
@@ -1135,9 +1087,7 @@ class OpenCodeProcessTests(unittest.TestCase):
         self.assertEqual(models_result.returncode, 0, models_result.stderr)
         payload = json.loads(models_result.stdout)
         self.assertEqual(payload["schema_version"], 1)
-        expected_ids = list(MODEL_IDS)
-        expected_ids.insert(3, "claude-sonnet-5-5")
-        self.assertEqual([model["id"] for model in payload["models"]], expected_ids)
+        self.assertEqual([model["id"] for model in payload["models"]], list(MODEL_IDS))
         models = {model["id"]: model for model in payload["models"]}
         self.assertEqual(set(models), set(SHIPPED_OPENCODE_ROUTES) | set(SHIPPED_OPENCODE_REFUSALS))
 
@@ -1181,7 +1131,7 @@ class OpenCodeProcessTests(unittest.TestCase):
         )
         self.assertEqual(
             qualified_model_ids,
-            ("gpt-5.4-nano", "deepseek-v4-pro", "deepseek-v4-flash", "kimi-k2.7-code", "kimi-k2.6"),
+            ("deepseek-v4-pro", "deepseek-v4-flash", "kimi-k2.7-code"),
         )
         untested_model_ids = tuple(
             model_id

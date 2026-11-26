@@ -419,7 +419,7 @@ def _native_argv_has_model(argv: list[Any], deployment: str, model_id: str, agen
     if agent == "claude":
         # `validate_claude_native_args` places the exact selected deployment
         # as `--model DEPLOYMENT` in the foreground argv. A `--settings` env
-        # value is not proof: Sonnet 4.6 and other non-default selections may
+        # value is not proof: a non-default selection such as Haiku 5.5 may
         # not equal whatever default value happens to sit in that JSON.
         return any(values[index:index + 2] == ["--model", deployment]
                    for index in range(len(values) - 1))
