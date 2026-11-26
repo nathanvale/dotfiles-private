@@ -21,7 +21,6 @@
     "context-unhobble-audit": "off",
     "dataviz": "off",
     "figma": "off",
-    "git-guardrails-claude-code": "off",
     "gog": "off",
     "gog-admin": "off",
     "gog-analytics": "off",
@@ -53,13 +52,9 @@
     "gog-weekly-digest": "off",
     "gog-youtube": "off",
     "implement": "on",
-    "migrate-to-shoehorn": "off",
     "resolving-merge-conflicts": "off",
     "retro-scrum-master": "off",
-    "scaffold-exercises": "off",
     "session-recovery": "off",
-    "setup-pre-commit": "off",
-    "setup-ts-deep-modules": "off",
     "stream-deck-author": "off",
     "stream-deck-use": "off",
     "tdd": "on",
@@ -67,10 +62,7 @@
     "to-tickets": "on",
     "update-config": "off",
     "vocab-refresh": "off",
-    "wizard": "off",
-    "writing-beats": "off",
-    "writing-fragments": "off",
-    "writing-shape": "off"
+    "wizard": "off"
   },
   "disableBundledSkills": false,
   "hooks": {

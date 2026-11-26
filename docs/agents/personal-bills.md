@@ -35,7 +35,7 @@
 
 1. Start from the live bill, payment notice, billing correspondence, or
    bill-payment portal. Fetch it through the applicable owning skill, such as
-   `gog-gmail` for accessible Gmail or the native Harness browser in
+   `gog` (its Gmail commands) for accessible Gmail or the native Harness browser in
    `$HOME/code/wiki-personal/wiki/systems/browser-access.md` for a bill-payment portal.
 2. Extract exact entity names and stable aliases or relationships, including
    the people, organization, property, owners corporation, manager, billing
@@ -55,8 +55,7 @@
 
 1. Route the requested work through the applicable owning skill, such as
    the native Harness browser (`$HOME/code/wiki-personal/wiki/systems/browser-access.md`)
-   for bill-payment portal work, `gog-gmail` for Gmail,
-   `gog-calendar` for calendar work, and
+   for bill-payment portal work, `gog` for Gmail and calendar work, and
    `draft-message` or the applicable channel skill for messages. Follow that
    skill's procedure and approval rules.
 2. Before a consequential action, identify the exact bill, payee, amount,
