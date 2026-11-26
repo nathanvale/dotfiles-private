@@ -25,14 +25,14 @@ safety filter nor a quota.
 2. The stored key against Azure:
 
    ```sh
-   ~/code/dotfiles/bin/with-one-password-token inject AZURE_OPENAI_API_KEY "op://API Credentials/AZURE_OPENAI_API_KEY_MONASH/credential" -- /bin/sh -c 'curl -s -o /dev/null -w "%{http_code}\n" -H "api-key: $AZURE_OPENAI_API_KEY" "ENDPOINT/openai/models?api-version=2024-10-21"'
+   ~/code/dotfiles/bin/with-one-password-token inject AZURE_OPENAI_API_KEY "op://API Credentials/AZURE_OPENAI_API_KEY_MONASH/credential" -- /bin/sh -c 'printf "header = \"api-key: %s\"\n" "$AZURE_OPENAI_API_KEY" | curl -s -o /dev/null -w "%{http_code}\n" -K - "ENDPOINT/openai/models?api-version=2024-10-21"'
    ```
 
    `401` means the stored key is stale.
 3. The live key, unprinted:
 
    ```sh
-   az cognitiveservices account keys list --name RESOURCE --resource-group RESOURCE_GROUP --subscription SUBSCRIPTION --query key1 -o tsv | tr -d '\n' | /bin/sh -c 'AZURE_OPENAI_API_KEY=$(cat); [ -n "$AZURE_OPENAI_API_KEY" ] || { echo "no key from az"; exit 1; }; curl -s -o /dev/null -w "%{http_code}\n" -H "api-key: $AZURE_OPENAI_API_KEY" "ENDPOINT/openai/models?api-version=2024-10-21"'
+   az cognitiveservices account keys list --name RESOURCE --resource-group RESOURCE_GROUP --subscription SUBSCRIPTION --query key1 -o tsv | tr -d '\n' | /bin/sh -c 'AZURE_OPENAI_API_KEY=$(cat); [ -n "$AZURE_OPENAI_API_KEY" ] || { echo "no key from az"; exit 1; }; printf "header = \"api-key: %s\"\n" "$AZURE_OPENAI_API_KEY" | curl -s -o /dev/null -w "%{http_code}\n" -K - "ENDPOINT/openai/models?api-version=2024-10-21"'
    ```
 
    `200` here, beside `401` from step 2, confirms a rotation. On
