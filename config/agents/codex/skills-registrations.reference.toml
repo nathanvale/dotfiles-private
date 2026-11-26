@@ -145,22 +145,6 @@ enabled = false
 # ---------------------------------------------------------------------------
 
 [[skills.config]]
-path = "~/.agents/skills/gog-analytics/SKILL.md"
-enabled = false
-
-[[skills.config]]
-path = "~/.agents/skills/gog-chat/SKILL.md"
-enabled = false
-
-[[skills.config]]
-path = "~/.agents/skills/gog-classroom/SKILL.md"
-enabled = false
-
-[[skills.config]]
-path = "~/.agents/skills/gog-meet/SKILL.md"
-enabled = false
-
-[[skills.config]]
 path = "~/code/claude-code-config/skills/adhd-helper/SKILL.md"
 enabled = false
 

@@ -20,18 +20,21 @@ test("native manifests preserve the independent per-Harness enabled sets", () =>
 	expect(existsSync(join(repoRoot, "config/agents/skills/personal"))).toBe(false);
 });
 
-test("Matt's native installation is absent from the reviewed source registry", () => {
+test("Matt and openclaw/gogcli are absent from the reviewed source registry", () => {
 	const topology = JSON.parse(readFileSync(join(repoRoot, "config/agents/skills/topology.json"), "utf8"));
 	const lock = JSON.parse(readFileSync(join(repoRoot, "config/agents/skills/.skill-lock.json"), "utf8"));
 	expect(topology.personal).toBeUndefined();
 	expect(topology.protectedHarness).toBeUndefined();
-	expect(Object.keys(topology.thirdParty)).toHaveLength(32);
-	expect(Object.keys(lock.skills)).toHaveLength(32);
+	expect(Object.keys(topology.thirdParty)).toHaveLength(2);
+	expect(Object.keys(lock.skills)).toHaveLength(2);
 	for (const entry of Object.values(topology.thirdParty) as { owner: string }[]) {
 		expect(entry.owner).not.toBe("mattpocock/skills");
+		expect(entry.owner).not.toBe("openclaw/gogcli");
 	}
 	for (const entry of Object.values(lock.skills) as { source: string }[]) {
 		expect(entry.source).not.toBe("mattpocock/skills");
+		expect(entry.source).not.toBe("openclaw/gogcli");
 	}
 	expect(existsSync(join(repoRoot, "config/agents/skills/third-party/mattpocock"))).toBe(false);
+	expect(existsSync(join(repoRoot, "config/agents/skills/third-party/openclaw"))).toBe(false);
 });
