@@ -130,7 +130,7 @@ decision**, bind the item before any other source read:
 5. Keep every result in this foreground, outside Stage Manager, Beads, and
    thread reports.
 
-Follow the installed `gog-drive` skill and its shared `gog` instructions.
+Follow the installed `gog` skill (its Drive commands).
 Discover current syntax with `gog drive <command> --help` and
 `gog schema drive <command> --json`. Use the exact
 account, `--readonly --no-input --json --wrap-untrusted` for source reads,
@@ -215,9 +215,10 @@ decision question.
 ## 4. Foreground: apply approved Drive effects
 
 Reinspect the exact scoped ID and destination before each effect. Create only
-an accepted necessary folder; read back its ID and parent before use. Follow
-`gog-drive` for the documented `mkdir`, `move`, and `rename` commands, with a
-dry run where supported. Apply only the approved one-item sequence. A move and
+an accepted necessary folder; read back its ID and parent before use. Follow the
+`gog` skill (its Drive commands) for the documented `mkdir`, `move`, and
+`rename` commands, with a dry run where supported. Apply only the approved
+one-item sequence. A move and
 rename are separate effects. After each effect, read the original file ID
 back under the exact account and record its parent, name, available content
 marker, and effective access. On an access change or unexpected readback, stop:
