@@ -1501,66 +1501,66 @@ config/agents/plugins/proof/package.json	nathanvale-skills	skills-coordinator		p
 config/agents/plugins/proof/tsconfig.json	nathanvale-skills	skills-coordinator		planned	
 config/agents/skills/.skill-lock.json	delete-after-skillshare	nathan		planned	
 config/agents/skills/third-party/herdrdev/herdr/herdr/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-admin/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-admin/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-analytics/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-analytics/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-appscript/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-appscript/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-calendar/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-calendar/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-chat/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-chat/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-classroom/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-classroom/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-contacts-cleanup/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-contacts-cleanup/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-contacts/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-contacts/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-docs/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-docs/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-drive-audit/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-drive-audit/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-drive/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-drive/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-forms/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-forms/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-gmail/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-gmail/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-groups/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-groups/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-inbox-triage/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-inbox-triage/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-keep/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-keep/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-maps/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-maps/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-meet/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-meet/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-meeting-prep/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-meeting-prep/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-people/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-people/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-photos/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-photos/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-save-attachments/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-save-attachments/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-searchconsole/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-searchconsole/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-sheets/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-sheets/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-sites/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-sites/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-slides/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-slides/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-tasks/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-tasks/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-weekly-digest/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-weekly-digest/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-youtube/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog-youtube/agents/openai.yaml	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog/SKILL.md	delete-after-skillshare	nathan		planned	
-config/agents/skills/third-party/openclaw/gogcli/gog/agents/openai.yaml	delete-after-skillshare	nathan		planned	
+config/agents/skills/third-party/openclaw/gogcli/gog-admin/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-admin/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-analytics/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-analytics/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-appscript/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-appscript/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-calendar/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-calendar/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-chat/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-chat/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-classroom/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-classroom/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-contacts-cleanup/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-contacts-cleanup/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-contacts/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-contacts/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-docs/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-docs/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-drive-audit/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-drive-audit/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-drive/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-drive/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-forms/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-forms/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-gmail/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-gmail/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-groups/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-groups/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-inbox-triage/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-inbox-triage/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-keep/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-keep/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-maps/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-maps/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-meet/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-meet/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-meeting-prep/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-meeting-prep/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-people/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-people/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-photos/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-photos/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-save-attachments/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-save-attachments/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-searchconsole/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-searchconsole/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-sheets/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-sheets/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-sites/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-sites/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-slides/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-slides/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-tasks/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-tasks/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-weekly-digest/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-weekly-digest/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-youtube/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog-youtube/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog/SKILL.md	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
+config/agents/skills/third-party/openclaw/gogcli/gog/agents/openai.yaml	delete-after-skillshare	nathan	archive:dotfiles-history	retired	dotfiles@1df8bab2
 config/agents/skills/third-party/vercel-labs/skills/find-skills/SKILL.md	delete-after-skillshare	nathan		planned	
 config/agents/skills/topology.json	delete-after-skillshare	nathan		planned	
 config/opencode/AGENTS.md	archive	nathan		planned	
