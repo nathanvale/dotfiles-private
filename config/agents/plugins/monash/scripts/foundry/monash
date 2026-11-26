@@ -1371,7 +1371,7 @@ PICKER_AGENT_FORMATS = {
     "opencode": {"OpenAI", "DeepSeek", "MoonshotAI"},
 }
 PICKER_OPENCODE_MODELS = {
-    "gpt-5.4-nano", "deepseek-v4-pro", "deepseek-v4-flash", "kimi-k2.6", "kimi-k2.7-code",
+    "deepseek-v4-pro", "deepseek-v4-flash", "kimi-k2.7-code",
 }
 
 

@@ -36,9 +36,9 @@ monash-foundry --dry-run codex -- exec --ignore-user-config --ephemeral
 monash-foundry check
 monash-foundry models --json
 monash-foundry models --refresh --json
-monash-foundry launch --model claude-sonnet-5 --agent claude --qualification
+monash-foundry launch --model claude-sonnet-5-5 --agent claude --qualification
 monash-foundry launch --model gpt-6.1-sol --agent codex -- -c 'model_reasoning_effort="high"'
-monash-foundry launch --model gpt-5.4-nano --agent opencode --qualification -- run --prompt "bounded smoke test"
+monash-foundry launch --model deepseek-v4-flash --agent opencode --qualification -- run --prompt "bounded smoke test"
 ```
 
 `--dry-run` validates and displays a redacted launch plan. It does not invoke
@@ -185,16 +185,17 @@ The stable IDs and exact management-plane bindings in the current snapshot are:
 
 | Stable ID | GPT resource deployment | Claude resource deployment |
 | --- | --- | --- |
-| `gpt-5.5` | `gpt-5.5` | `gpt-5.5` |
-| `gpt-5.4-nano` | `gpt-5.4-nano` | `gpt-5-4-nano` |
-| `claude-sonnet-5` | `claude-sonnet-5` | `claude-sonnet-5` |
-| `claude-sonnet-4.6` | `claude-sonnet-4-6` | `claude-sonnet-4-6` |
-| `claude-haiku-4.5` | `claude-haiku-4-5` | `claude-haiku-4-5` |
-| `deepseek-v4-pro` | `DeepSeek-V4-Pro` | `DeepSeek-V4-Pro` |
-| `deepseek-v4-flash` | `DeepSeek-V4-Flash` | `DeepSeek-V4-Flash` |
-| `kimi-k2.7-code` | `Kimi-K2.7-Code` | `Kimi-K2.7-Code` |
-| `kimi-k2.6` | not deployed in the GPT resource | `Kimi-K2.6` |
-| `gpt-6.1-sol` | `gpt-6.1-sol` | not deployed in the Claude resource |
+| `gpt-5.5` | `gpt-5.5` | not deployed |
+| `claude-sonnet-5-5` | not bound | `claude-sonnet-5-5` |
+| `deepseek-v4-pro` | `DeepSeek-V4-Pro` | not deployed |
+| `deepseek-v4-flash` | `DeepSeek-V4-Flash` | not deployed |
+| `kimi-k2.7-code` | `Kimi-K2.7-Code` | not deployed |
+| `gpt-6.1-sol` | `gpt-6.1-sol` | not deployed |
+
+`az cognitiveservices account deployment list` on 26 November 2026 matched
+these bindings. The GPT resource also lists `claude-sonnet-5-5`, which the
+inventory does not bind. The Claude resource also lists `claude-haiku-5-5`, which
+the `haiku` alias names and the inventory does not list as a stable ID.
 
 The GPT resource is `monash-edu-esol-smst-ai-dev-gpt` in resource group
 `monash-edu-esol-smst-ai-dev`. The Claude resource is
@@ -203,27 +204,23 @@ The GPT resource is `monash-edu-esol-smst-ai-dev-gpt` in resource group
 `Anthropic` for Claude, `DeepSeek` for DeepSeek, and `MoonshotAI` for Kimi.
 The documented protocol is `azure-openai-responses` for the Codex GPT route,
 `azure-anthropic-messages` for the native Claude route, and
-`azure-openai-chat-completions` for the five explicit OpenCode routes below.
+`azure-openai-chat-completions` for the three explicit OpenCode routes below.
 Other cross-family rows remain `unverified` until a protocol is documented;
 they are named incompatibilities, not substitutions. A refresh requires both
 the exact deployment name and the Azure-reported `properties.model.format` to
 match the binding; a same-name format mismatch is `unavailable`.
 
-The Codex GPT-5.5 and Claude Sonnet 4.6, Sonnet 5, and Haiku 4.5
-selector routes are qualified by foreground laptop trials of native inference
-and harmless file-read tools on 9 September 2026. Their evidence references
-identify the recorded observation and host. This does not establish Mini or
-interactive pane-spawn qualification. The five OpenCode routes are implemented
-and compatible. `gpt-5.4-nano`, `deepseek-v4-pro`, `deepseek-v4-flash`,
-`kimi-k2.7-code`, and `kimi-k2.6` are qualified on both laptop and Mini by
-native inference and a README file-read tool through the integrated Monash
-launcher. Laptop Kimi K2.7 passed on 9 September 2026; the other four laptop
-routes passed on 10 September 2026. All laptop routes used OpenCode 1.18.29.
-On Mini, Kimi K2.7 used OpenCode 1.18.27 and the other four routes used 1.18.30.
-Other pairings remain unimplemented or incompatible until separately proved.
-The candidate Codex GPT-5.4 Nano route remains
-unimplemented while the pinned Codex catalogue lacks its model metadata; it
-cannot borrow GPT-5.5 metadata.
+The Codex GPT-5.5 selector route is qualified by a foreground laptop trial of
+native inference and harmless file-read tools on 9 September 2026. Its evidence
+references identify the recorded observation and host. This does not establish
+Mini or interactive pane-spawn qualification. The three OpenCode routes are
+implemented and compatible. `deepseek-v4-pro`, `deepseek-v4-flash`, and
+`kimi-k2.7-code` are qualified on both laptop and Mini by native inference and a
+README file-read tool through the integrated Monash launcher. Laptop Kimi K2.7
+passed on 9 September 2026; the two DeepSeek laptop routes passed on
+10 September 2026. All laptop routes used OpenCode 1.18.29. On Mini, Kimi K2.7
+used OpenCode 1.18.27 and the two DeepSeek routes used 1.18.30. Other pairings
+remain unimplemented or incompatible until separately proved.
 
 `gpt-6.1-sol` is a Codex-only route on the GPT resource. `az cognitiveservices
 account deployment list` showed deployment `gpt-6.1-sol` (OpenAI format, version
@@ -288,7 +285,7 @@ must match its selected resource. The selected resource and binding must both
 be `available` and observed. The binding protocol is checked independently for
 the selected agent: Codex requires Responses/OpenAI, Claude requires
 Anthropic Messages/Anthropic, and OpenCode requires chat completions with an
-OpenAI, DeepSeek, or MoonshotAI binding plus one of the five documented recipes.
+OpenAI, DeepSeek, or MoonshotAI binding plus one of the three documented recipes.
 Mutable route flags therefore cannot make an `unverified` protocol or
 incompatible model format launchable. Arguments after `--` are forwarded
 unchanged after the launcher-owned OpenCode model selection. OpenCode native
@@ -752,8 +749,8 @@ minimum. The probe runs before the native child. A version below `1.18.27`, a
 missing semantic version, or a failed probe stops the route without a provider
 request or native child launch.
 
-The five implemented OpenCode routes are `gpt-5.4-nano`, `deepseek-v4-pro`,
-`deepseek-v4-flash`, `kimi-k2.7-code`, and `kimi-k2.6`. All five are qualified
+The three implemented OpenCode routes are `deepseek-v4-pro`,
+`deepseek-v4-flash`, and `kimi-k2.7-code`. All three are qualified
 for production launch on laptop and Mini. Use `--qualification` for an explicit
 foreground trial of an available, implemented, compatible, untested route. This
 flag does not change the inventory, qualify the route, or write evidence. A

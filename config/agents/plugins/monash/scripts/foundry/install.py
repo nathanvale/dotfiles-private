@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import copy
 import datetime as dt
 import hashlib
 import importlib.machinery
@@ -49,13 +48,6 @@ SOURCE_INSTALL_MODES = {
     for name in SOURCE_FILES
 }
 HOST_ROLES = ("laptop", "mini")
-# The one config.json drift this installer will migrate instead of refusing: the
-# Claude aliases (installed value, now-live value). Nothing else is exempt.
-CLAUDE_ALIAS_MIGRATION = {
-    "sonnet": ("claude-sonnet-4-6", "claude-sonnet-5-5"),
-    "sonnet5": ("claude-sonnet-5", "claude-sonnet-5-5"),
-    "haiku": ("claude-haiku-4-5", "claude-haiku-5-5"),
-}
 
 
 # The Codex home for monash-worker's exec workers: separate from ~/.codex so the
@@ -364,9 +356,7 @@ def binding_state(config: Path, target: Path) -> str:
     return "legacy" if all(binding.get(key) == value for key, value in legacy.items()) else "foreign"
 
 
-def assert_prior_files_match(
-    target: Path, manifest: dict[str, object], migrated: frozenset[str] = frozenset()
-) -> None:
+def assert_prior_files_match(target: Path, manifest: dict[str, object]) -> None:
     files = manifest["files"]
     if not isinstance(files, dict):
         raise InstallRefusal(f"incomplete installation manifest: {target / MANIFEST_NAME}")
@@ -374,12 +364,8 @@ def assert_prior_files_match(
         installed = target / name
         if not isinstance(expected, str) or installed.is_symlink() or not installed.is_file():
             raise InstallRefusal(f"managed installed file is missing or invalid: {installed}")
-        if name not in migrated and sha256(installed) != expected:
+        if sha256(installed) != expected:
             raise InstallRefusal(f"refusing to overwrite edited managed file: {installed}")
-
-
-def canonical_json_bytes(value: object) -> bytes:
-    return (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
 
 
 def reject_duplicate_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
@@ -399,54 +385,6 @@ def read_json_object(path: Path) -> tuple[dict[str, object], bytes] | None:
     except (OSError, ValueError, RecursionError):
         return None
     return (value, raw) if isinstance(value, dict) else None
-
-
-def known_claude_alias_drift(source: Path, target: Path, manifest: dict[str, object]) -> bool:
-    """True only for the exact known historical drift in the installed config.json.
-
-    The installed file must be exactly the manifest-recorded content with the
-    three Claude aliases moved from their installed to their live values, byte
-    for byte: put the old values back and serialize canonically, and the
-    recorded hash must result (so those bytes are the recorded original); then
-    the installed bytes must equal the canonical serialization of the live
-    object. Duplicate keys, other formatting, any other byte edit, any other
-    alias value, or an unreadable file returns False so the ordinary refusal
-    applies. When the drift is exactly this one but the source would install
-    the old aliases again, refuse rather than silently revert the live aliases.
-    """
-    files = manifest.get("files")
-    recorded = files.get("config.json") if isinstance(files, dict) else None
-    installed = target / "config.json"
-    if not isinstance(recorded, str) or installed.is_symlink() or not installed.is_file():
-        return False
-    if sha256(installed) == recorded:
-        return False
-    read = read_json_object(installed)
-    if read is None:
-        return False
-    live, live_bytes = read
-    live_claude = live.get("claude")
-    if not isinstance(live_claude, dict):
-        return False
-    if any(live_claude.get(key) != new for key, (_old, new) in CLAUDE_ALIAS_MIGRATION.items()):
-        return False
-    recorded_content = copy.deepcopy(live)
-    for key, (old, _new) in CLAUDE_ALIAS_MIGRATION.items():
-        recorded_content["claude"][key] = old  # type: ignore[index]
-    if hashlib.sha256(canonical_json_bytes(recorded_content)).hexdigest() != recorded:
-        return False
-    if live_bytes != canonical_json_bytes(live):
-        return False
-    shipped_read = read_json_object(source / "config.json")
-    shipped_claude = shipped_read[0].get("claude") if shipped_read is not None else None
-    if not isinstance(shipped_claude, dict) or any(
-        shipped_claude.get(key) != new for key, (_old, new) in CLAUDE_ALIAS_MIGRATION.items()
-    ):
-        raise InstallRefusal(
-            "the selected source config.json would revert the live Claude aliases; "
-            f"reconcile them into the source first: {source / 'config.json'}"
-        )
-    return True
 
 
 def assert_new_files_absent(target: Path, manifest: dict[str, object]) -> None:
@@ -637,82 +575,6 @@ def backup(target: Path, config: Path) -> Path:
     return backup_dir
 
 
-def link_identity(path: Path) -> tuple[object, ...] | None:
-    """Absent, or the link text, device and inode: what makes a link this link."""
-    try:
-        info = os.lstat(path)
-    except FileNotFoundError:
-        return None
-    return (os.readlink(path) if stat.S_ISLNK(info.st_mode) else None, info.st_dev, info.st_ino)
-
-
-def path_is_present(path: Path) -> bool:
-    """False only for a missing path; any other lstat error propagates to the caller."""
-    try:
-        os.lstat(path)
-    except FileNotFoundError:
-        return False
-    return True
-
-
-def restore_backup(backup_dir: Path, target: Path, config: Path) -> None:
-    """Put every file saved by backup() back with its managed mode."""
-    for name in (*SOURCE_FILES, MANIFEST_NAME):
-        saved = backup_dir / name
-        if saved.is_file():
-            atomic_copy(saved, target / name, SOURCE_INSTALL_MODES.get(name, 0o600))
-        else:
-            (target / name).unlink(missing_ok=True)  # installed by this run, absent before
-    saved_config = backup_dir / "herdr.toml"
-    if saved_config.is_file():
-        atomic_copy(saved_config, config, 0o600)
-    else:
-        config.unlink(missing_ok=True)  # created by this run, absent before
-
-
-def rollback_problems(
-    backup_dir: Path,
-    target: Path,
-    config: Path,
-    bin_dir: Path,
-    created_links: list[Path],
-    links_before: dict[str, tuple[object, ...] | None],
-) -> list[str]:
-    """Undo a failed install, then check the whole managed state; empty means verified."""
-    problems: list[str] = []
-    for link in reversed(created_links):
-        try:
-            link.unlink()
-        except OSError as error:
-            problems.append(f"could not remove the link created by this run: {link}: {error}")
-    try:
-        restore_backup(backup_dir, target, config)
-    except OSError as error:
-        problems.append(f"restoring the saved files failed: {error}")
-    saved = [(name, target / name, SOURCE_INSTALL_MODES.get(name, 0o600)) for name in (*SOURCE_FILES, MANIFEST_NAME)]
-    saved.append(("herdr.toml", config, 0o600))
-    # A read that fails here is a failure to verify, never evidence of restoration.
-    for name, installed, mode in saved:
-        kept = backup_dir / name
-        try:
-            if not kept.is_file():
-                if path_is_present(installed):
-                    problems.append(f"{name} was not present before this run but still is")
-            elif installed.is_symlink() or not installed.is_file() or sha256(installed) != sha256(kept):
-                problems.append(f"{name} does not match its saved copy")
-            elif installed.stat().st_mode & 0o777 != mode:
-                problems.append(f"{name} has the wrong mode")
-        except OSError as error:
-            problems.append(f"could not check {name}: {error}")
-    for command in COMMANDS:
-        try:
-            if link_identity(bin_dir / command) != links_before[command]:
-                problems.append(f"the command link {bin_dir / command} is not as it was")
-        except OSError as error:
-            problems.append(f"could not check the command link {bin_dir / command}: {error}")
-    return problems
-
-
 def install(source: Path, target: Path, bin_dir: Path, baseline: Path, host_role: str, dry_run: bool,
             worker_home: Path, main_codex_config: Path) -> int:
     manifest = source_manifest(source, host_role)
@@ -738,17 +600,12 @@ def install(source: Path, target: Path, bin_dir: Path, baseline: Path, host_role
         if state == "foreign":
             raise InstallRefusal(f"Ctrl+G F is owned by another command in: {config}")
         binding_update = state == "missing"
-    migrated: frozenset[str] = frozenset()
     if prior is not None:
-        if known_claude_alias_drift(source, target, prior):
-            migrated = frozenset({"config.json"})
-        assert_prior_files_match(target, prior, migrated)
+        assert_prior_files_match(target, prior)
         assert_new_files_absent(target, prior)
 
-    update_snapshot = prior is not None and (prior != manifest or binding_update or bool(migrated))
+    update_snapshot = prior is not None and (prior != manifest or binding_update)
     changes = [f"copy {name} to {target / name}" for name in SOURCE_FILES]
-    if migrated:
-        changes.append(f"migrate known Claude alias drift in config.json (previous bytes kept in {target / 'backups'})")
     changes.extend(
         f"link {bin_dir / command} to {target / command}"
         for command in COMMANDS
@@ -772,48 +629,27 @@ def install(source: Path, target: Path, bin_dir: Path, baseline: Path, host_role
         os.chmod(target, 0o700)
     bin_dir.mkdir(parents=True, exist_ok=True)
     backup_dir = backup(target, config) if update_snapshot else None
-    if migrated and backup_dir is not None and sha256(backup_dir / "config.json") != sha256(target / "config.json"):
-        raise InstallRefusal(f"the private backup of the edited config.json is not exact: {backup_dir}")
-    links_before = {command: link_identity(bin_dir / command) for command in COMMANDS}
-    created_links: list[Path] = []
-    try:
-        for name in SOURCE_FILES:
-            atomic_copy(source / name, target / name, SOURCE_INSTALL_MODES[name])
-        if create_config:
-            baseline_text = baseline.read_text(encoding="utf-8")
-            atomic_text(config, baseline_text.rstrip() + "\n" + binding_block(target), 0o600)
-        elif binding_update:
-            existing = config.read_text(encoding="utf-8")
-            atomic_text(config, existing.rstrip() + "\n" + binding_block(target), 0o600)
-        atomic_text(target / MANIFEST_NAME, json.dumps(manifest, indent=2, sort_keys=True) + "\n", 0o600)
-        for command in COMMANDS:
-            link = bin_dir / command
-            if os.path.lexists(link):
-                continue  # verified above as the expected managed link: never unlinked or rewritten
-            os.symlink(expected_link_target(target, command), link)
-            created_links.append(link)
-        if "create" in worker_writes:
-            worker_home.mkdir(mode=0o700)
-            os.chmod(worker_home, 0o700)
-        for name in worker_writes:
-            if name != "create":
-                atomic_text(worker_home / name, worker_files[name], 0o600)
-    except OSError as error:
-        if not migrated or backup_dir is None:
-            raise
-        problems = rollback_problems(backup_dir, target, config, bin_dir, created_links, links_before)
-        if problems:
-            raise InstallRefusal(
-                f"install failed ({error}) and the previous state could not be verified as restored "
-                f"({'; '.join(problems)}); restore the files from {backup_dir} by hand"
-            ) from error
-        raise InstallRefusal(
-            f"install failed ({error}); the previous snapshot was restored from {backup_dir} and verified, "
-            "and the command links are as they were"
-        ) from error
+    for name in SOURCE_FILES:
+        atomic_copy(source / name, target / name, SOURCE_INSTALL_MODES[name])
+    if create_config:
+        baseline_text = baseline.read_text(encoding="utf-8")
+        atomic_text(config, baseline_text.rstrip() + "\n" + binding_block(target), 0o600)
+    elif binding_update:
+        existing = config.read_text(encoding="utf-8")
+        atomic_text(config, existing.rstrip() + "\n" + binding_block(target), 0o600)
+    atomic_text(target / MANIFEST_NAME, json.dumps(manifest, indent=2, sort_keys=True) + "\n", 0o600)
+    for command in COMMANDS:
+        link = bin_dir / command
+        if os.path.lexists(link):
+            continue  # verified above as the expected managed link: never unlinked or rewritten
+        os.symlink(expected_link_target(target, command), link)
+    if "create" in worker_writes:
+        worker_home.mkdir(mode=0o700)
+        os.chmod(worker_home, 0o700)
+    for name in worker_writes:
+        if name != "create":
+            atomic_text(worker_home / name, worker_files[name], 0o600)
     print(f"Installed {TOOL_NAME} revision {manifest['revision']} at {target}")
-    if migrated:
-        print("Known Claude alias drift migrated: the live Claude aliases are kept in the installed config.json")
     if backup_dir:
         print(f"Previous managed snapshot backed up at {backup_dir}")
     if "config.toml" in worker_writes:

@@ -112,11 +112,11 @@ verification. Every failure after pane creation preserves the local and
 remote identities and repair action. Do not rerun `spawn`, answer a blocked
 prompt, or silently kill a native agent while recovering.
 
-The five implemented OpenCode routes are qualified on both laptop and Mini.
+The three implemented OpenCode routes are qualified on both laptop and Mini.
 Each passed native inference and a README file-read tool through the integrated
-Monash launcher. Laptop Kimi K2.7 passed on 2026-09-09; the other four laptop
+Monash launcher. Laptop Kimi K2.7 passed on 2026-09-09; the two DeepSeek laptop
 routes passed on 2026-09-10. All laptop routes used OpenCode 1.18.29. On Mini,
-Kimi K2.7 used OpenCode 1.18.27 and the other four routes used 1.18.30. Mini
+Kimi K2.7 used OpenCode 1.18.27 and the two DeepSeek routes used 1.18.30. Mini
 execution also passed through the remote helper and named Herdr session.
 
 ## Installer behavior
@@ -139,32 +139,11 @@ unless it is already the expected managed link. Reinstalls create a timestamped 
 `~/.local/share/monash-foundry/backups/` before replacing the managed snapshot.
 The backup directory is mode 0700.
 
-One edited managed file is migrated rather than refused: an installed
-`config.json` that is, byte for byte, its manifest-recorded content with only the
-three Claude aliases moved to their live values (`sonnet` and `sonnet5` at
-`claude-sonnet-5-5`, `haiku` at `claude-haiku-5-5`, from `claude-sonnet-4-6`,
-`claude-sonnet-5` and `claude-haiku-4-5`). The installer proves that by putting
-the old values back and matching the recorded hash, then requiring the installed
-bytes to equal the canonical serialization (indent 2, key order kept, one final
-newline, no duplicate keys). Reformatting, a duplicate key or any other extra
-edit is refused like any edited managed file. It also requires the source config
-to carry the same aliases, and verifies its private backup of the edited file
-byte for byte before replacing anything.
-
-Existing managed command links are never unlinked or rewritten; only a missing
-link is created. If an OS error stops a migration part-way, the installer
-removes only the links it created in that run, restores every saved file and
-the old manifest, removes a private Herdr config that did not exist before the
-run, and reports restoration only after it has checked each file's hash and
-mode, that absence, and each link's identity against what it saved. A check that
-cannot be completed, including one whose read fails, counts as unverified. In
-that case, or if any check fails, it says so and names the backup to restore by
-hand. A killed process or a
-power loss during the install is not covered and can leave a mixed snapshot;
-recover it from the backup by hand, as there is no restore command. Any other
-difference, any other alias value, any other edited managed file, or a source
-that would revert the aliases is refused, and `--check` stays strict. There is
-no force option.
+Any edited managed file is refused, and `--check` stays strict. Existing
+managed command links are never unlinked or rewritten; only a missing link is
+created. An OS error, a killed process or a power loss during the install can
+leave a mixed snapshot; recover it from the backup by hand, as there is no
+restore command. There is no force option.
 It does not SSH, install remotely, create a saved Herdr machine, reload or stop
 a Herdr server, or change a default shell.
 

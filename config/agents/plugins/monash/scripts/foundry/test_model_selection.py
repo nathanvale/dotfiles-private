@@ -27,61 +27,31 @@ GPT_RESOURCE_GROUP = "monash-edu-esol-smst-ai-dev"
 CLAUDE_RESOURCE = "monash-edu-smst-ai-claude-code"
 CLAUDE_RESOURCE_GROUP = "monash-edu-smst-smstai-degreeworks-scribe"
 
-# Independent oracle from scripts/foundry/README.md and MM-2.  The two Nano
-# deployment spellings are deliberately separate literal values.
+# Independent oracle: `az cognitiveservices account deployment list` on both
+# resources, 2026-11-26. The GPT resource lists gpt-5.5, gpt-6.1-sol,
+# DeepSeek-V4-Pro, DeepSeek-V4-Flash, Kimi-K2.7-Code and claude-sonnet-5-5; the
+# Claude resource lists claude-sonnet-5-5 and claude-haiku-5-5.
 EXPECTED_MODELS = {
     "gpt-5.5": {
         "format": "OpenAI",
-        "bindings": (("gpt", "gpt-5.5", "azure-openai-responses"),
-                     ("claude", "gpt-5.5", "unverified")),
+        "bindings": (("gpt", "gpt-5.5", "azure-openai-responses"),),
     },
-    "gpt-5.4-nano": {
-        "format": "OpenAI",
-        "bindings": (("gpt", "gpt-5.4-nano", "azure-openai-responses"),
-                     ("claude", "gpt-5-4-nano", "unverified")),
-    },
-    "claude-sonnet-5": {
-        "format": "Anthropic",
-        "bindings": (("gpt", "claude-sonnet-5", "unverified"),
-                     ("claude", "claude-sonnet-5", "azure-anthropic-messages")),
-    },
-    # Independent oracle: live Claude-resource deployment inventory, 2026-11-02.
     "claude-sonnet-5-5": {
         "format": "Anthropic",
         "bindings": (("claude", "claude-sonnet-5-5", "azure-anthropic-messages"),),
     },
-    "claude-sonnet-4.6": {
-        "format": "Anthropic",
-        "bindings": (("gpt", "claude-sonnet-4-6", "unverified"),
-                     ("claude", "claude-sonnet-4-6", "azure-anthropic-messages")),
-    },
-    "claude-haiku-4.5": {
-        "format": "Anthropic",
-        "bindings": (("gpt", "claude-haiku-4-5", "unverified"),
-                     ("claude", "claude-haiku-4-5", "azure-anthropic-messages")),
-    },
     "deepseek-v4-pro": {
         "format": "DeepSeek",
-        "bindings": (("gpt", "DeepSeek-V4-Pro", "unverified"),
-                     ("claude", "DeepSeek-V4-Pro", "unverified")),
+        "bindings": (("gpt", "DeepSeek-V4-Pro", "unverified"),),
     },
     "deepseek-v4-flash": {
         "format": "DeepSeek",
-        "bindings": (("gpt", "DeepSeek-V4-Flash", "unverified"),
-                     ("claude", "DeepSeek-V4-Flash", "unverified")),
+        "bindings": (("gpt", "DeepSeek-V4-Flash", "unverified"),),
     },
     "kimi-k2.7-code": {
         "format": "MoonshotAI",
-        "bindings": (("gpt", "Kimi-K2.7-Code", "unverified"),
-                     ("claude", "Kimi-K2.7-Code", "unverified")),
+        "bindings": (("gpt", "Kimi-K2.7-Code", "unverified"),),
     },
-    "kimi-k2.6": {
-        "format": "MoonshotAI",
-        "bindings": (("claude", "Kimi-K2.6", "unverified"),),
-    },
-    # Independent oracle: `az cognitiveservices account deployment list` on the
-    # GPT resource, 2026-11-01: name gpt-6.1-sol, format OpenAI, version
-    # 2026-09-29, Succeeded. It is not deployed on the Claude resource.
     "gpt-6.1-sol": {
         "format": "OpenAI",
         "bindings": (("gpt", "gpt-6.1-sol", "azure-openai-responses"),),
@@ -123,10 +93,7 @@ def inventory_input() -> dict[str, object]:
     implemented = {
         ("gpt-5.5", "codex"): "gpt",
         ("gpt-6.1-sol", "codex"): "gpt",
-        ("claude-sonnet-5", "claude"): "claude",
         ("claude-sonnet-5-5", "claude"): "claude",
-        ("claude-sonnet-4.6", "claude"): "claude",
-        ("claude-haiku-4.5", "claude"): "claude",
     }
     models = []
     for model_id, expected in EXPECTED_MODELS.items():
@@ -256,19 +223,12 @@ if "account" in sys.argv and "show" in sys.argv:
 resource = "{GPT_RESOURCE}" if "{GPT_RESOURCE}" in sys.argv else "{CLAUDE_RESOURCE}"
 deployments = {{
     "{GPT_RESOURCE}": [
-        ("gpt-5.5", "OpenAI"), ("gpt-5.4-nano", "OpenAI"),
-        ("claude-sonnet-5", "Anthropic"), ("claude-sonnet-4-6", "Anthropic"),
-        ("claude-haiku-4-5", "Anthropic"), ("DeepSeek-V4-Pro", "DeepSeek"),
-        ("DeepSeek-V4-Flash", "DeepSeek"), ("Kimi-K2.7-Code", "MoonshotAI"),
-        ("gpt-6.1-sol", "OpenAI"),
+        ("gpt-5.5", "OpenAI"), ("DeepSeek-V4-Flash", "DeepSeek"),
+        ("Kimi-K2.7-Code", "MoonshotAI"), ("DeepSeek-V4-Pro", "DeepSeek"),
+        ("claude-sonnet-5-5", "Anthropic"), ("gpt-6.1-sol", "OpenAI"),
     ],
     "{CLAUDE_RESOURCE}": [
-        ("gpt-5.5", "OpenAI"), ("gpt-5-4-nano", "OpenAI"),
-        ("claude-sonnet-5", "Anthropic"), ("claude-sonnet-4-6", "Anthropic"),
-        ("claude-haiku-4-5", "Anthropic"), ("DeepSeek-V4-Pro", "DeepSeek"),
-        ("DeepSeek-V4-Flash", "DeepSeek"), ("Kimi-K2.7-Code", "MoonshotAI"),
-        ("Kimi-K2.6", "MoonshotAI"),
-        ("claude-sonnet-5-5", "Anthropic"),
+        ("claude-sonnet-5-5", "Anthropic"), ("claude-haiku-5-5", "Anthropic"),
     ],
 }}
 print(json.dumps([{{"name": name, "properties": {{"provisioningState": "Succeeded", "model": {{
@@ -291,9 +251,9 @@ print(json.dumps([{{"name": name, "properties": {{"provisioningState": "Succeede
             "claude": {
                 "resource": CLAUDE_RESOURCE,
                 "opus": None,
-                "sonnet": "claude-sonnet-4-6",
-                "haiku": "claude-haiku-4-5",
-                "sonnet5": "claude-sonnet-5",
+                "sonnet": "claude-sonnet-5-5",
+                "haiku": "claude-haiku-5-5",
+                "sonnet5": "claude-sonnet-5-5",
             },
             "inventory": inventory_input(),
             "commands": {
@@ -382,7 +342,7 @@ print(json.dumps([{{"name": name, "properties": {{"provisioningState": "Succeede
             )
             self.assertTrue(all(route["status"] != "qualified" for route in item["routes"]))
 
-    def test_snapshot_reports_literal_eleven_model_inventory_without_azure(self) -> None:
+    def test_snapshot_reports_literal_six_model_inventory_without_azure(self) -> None:
         result = self.run_cli("models", "--json")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stderr, "")
@@ -525,7 +485,7 @@ print(json.dumps([{{"name": name, "properties": {{"provisioningState": "Succeede
         self.config_file.write_text(json.dumps(config), encoding="utf-8")
 
         result = self.run_cli(
-            "launch", "--model", "claude-sonnet-4.6", "--agent", "claude", "--qualification"
+            "launch", "--model", "claude-sonnet-5-5", "--agent", "claude", "--qualification"
         )
         self.assertEqual(result.returncode, 3, result.stderr)
         self.assertEqual(self.azure_calls(), [])
@@ -567,7 +527,7 @@ print(json.dumps([{{"name": name, "properties": {{"provisioningState": "Succeede
     def test_selected_native_model_must_match_exact_deployment_before_wrapper(self) -> None:
         result = self.run_cli(
             "launch", "--model", "gpt-5.5", "--agent", "codex", "--qualification", "--",
-            "--model", "gpt-5-4-nano",
+            "--model", "gpt-6.1-sol",
         )
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assert_no_external_launch()
@@ -575,17 +535,17 @@ print(json.dumps([{{"name": name, "properties": {{"provisioningState": "Succeede
     def test_selected_claude_route_uses_exact_deployment_and_preserves_native_exit(self) -> None:
         self.exit_control.write_text("19", encoding="utf-8")
         result = self.run_cli(
-            "launch", "--model", "claude-sonnet-4.6", "--agent", "claude", "--qualification", "--",
+            "launch", "--model", "claude-sonnet-5-5", "--agent", "claude", "--qualification", "--",
             "--continue",
         )
         self.assertEqual(result.returncode, 19, result.stderr)
         child = self.child_result()
         self.assertIn("--model", child["argv"])
-        self.assertEqual(child["argv"][child["argv"].index("--model") + 1], "claude-sonnet-4-6")
+        self.assertEqual(child["argv"][child["argv"].index("--model") + 1], "claude-sonnet-5-5")
         self.assertEqual(child["env"], {
             "CLAUDE_CODE_USE_FOUNDRY": "1",
             "ANTHROPIC_FOUNDRY_RESOURCE": CLAUDE_RESOURCE,
-            "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-4-6",
+            "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-5",
         })
         self.assertFalse(self.wrapper_capture.exists())
 
@@ -599,7 +559,7 @@ print(json.dumps([{{"name": name, "properties": {{"provisioningState": "Succeede
         hook_file.write_text(json.dumps({"hooks": hooks}), encoding="utf-8")
         hook_file.chmod(0o600)
         result = self.run_cli(
-            "launch", "--model", "claude-sonnet-4.6", "--agent", "claude", "--qualification", "--",
+            "launch", "--model", "claude-sonnet-5-5", "--agent", "claude", "--qualification", "--",
             "--settings", str(hook_file), "--continue",
         )
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -608,19 +568,19 @@ print(json.dumps([{{"name": name, "properties": {{"provisioningState": "Succeede
         self.assertEqual(argv.count("--settings"), 1)
         self.assertRegex(argv[argv.index("--settings") + 1], r"^/dev/fd/(?:[3-9]|[1-9][0-9]+)$")
         self.assertNotIn("turn-ended", "\n".join(argv))
-        self.assertEqual(argv[argv.index("--model") + 1], "claude-sonnet-4-6")
+        self.assertEqual(argv[argv.index("--model") + 1], "claude-sonnet-5-5")
         self.assertIn("--continue", argv)
         self.assertIsNotNone(child["settings_text"], "the native child did not read a --settings path")
         settings = json.loads(child["settings_text"])
         self.assertEqual(settings["hooks"], hooks)
         self.assertEqual(settings["env"]["CLAUDE_CODE_USE_FOUNDRY"], "1")
         self.assertEqual(settings["env"]["ANTHROPIC_FOUNDRY_RESOURCE"], CLAUDE_RESOURCE)
-        self.assertEqual(settings["env"]["ANTHROPIC_DEFAULT_SONNET_MODEL"], "claude-sonnet-4-6")
+        self.assertEqual(settings["env"]["ANTHROPIC_DEFAULT_SONNET_MODEL"], "claude-sonnet-5-5")
 
     def test_selected_claude_route_refuses_caller_settings_that_replace_the_model(self) -> None:
         result = self.run_cli(
-            "launch", "--model", "claude-sonnet-4.6", "--agent", "claude", "--qualification", "--",
-            "--settings", json.dumps({"env": {"ANTHROPIC_MODEL": "claude-haiku-4-5"}}),
+            "launch", "--model", "claude-sonnet-5-5", "--agent", "claude", "--qualification", "--",
+            "--settings", json.dumps({"env": {"ANTHROPIC_MODEL": "claude-haiku-5-5"}}),
         )
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertIn("cannot set ANTHROPIC_MODEL;", result.stderr)
@@ -958,26 +918,19 @@ print(json.dumps([{{"name": name, "properties": {{"provisioningState": "Succeede
         self.assertEqual(selected_env["ANTHROPIC_FOUNDRY_RESOURCE"], CLAUDE_RESOURCE)
         self.assertFalse(self.wrapper_capture.exists())
 
-    def test_legacy_ten_model_input_remains_valid_and_requires_stable_ids(self) -> None:
-        legacy = json.loads(self.config_file.read_text(encoding="utf-8"))
-        legacy["inventory"]["models"] = [model for model in legacy["inventory"]["models"]
-                                         if model["id"] != "claude-sonnet-5-5"]
-        self.config_file.write_text(json.dumps(legacy), encoding="utf-8")
-        result = self.run_cli("models", "--json")
-        self.assertEqual(result.returncode, 0, result.stderr)
-        ids = [model["id"] for model in json.loads(result.stdout)["models"]]
-        self.assertEqual(len(ids), 10)
-        self.assertNotIn("claude-sonnet-5-5", ids)
-        self.assertIn("gpt-6.1-sol", ids)
-
-        legacy["inventory"]["models"] = [model for model in legacy["inventory"]["models"]
-                                         if model["id"] != "gpt-5.5"]
-        self.config_file.write_text(json.dumps(legacy), encoding="utf-8")
-        refused = self.run_cli("models", "--json")
-        self.assertEqual(refused.returncode, 2)
-        self.assertIn("required stable catalogue IDs", refused.stderr)
-        self.assertFalse(self.child_capture.exists())
-        self.assertFalse(self.wrapper_capture.exists())
+    def test_inventory_missing_any_catalogue_id_is_refused(self) -> None:
+        complete = json.loads(self.config_file.read_text(encoding="utf-8"))
+        for missing in ("claude-sonnet-5-5", "gpt-5.5"):
+            with self.subTest(missing=missing):
+                config = json.loads(json.dumps(complete))
+                config["inventory"]["models"] = [model for model in config["inventory"]["models"]
+                                                 if model["id"] != missing]
+                self.config_file.write_text(json.dumps(config), encoding="utf-8")
+                refused = self.run_cli("models", "--json")
+                self.assertEqual(refused.returncode, 2, refused.stdout)
+                self.assertIn("required stable catalogue IDs", refused.stderr)
+                self.assertFalse(self.child_capture.exists())
+                self.assertFalse(self.wrapper_capture.exists())
 
     def test_legacy_codex_entry_point_remains_compatible(self) -> None:
         result = self.run_cli("codex", "--", "exec", "--ephemeral")

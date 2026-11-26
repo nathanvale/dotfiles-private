@@ -739,23 +739,23 @@ class MonashRemoteProcessTest(unittest.TestCase):
     def test_start_verifies_exact_claude_model_when_settings_name_another_default(self) -> None:
         receipt = self.start(
             agent="claude",
-            model="claude-sonnet-4-6",
+            model="claude-haiku-5-5",
             session_ready="1",
-            deployment="claude-sonnet-4-6",
+            deployment="claude-haiku-5-5",
             native_executable="/usr/local/bin/claude",
-            settings_default_deployment="claude-sonnet-5",
+            settings_default_deployment="claude-sonnet-5-5",
         )
         self.assertEqual(receipt["status"], "ready")
 
     def test_start_refuses_claude_settings_without_exact_model_argument(self) -> None:
         result = self.run_helper(
-            *self.start_arguments(agent="claude", model="claude-sonnet-4-6"),
+            *self.start_arguments(agent="claude", model="claude-sonnet-5-5"),
             expected_cwd="/Users/server/code/project",
             agent_kind="claude",
-            model="claude-sonnet-4-6",
-            deployment="claude-sonnet-4-6",
+            model="claude-sonnet-5-5",
+            deployment="claude-sonnet-5-5",
             native_executable="/usr/local/bin/claude",
-            settings_default_deployment="claude-sonnet-4-6",
+            settings_default_deployment="claude-sonnet-5-5",
             process_settings_only="1",
         )
         payload = json.loads(result.stdout)

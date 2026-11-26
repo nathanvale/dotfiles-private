@@ -54,15 +54,10 @@ TOP_LEVEL_KEYS = frozenset(
 )
 MODEL_IDS = (
     "gpt-5.5",
-    "gpt-5.4-nano",
-    "claude-sonnet-5",
     "claude-sonnet-5-5",
-    "claude-sonnet-4.6",
-    "claude-haiku-4.5",
     "deepseek-v4-pro",
     "deepseek-v4-flash",
     "kimi-k2.7-code",
-    "kimi-k2.6",
     "gpt-6.1-sol",
 )
 MODEL_STATUSES = frozenset({"qualified", "untested", "failed"})
@@ -77,7 +72,7 @@ MODEL_AGENTS = frozenset({"codex", "claude", "opencode"})
 REQUIRED_MODEL_AGENTS = frozenset({"codex", "claude"})
 OPENCODE_MODEL_FORMATS = frozenset({"OpenAI", "DeepSeek", "MoonshotAI"})
 OPENCODE_RECIPE_MODELS = frozenset(
-    {"gpt-5.4-nano", "deepseek-v4-pro", "deepseek-v4-flash", "kimi-k2.6", "kimi-k2.7-code"}
+    {"deepseek-v4-pro", "deepseek-v4-flash", "kimi-k2.7-code"}
 )
 AGENT_PROTOCOLS = {
     "codex": "azure-openai-responses",
@@ -387,8 +382,8 @@ Examples:
   monash-foundry --dry-run codex -- --ignore-user-config --ephemeral
   monash-foundry check
   monash-foundry models --json
-  monash-foundry launch --model claude-sonnet-5 --agent claude --qualification
-  monash-foundry launch --model gpt-5.4-nano --agent opencode --qualification -- run
+  monash-foundry launch --model claude-sonnet-5-5 --agent claude --qualification
+  monash-foundry launch --model deepseek-v4-flash --agent opencode --qualification -- run
 
 The default config is config.json beside this launcher. Native arguments must follow
 the -- delimiter and are passed as argv without shell evaluation. Provider,
@@ -800,7 +795,7 @@ def _parse_inventory(value: object) -> Optional[ModelInventory]:
                 routes=tuple(routes),
             )
         )
-    if set(model_ids) | {"claude-sonnet-5-5"} != set(MODEL_IDS):
+    if set(model_ids) != set(MODEL_IDS):
         raise ConfigError("config field inventory.models must contain the required stable catalogue IDs")
 
     return ModelInventory(
@@ -1424,9 +1419,7 @@ def opencode_recipe_config(
         raise LauncherError(f"model {model_id} has no documented OpenCode native recipe")
 
     model_options: Dict[str, object] = {}
-    if model_id == "kimi-k2.6":
-        model_options["options"] = {"systemMessageMode": "system"}
-    elif model_id == "kimi-k2.7-code":
+    if model_id == "kimi-k2.7-code":
         model_options.update(
             {
                 "provider": {"npm": "@ai-sdk/openai-compatible"},
