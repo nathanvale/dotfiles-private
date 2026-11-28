@@ -55,41 +55,44 @@ claude plugin validate --strict .
 
 ## Install from the inline marketplace
 
-Set the paths to the reviewed dotfiles checkout. On a normal dotfiles
-install, the marketplace root is `~/.config/agents/plugins`:
+Set `MARKETPLACE_ROOT` to the `config/agents/plugins` directory in your dotfiles
+checkout (the marketplace is named `personal`). On a normal dotfiles install,
+that path is `~/.config/agents/plugins`:
 
 ```sh
 DOTFILES_ROOT="${DOTFILES_ROOT:-$HOME/code/dotfiles}"
 MARKETPLACE_ROOT="$DOTFILES_ROOT/config/agents/plugins"
-PLUGIN_ROOT="$MARKETPLACE_ROOT/proof"
 ```
 
-Claude Code, user scope:
+### Claude Code
 
 ```sh
-claude plugin validate --strict "$PLUGIN_ROOT"
-claude plugin marketplace list --json
-# Add only when `personal` is absent:
 claude plugin marketplace add "$MARKETPLACE_ROOT"
 claude plugin install proof@personal --scope user
-claude plugin list --json
-claude plugin details proof@personal
 ```
 
-When `personal` is already registered to this checkout, skip `marketplace
-add`. Refresh it with `claude plugin marketplace update personal` before
-installing or updating `proof`. Restart Claude Code before the new hooks take
-effect after an install or update.
+If `personal` is already registered to this checkout, skip `claude plugin
+marketplace add` and run `claude plugin marketplace update personal` before
+installing or updating `proof`. Restart Claude Code so the new hooks take
+effect.
 
-Codex, user scope:
+### Codex
 
 ```sh
-codex plugin add proof@personal --json
+codex plugin marketplace add "$MARKETPLACE_ROOT"
+codex plugin add proof@personal
 ```
 
-For a local marketplace, rerun `codex plugin add proof@personal --json` to
-refresh the installed payload. Verify its returned path against the released
-source with the shared plugin verifier before claiming the update is complete.
+If `personal` is already registered to this checkout, skip `codex plugin
+marketplace add`. Rerun `codex plugin add proof@personal` to refresh the
+installed payload from a local marketplace. Verify its returned path against
+the released source with the shared plugin verifier before claiming the update
+is complete.
+
+### Antigravity
+
+Proof is not meant for Antigravity. Proof ships hooks only, and Antigravity
+does not convert hooks on install, so the plugin installs with no components.
 
 ### Codex hook trust
 

@@ -1,8 +1,9 @@
 # Personal skills
 
 This plugin owns Nathan's personal skills. Edit here; refresh through each
-Harness's native plugin commands. Matt Pocock skills are managed separately
-with `npx skills`.
+Harness's native plugin commands. Matt Pocock skills come from their own
+native plugin, `mattpocock-skills@mattpocock`, in Claude Code, Codex, and
+Antigravity.
 
 Bitbucket belongs to Monash Tools, its source of truth: the `bitbucket` skill
 at `plugins/monash-tools/skills/bitbucket/` in `nathanvale/monash-plugins`.
@@ -39,7 +40,46 @@ package dependencies into `dist/`; loaded skill instructions use these bundles
 relative to the loaded directory. The existing archive and Xero helper bundles
 remain with their skills. Build success proves packaging, not live activation.
 
+## Install from the inline marketplace
+
+Set `MARKETPLACE_ROOT` to the `config/agents/plugins` directory in your dotfiles
+checkout (the marketplace is named `personal`). On a normal dotfiles install,
+that path is `~/.config/agents/plugins`:
+
+```sh
+DOTFILES_ROOT="${DOTFILES_ROOT:-$HOME/code/dotfiles}"
+MARKETPLACE_ROOT="$DOTFILES_ROOT/config/agents/plugins"
+```
+
+### Claude Code
+
+```sh
+claude plugin marketplace add "$MARKETPLACE_ROOT"
+claude plugin install personal@personal --scope user
+```
+
+### Codex
+
+```sh
+codex plugin marketplace add "$MARKETPLACE_ROOT"
+codex plugin add personal@personal
+```
+
+### Antigravity
+
+```sh
+agy plugin install "$MARKETPLACE_ROOT/personal"
+```
+
+Antigravity converts the Claude Code plugin on install and loads the Claude
+manifest's enabled skills (`last30days` and `summarize`). `agy plugin validate`
+reports the source directory as a Claude Code plugin that does not load as is.
+
 ## One-time cutover before merge
+
+Steps 4 to 6 below are kept as a historical record and no longer apply, because
+Matt Pocock skills now come from their own native plugin,
+`mattpocock-skills@mattpocock`.
 
 The draft prepares source changes. Its deletion of old source paths cannot be
 merged safely while live addresses still point there. Activate after review:

@@ -97,3 +97,41 @@ The [Ledger Steward specification](specs/ledger-steward.md) records the
 historical legacy Agent Ledger delegation boundary and proof. A project that has
 explicitly adopted Beads tracks a new Task through native `bd`; a vault-native
 project without an adopted execution store invents no Task.
+
+## Install from the inline marketplace
+
+Set `MARKETPLACE_ROOT` to the `config/agents/plugins` directory in your dotfiles
+checkout (the marketplace is named `personal`). On a normal dotfiles install,
+that path is `~/.config/agents/plugins`:
+
+```sh
+DOTFILES_ROOT="${DOTFILES_ROOT:-$HOME/code/dotfiles}"
+MARKETPLACE_ROOT="$DOTFILES_ROOT/config/agents/plugins"
+```
+
+### Claude Code
+
+```sh
+claude plugin marketplace add "$MARKETPLACE_ROOT"
+claude plugin install my-second-brain-playground@personal --scope user
+```
+
+### Codex
+
+```sh
+codex plugin marketplace add "$MARKETPLACE_ROOT"
+codex plugin add my-second-brain-playground@personal
+```
+
+### Antigravity
+
+```sh
+agy plugin install "$MARKETPLACE_ROOT/my-second-brain-playground"
+```
+
+Antigravity converts the Claude Code plugin on install and loads the six skills
+(`cli-design`, `source-intake-steward`, `stage-manager`,
+`talk-to-stage-manager`, `test-audit`, and `vault-steward`). Its hooks
+(`hooks/claude/hooks.json` and `hooks/codex/hooks.json`) do not carry over and
+apply to Claude Code and Codex only. `agy plugin validate` reports the source
+directory as a Claude Code plugin that does not load as is.

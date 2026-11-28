@@ -74,87 +74,48 @@ the disposable discovery above deliberately avoids that registration.
 
 ## Install from the inline marketplace
 
-Set the paths to the reviewed dotfiles checkout. On a normal dotfiles install,
-the marketplace root is `~/.config/agents/plugins`:
+Set `MARKETPLACE_ROOT` to the `config/agents/plugins` directory in your dotfiles
+checkout (the marketplace is named `personal`). On a normal dotfiles install,
+that path is `~/.config/agents/plugins`:
 
 ```sh
 DOTFILES_ROOT="${DOTFILES_ROOT:-$HOME/code/dotfiles}"
 MARKETPLACE_ROOT="$DOTFILES_ROOT/config/agents/plugins"
-PLUGIN_ROOT="$MARKETPLACE_ROOT/monash"
 ```
 
-Claude Code, user scope:
+### Claude Code
 
 ```sh
-claude plugin validate --strict "$PLUGIN_ROOT"
-claude plugin marketplace list --json
-# Add only when `personal` is absent:
 claude plugin marketplace add "$MARKETPLACE_ROOT"
 claude plugin install monash@personal --scope user
-claude plugin list --json
-claude plugin details monash@personal
 ```
 
-When `personal` is already registered to this checkout, skip `marketplace
-add`. Refresh it with `claude plugin marketplace update personal` before
-installing or updating `monash`. Restart Claude Code before invoking the
-skill after an install or update.
+If `personal` is already registered to this checkout, skip `claude plugin
+marketplace add` and run `claude plugin marketplace update personal` before
+installing or updating `monash`. Restart Claude Code before invoking the skill.
 
-Codex, user scope:
-
-Codex discovers its default personal marketplace implicitly from
-`~/.agents/plugins/marketplace.json`. Its plugin sources live under
-`~/plugins/`; do not register the dotfiles marketplace with `codex plugin
-marketplace add`. On the first install, use Codex's plugin-creator command to
-append the required marketplace entry, then point the personal plugin source
-at this reviewed checkout:
+### Codex
 
 ```sh
-CODEX_ROOT="${CODEX_HOME:-$HOME/.codex}"
-PLUGIN_CREATOR="$CODEX_ROOT/skills/.system/plugin-creator/scripts/create_basic_plugin.py"
-MARKETPLACE_READER="$CODEX_ROOT/skills/.system/plugin-creator/scripts/read_marketplace_name.py"
-PERSONAL_MARKETPLACE="$HOME/.agents/plugins/marketplace.json"
-PERSONAL_PLUGIN="$HOME/plugins/monash"
-SCAFFOLD_STATE="${XDG_STATE_HOME:-$HOME/.local/state}/monash/plugin-creator"
-
-# Run once when PERSONAL_MARKETPLACE has no `monash` entry. The generated
-# scaffold stays in private runtime state; the marketplace entry addresses
-# PERSONAL_PLUGIN.
-python3 "$PLUGIN_CREATOR" monash \
-  --path "$SCAFFOLD_STATE" \
-  --with-marketplace \
-  --category "Developer Tools"
-
-# Refuse and reconcile first if PERSONAL_PLUGIN already exists at another
-# target. Otherwise create the source address expected by the marketplace.
-mkdir -p "$HOME/plugins"
-ln -s "$PLUGIN_ROOT" "$PERSONAL_PLUGIN"
-
-test "$(python3 "$MARKETPLACE_READER" \
-  --marketplace-path "$PERSONAL_MARKETPLACE")" = personal
-codex plugin add monash@personal --json
-codex plugin list --json --marketplace personal
+codex plugin marketplace add "$MARKETPLACE_ROOT"
+codex plugin add monash@personal
 ```
 
-Do not rerun the plugin-creator command when the `monash` entry already exists.
-On later source updates, verify that `PERSONAL_PLUGIN` is still the exact link
-to `PLUGIN_ROOT`, then use the remove and add sequence below. The plugin install
-is separate from the host-specific Foundry payload install described by
-`monash-foundry`.
+If `personal` is already registered to this checkout, skip `codex plugin
+marketplace add`. To refresh an installed copy from local source, run `codex
+plugin remove monash@personal` then `codex plugin add monash@personal`. The
+plugin install is separate from the host-specific Foundry payload install
+described by `monash-foundry`.
 
-`codex plugin marketplace upgrade` is not a refresh operation for the implicit
-personal marketplace. Codex 0.153.4 refreshes configured Git snapshots only.
-To refresh or replace the cached Monash package, keep the `personal`
-marketplace entry and remove only the installed plugin before adding it again:
+### Antigravity
 
 ```sh
-codex plugin remove monash@personal --json
-codex plugin add monash@personal --json
+agy plugin install "$MARKETPLACE_ROOT/monash"
 ```
 
-Run the remove command only when `monash@personal` is installed. A fresh
-`codex plugin add` reads the registered local source; the disposable probe
-verified that remove and re-add installs the changed source bytes.
+Antigravity converts the Claude Code plugin on install and loads the
+`monash-foundry` skill. `agy plugin validate` reports the source directory as a
+Claude Code plugin that does not load as is.
 
 ## Rollback
 
