@@ -77,9 +77,8 @@ reports the source directory as a Claude Code plugin that does not load as is.
 
 ## One-time cutover before merge
 
-Steps 4 to 6 below are kept as a historical record and no longer apply, because
-Matt Pocock skills now come from their own native plugin,
-`mattpocock-skills@mattpocock`.
+Steps 4 to 6 below are historical and no longer apply because Matt Pocock
+skills now ship from `mattpocock-skills@mattpocock`.
 
 The draft prepares source changes. Its deletion of old source paths cannot be
 merged safely while live addresses still point there. Activate after review:

@@ -85,27 +85,31 @@ MARKETPLACE_ROOT="$DOTFILES_ROOT/config/agents/plugins"
 
 ### Claude Code
 
+If `personal` is already registered to this checkout, skip `claude plugin
+marketplace add`. Run `claude plugin marketplace update personal` before you
+install or update `monash`.
+
 ```sh
 claude plugin marketplace add "$MARKETPLACE_ROOT"
 claude plugin install monash@personal --scope user
 ```
 
-If `personal` is already registered to this checkout, skip `claude plugin
-marketplace add` and run `claude plugin marketplace update personal` before
-installing or updating `monash`. Restart Claude Code before invoking the skill.
+Restart Claude Code before invoking the skill.
 
 ### Codex
+
+If `personal` is already registered to this checkout, skip `codex plugin
+marketplace add`.
 
 ```sh
 codex plugin marketplace add "$MARKETPLACE_ROOT"
 codex plugin add monash@personal
 ```
 
-If `personal` is already registered to this checkout, skip `codex plugin
-marketplace add`. To refresh an installed copy from local source, run `codex
-plugin remove monash@personal` then `codex plugin add monash@personal`. The
-plugin install is separate from the host-specific Foundry payload install
-described by `monash-foundry`.
+To refresh an installed copy from local source, remove `monash@personal` with
+`codex plugin remove monash@personal`. Then add it again with `codex plugin
+add monash@personal`. The plugin install is separate from the host-specific
+Foundry payload install described by `monash-foundry`.
 
 ### Antigravity
 

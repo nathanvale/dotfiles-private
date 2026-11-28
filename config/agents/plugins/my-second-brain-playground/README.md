@@ -129,9 +129,9 @@ codex plugin add my-second-brain-playground@personal
 agy plugin install "$MARKETPLACE_ROOT/my-second-brain-playground"
 ```
 
-Antigravity converts the Claude Code plugin on install and loads the six skills
+Antigravity converts the Claude Code plugin on install and loads its skills
 (`cli-design`, `source-intake-steward`, `stage-manager`,
 `talk-to-stage-manager`, `test-audit`, and `vault-steward`). Its hooks
 (`hooks/claude/hooks.json` and `hooks/codex/hooks.json`) do not carry over and
-apply to Claude Code and Codex only. `agy plugin validate` reports the source
+apply only to Claude Code and Codex. `agy plugin validate` reports the source
 directory as a Claude Code plugin that does not load as is.

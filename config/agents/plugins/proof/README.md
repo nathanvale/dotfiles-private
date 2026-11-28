@@ -66,32 +66,34 @@ MARKETPLACE_ROOT="$DOTFILES_ROOT/config/agents/plugins"
 
 ### Claude Code
 
+If `personal` is already registered to this checkout, skip `claude plugin
+marketplace add`. Run `claude plugin marketplace update personal` before you
+install or update `proof`.
+
 ```sh
 claude plugin marketplace add "$MARKETPLACE_ROOT"
 claude plugin install proof@personal --scope user
 ```
 
-If `personal` is already registered to this checkout, skip `claude plugin
-marketplace add` and run `claude plugin marketplace update personal` before
-installing or updating `proof`. Restart Claude Code so the new hooks take
-effect.
+Restart Claude Code so the new hooks take effect.
 
 ### Codex
+
+If `personal` is already registered to this checkout, skip `codex plugin
+marketplace add`.
 
 ```sh
 codex plugin marketplace add "$MARKETPLACE_ROOT"
 codex plugin add proof@personal
 ```
 
-If `personal` is already registered to this checkout, skip `codex plugin
-marketplace add`. Rerun `codex plugin add proof@personal` to refresh the
-installed payload from a local marketplace. Verify its returned path against
-the released source with the shared plugin verifier before claiming the update
-is complete.
+Rerun `codex plugin add proof@personal` to refresh the installed payload from
+a local marketplace. Verify its returned path against the released source with
+the shared plugin verifier before claiming the update is complete.
 
 ### Antigravity
 
-Proof is not meant for Antigravity. Proof ships hooks only, and Antigravity
+Proof is not meant for Antigravity. Proof ships only hooks, and Antigravity
 does not convert hooks on install, so the plugin installs with no components.
 
 ### Codex hook trust
