@@ -161,10 +161,12 @@
 
 ## Agent-Native Work
 
-- Agent ecosystem planning, Wayfinder intake or delivery: read the configured
-  vault's `projects/mac-mini-development-migration/research/linear-project-planning.md`
-  for the live Linear map and subsystem questions. Use its cutover ledger to
-  distinguish active Linear work from retained GitHub evidence.
+- Wayfinder maps and tickets: track them as GitHub issues on the owning
+  repository, like specs and tickets, following that repository's
+  `docs/agents/issue-tracker.md#wayfinding-operations` so Linear syncs them in.
+- Cross-ecosystem agent planning: read the configured vault's
+  `projects/mac-mini-development-migration/research/linear-project-planning.md`
+  for the live Linear map, subsystem questions, and cutover ledger.
 - Give capable agents maps, invariants, owner paths, inspectable state, and the
   next safe action.
 - Beads-backed research, planning, implementation, or review: read
