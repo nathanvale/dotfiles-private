@@ -25,12 +25,6 @@
   remains; perform further checkpoint writes only when authorized. On return,
   give a short orientation without making Nathan reconstruct the session.
 - Use relationship labels only when relevant.
-- Authored prose for Nathan or written on his behalf: use full stops, commas,
-  colons, semicolons, or parentheses between thoughts; write ranges with `to`
-  or `through`.
-- Before delivery, scan that prose for Unicode U+2014 and U+2013. Rewrite each
-  occurrence unless it is part of a source-exact quotation, code, command,
-  identifier, URL, or externally governed citation.
 - Human-facing tracker or forge identifier: link the visible key when its
   verified host is known; otherwise keep the key bare.
 
