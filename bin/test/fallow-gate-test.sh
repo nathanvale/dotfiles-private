@@ -96,13 +96,14 @@ plant_problem() {
 
 # Prints the hook's exit status, then its stderr. The hook gets a private
 # TMPDIR so the leftover check below sees every temporary file it made.
-# Optional third and fourth arguments: the command and the PATH.
+# Optional arguments: the command, the PATH, and one more NAME=value for the
+# hook's environment.
 run_hook() {
-  local repo="$1" tmp="$2" command="${3:-git commit -m merge}" path="${4:-$HOOK_PATH}" status
+  local repo="$1" tmp="$2" command="${3:-git commit -m merge}" path="${4:-$HOOK_PATH}" extra="${5:-GIT_CONFIG_NOSYSTEM=1}" status
   mkdir -p "$tmp"
   set +e
   printf '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"%s"},"cwd":"%s"}' "$command" "$repo" |
-    env -i HOME="$TEST_DIR/home" PATH="$path" TMPDIR="$tmp" GIT_CONFIG_NOSYSTEM=1 bash "$HOOK" >/dev/null 2>"$tmp.err"
+    env -i HOME="$TEST_DIR/home" PATH="$path" TMPDIR="$tmp" GIT_CONFIG_NOSYSTEM=1 "$extra" bash "$HOOK" >/dev/null 2>"$tmp.err"
   status=$?
   set -e
   printf '%s\n' "$status"
@@ -226,6 +227,33 @@ status="$(run_hook "$TEST_DIR/f/repo" "$TEST_DIR/f/tmp" "git push")"
 assert_status 2 "$status" "strict push during a merge keeps the ordinary audit" "$TEST_DIR/f/tmp.err"
 assert_merge_result_audited "$TEST_DIR/f/tmp.err" "strict push builds no merge result"
 assert_clean "$TEST_DIR/f/repo" "$TEST_DIR/f/tmp" "push audit leaves no temporary worktree or files"
+
+# (g) A stale origin/HEAD (its target deleted) is not used as the base: the
+# hook falls back to origin/main and still refuses a planted problem, where
+# an invalid base would make the audit a runtime error and skip the gate.
+make_fixture "$TEST_DIR/g"
+fixture_git "$TEST_DIR/g/repo" symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/gone
+plant_problem "$TEST_DIR/g/repo"
+status="$(run_hook "$TEST_DIR/g/repo" "$TEST_DIR/g/tmp")"
+assert_status 2 "$status" "stale origin/HEAD falls back to origin/main and still refuses" "$TEST_DIR/g/tmp.err"
+assert_clean "$TEST_DIR/g/repo" "$TEST_DIR/g/tmp" "stale origin/HEAD audit leaves no temporary worktree or files"
+
+# (h) FALLOW_AUDIT_BASE pins the base, and fallow reads it inside the merge
+# result too: the merge passes, and a problem staged in it is refused.
+make_fixture "$TEST_DIR/h"
+fixture_git "$TEST_DIR/h/repo" merge -q --no-ff --no-commit origin/main >/dev/null 2>&1
+status="$(run_hook "$TEST_DIR/h/repo" "$TEST_DIR/h/tmp" "git commit -m merge" "$HOOK_PATH" FALLOW_AUDIT_BASE=origin/main)"
+assert_status 0 "$status" "merge with FALLOW_AUDIT_BASE passes" "$TEST_DIR/h/tmp.err"
+plant_problem "$TEST_DIR/h/repo"
+status="$(run_hook "$TEST_DIR/h/repo" "$TEST_DIR/h/tmp2" "git commit -m merge" "$HOOK_PATH" FALLOW_AUDIT_BASE=origin/main)"
+assert_status 2 "$status" "merge with FALLOW_AUDIT_BASE and a new problem is refused" "$TEST_DIR/h/tmp2.err"
+if grep -Fq '"base_description":"FALLOW_AUDIT_BASE=origin/main"' "$TEST_DIR/h/tmp2.err"; then
+  pass "merge audit uses FALLOW_AUDIT_BASE"
+else
+  fail "merge audit uses FALLOW_AUDIT_BASE" "stderr: $(head -c 600 "$TEST_DIR/h/tmp2.err")"
+fi
+assert_merge_result_audited "$TEST_DIR/h/tmp2.err" "merge audit with FALLOW_AUDIT_BASE reads the merge result"
+assert_clean "$TEST_DIR/h/repo" "$TEST_DIR/h/tmp2" "FALLOW_AUDIT_BASE audit leaves no temporary worktree or files"
 
 echo "passed: $PASSED, failed: $FAILED"
 [ "$FAILED" -eq 0 ]

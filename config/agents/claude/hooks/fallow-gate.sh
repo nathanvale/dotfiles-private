@@ -629,11 +629,17 @@ run_audit() {
   # Compare with the merge base against the remote default branch, as the
   # hosted check does. Without a base, fallow compares with the branch's
   # upstream, so a merge of main into a pushed branch reads main's own lines
-  # as new findings and the commit is refused. FALLOW_AUDIT_BASE still wins.
+  # as new findings and the commit is refused. FALLOW_AUDIT_BASE still wins:
+  # fallow reads it itself when no --base is given.
   BASE_ARGS=()
   if [ -z "${FALLOW_AUDIT_BASE:-}" ]; then
     DEFAULT_REF="$(git symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null || true)"
-    if [ -z "$DEFAULT_REF" ] && git rev-parse -q --verify refs/remotes/origin/main >/dev/null 2>&1; then
+    # A stale origin/HEAD still names its deleted target, and an invalid base
+    # makes the audit a runtime error, which skips the gate.
+    if [ -n "$DEFAULT_REF" ] && ! git rev-parse -q --verify "$DEFAULT_REF^{commit}" >/dev/null 2>&1; then
+      DEFAULT_REF=""
+    fi
+    if [ -z "$DEFAULT_REF" ] && git rev-parse -q --verify 'refs/remotes/origin/main^{commit}' >/dev/null 2>&1; then
       DEFAULT_REF=origin/main
     fi
     if [ -n "$DEFAULT_REF" ]; then
