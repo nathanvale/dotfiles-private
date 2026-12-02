@@ -20,7 +20,7 @@ Control + H/J/K/L as arrows (not in Ghostty), and blocking ⌘M.
 | --- | --- | --- |
 | ⌃1 to ⌃7 | `hyperflow-1.sh` to `hyperflow-7.sh` | `bin/hyperflow 1` to `7` |
 | Hyper + 3, 4, 5 | `hyperflow-h3.sh`, `-h4.sh`, `-h5.sh` | `bin/hyperflow H3`, `H4`, `H5` |
-| Hyper + E, S, F | `hyperflow-e.sh`, `-s.sh`, `-f.sh` | `bin/hyperflow E`, `S`, `F` |
+| Hyper + S, F | `hyperflow-s.sh`, `-f.sh` | `bin/hyperflow S`, `F` |
 | Hyper + 1 | `monitor-input-macbook.sh` | `bin/ddc-switch 27` |
 | Hyper + 2 | `monitor-input-mac-mini.sh` | `bin/ddc-switch 15` |
 | Hyper + T | `clean-paste.sh` | trims leading whitespace on the clipboard |
