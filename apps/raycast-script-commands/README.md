@@ -18,9 +18,9 @@ Control + H/J/K/L as arrows (not in Ghostty), and blocking ⌘M.
 
 | Shortcut | Script | Runs |
 | --- | --- | --- |
-| ⌃1 to ⌃7 | `hyperflow-1.sh` to `hyperflow-7.sh` | `bin/hyperflow 1` to `7` |
-| Hyper + 3, 4, 5 | `hyperflow-h3.sh`, `-h4.sh`, `-h5.sh` | `bin/hyperflow H3`, `H4`, `H5` |
-| Hyper + S, F | `hyperflow-s.sh`, `-f.sh` | `bin/hyperflow S`, `F` |
+| ⌃1 to ⌃7 | `hyperflow-1.sh` to `hyperflow-7.sh` | `hyperflow slot focus 1` to `7` |
+| Hyper + 3, 4, 5 | `hyperflow-h3.sh`, `-h4.sh`, `-h5.sh` | `hyperflow slot focus H3`, `H4`, `H5` |
+| Hyper + S, F | `hyperflow-s.sh`, `-f.sh` | `hyperflow slot focus S`, `F` |
 | Hyper + 1 | `monitor-input-macbook.sh` | `bin/ddc-switch 27` |
 | Hyper + 2 | `monitor-input-mac-mini.sh` | `bin/ddc-switch 15` |
 | Hyper + T | `clean-paste.sh` | trims leading whitespace on the clipboard |
@@ -28,3 +28,10 @@ Control + H/J/K/L as arrows (not in Ghostty), and blocking ⌘M.
 
 Caps Lock is Control, so ⌃1 is Caps + 1. HyperFlow's app slots live in
 `~/.config/hyperflow/workspaces.json`.
+
+The `hyperflow-*.sh` scripts are thin wrappers. Each runs
+`~/code/hyperflow/bin/hyperflow slot focus <slot>`, from the `hyperflow`
+repository. Pressing a slot opens its app, and pressing it again steps through
+that app's windows. Run `hyperflow slot plan <slot>` to see what a press would
+do without doing it. Raycast needs one file per command, so each slot keeps its
+own file; the slot-to-app map is not repeated here.
