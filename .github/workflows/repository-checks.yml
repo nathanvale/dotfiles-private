@@ -1,9 +1,13 @@
 name: Repository checks
 
+# The macOS jobs run only when started by hand (Actions, "Run workflow").
+# Nathan, 2 December 2026 21:11: "Make dotfiles-private's macOS checks
+# manual-only". They were 99% of the account's Actions bill, and this
+# repository is frozen and retiring. Pull requests still get the required
+# `repository-checks` result, from one short Linux job.
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -18,6 +22,7 @@ jobs:
   # test and typecheck routes as matrix legs, and `check:core` fails when that
   # matrix stops matching the plugins `test:plugins` discovers.
   repository-gate:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: macos-15
     timeout-minutes: 30
     env:
@@ -120,6 +125,7 @@ jobs:
 
   plugin-tests:
     name: plugin-tests (${{ matrix.plugin }} ${{ matrix.shard }}/${{ matrix.shards }})
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: macos-15
     timeout-minutes: 30
     strategy:
@@ -207,8 +213,13 @@ jobs:
         env:
           GATE_RESULT: ${{ needs.repository-gate.result }}
           PLUGIN_TESTS_RESULT: ${{ needs.plugin-tests.result }}
+          EVENT: ${{ github.event_name }}
         run: |
           printf 'repository-gate: %s\nplugin-tests: %s\n' "$GATE_RESULT" "$PLUGIN_TESTS_RESULT"
+          if [[ "$EVENT" != workflow_dispatch && "$GATE_RESULT" == skipped && "$PLUGIN_TESTS_RESULT" == skipped ]]; then
+            echo "macOS checks are manual-only; start Repository checks by hand to run them."
+            exit 0
+          fi
           if [[ "$GATE_RESULT" != success || "$PLUGIN_TESTS_RESULT" != success ]]; then
             echo "Every repository check job must succeed." >&2
             exit 1
