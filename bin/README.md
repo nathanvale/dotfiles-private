@@ -64,7 +64,7 @@ path remains valid when a caller has not activated the managed tree.
 | unqualified | `bin/downloads` | `downloads <recent\|search\|clear\|apps\|week\|today\|month\|stats>` | Source: self help. Current tracked caller and dedicated covering test are unverified. |
 | unqualified | `bin/filevault-check` | `filevault-check` | Source: self help. Current tracked caller and dedicated covering test are unverified. |
 | public | `bin/ghh` | `ghh exec --account LOGIN -- <gh arguments...>` | Source: self. Covering command: `bin/test/ghh-test.sh`. |
-| public | `bin/hyperflow` | `hyperflow <mode>` | Source: `apps/hyperflow/hyperflow.sh` through the wrapper. Route: `config/karabiner/karabiner.json:167-389`; package docs: `apps/hyperflow/README.md`. |
+| public | `bin/hyperflow` | `hyperflow <mode>` | Source: the `hyperflow` repository (`~/code/hyperflow`); this wrapper runs `hyperflow slot focus <slot>`. The old `apps/hyperflow/hyperflow.sh` stays for rollback. Route: `config/karabiner/karabiner.json:167-389`; package docs: `apps/hyperflow/README.md`. |
 | public | `bin/mail-to-obsidian` | `bin/mail-to-obsidian` | Source: self. Route: `config/karabiner/karabiner.json:287`; no dedicated test is recorded. |
 | public | `bin/obsidian-daily-capture` | `obsidian-daily-capture [TEXT]` | Source: self. Routes: `config/macrowhisper/macrowhisper.json:60` and `config/superwhisper/modes/daily-note.json:27`; no dedicated test is recorded. |
 | unqualified | `bin/obsidian-restart.sh` | `bin/obsidian-restart.sh` | Source: self. Current tracked caller and dedicated covering test are unverified. |
