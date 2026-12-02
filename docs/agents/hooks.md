@@ -78,3 +78,19 @@ A partially staged commit can therefore differ from the local audit. CI audits
 its checked-out committed candidate against the recorded destination commit and
 is the authoritative committed-code gate. Keep this boundary explicit instead
 of adding a custom index-snapshot wrapper.
+
+One exception: during an unfinished merge the Claude gate
+(`config/agents/claude/hooks/fallow-gate.sh`) audits a temporary commit of the
+merge result, with HEAD and every `MERGE_HEAD` as parents. HEAD is still the
+branch tip then, so any base folds through the old common ancestor and main's
+own lines read as new.
+
+- Applies when a base resolves to a commit: `FALLOW_AUDIT_BASE`, else
+  `origin/HEAD`, else `origin/main`. Without one, the ordinary audit runs.
+- A strict `git push` keeps the ordinary audit, because it sends HEAD, not the
+  merge.
+- The commit holds the index plus tracked edits and untracked files that are
+  not ignored; the real index is not changed.
+- It falls back to the working tree when that commit cannot be built or
+  audited.
+Proof: `bin/test/fallow-gate-test.sh`.

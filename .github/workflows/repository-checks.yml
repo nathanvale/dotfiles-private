@@ -78,6 +78,7 @@ jobs:
             bin/test/codex-ambient-credential-boundary-test.sh
             bin/test/codex-managed-install-test.sh
             bin/test/disk-hygiene-test.sh
+            bin/test/fallow-gate-test.sh
             bin/test/generic-credential-consumer-test.sh
             bin/test/ghh-test.sh
             bin/test/herdr-gui-server-test.sh
