@@ -497,9 +497,11 @@ fi
 
 # Builds the merge result in "$MERGE_SCRATCH/tree" and sets MERGE_TREE once
 # the worktree exists (for the cleanup) and AUDIT_DIR only when every step
-# worked. The content is the index plus tracked working-tree edits; untracked
-# files are left out, as they are from the commit. Each dependency folder is made visible as
-# in the repository's own pre-commit hook: the root node_modules as a link,
+# worked. The content is the index plus the working tree: tracked edits and
+# untracked files that are not ignored, the files the ordinary audit sees, so
+# a file that `git add ... && git commit` stages later is audited too. Each
+# dependency folder is made visible as in the repository's own pre-commit
+# hook: the root node_modules as a link,
 # a workspace node_modules copied with its links kept, so the links still
 # resolve inside the tree. Returns 1, with the reason on stderr, when a step
 # fails; an unresolved conflict also returns 1, and git refuses that commit.
@@ -514,7 +516,8 @@ build_merge_tree() {
   prefix="$(git rev-parse --show-prefix)" || return 1
   index="$MERGE_SCRATCH/index"
   cp "$(git rev-parse --git-path index)" "$index" || return 1
-  GIT_INDEX_FILE="$index" git -C "$top" add -u || return 1
+  # A copy of the index: the real index is never changed.
+  GIT_INDEX_FILE="$index" git -C "$top" add --all || return 1
   tree="$(GIT_INDEX_FILE="$index" git write-tree)" || return 1
   while IFS= read -r merged; do
     [ -n "$merged" ] && parents+=(-p "$merged")
@@ -537,17 +540,20 @@ build_merge_tree() {
   AUDIT_DIR="$MERGE_TREE/$prefix"
 }
 
-# Runs the audit in the given directory, or here when it is empty, and sets
-# STATUS, VERDICT and IS_ERROR from the result.
+# Runs the audit in the directory given first, or here when it is empty,
+# with the remaining arguments (the base), and sets STATUS, VERDICT and
+# IS_ERROR from the result.
 run_fallow() {
+  local dir="$1"
+  shift
   if (
-    if [ -n "$1" ]; then
+    if [ -n "$dir" ]; then
       unset GIT_INDEX_FILE GIT_DIR GIT_WORK_TREE
       # A folder missing from the merge result fails here, so the caller
       # falls back to the working tree.
-      cd "$1" || exit 1
+      cd "$dir" || exit 1
     fi
-    "${RUNNER[@]}" audit ${BASE_ARGS[@]+"${BASE_ARGS[@]}"} --format json --quiet --explain --gate-marker agent
+    "${RUNNER[@]}" audit "$@" --format json --quiet --explain --gate-marker agent
   ) >"$TMP_JSON" 2>"$TMP_ERR"; then
     STATUS=0
   else
@@ -652,25 +658,35 @@ run_audit() {
   # new. With a base to compare with, audit the merge result instead: a
   # temporary commit of the tracked working-tree content with HEAD and every
   # MERGE_HEAD as parents, checked out as a detached worktree. A strict push
-  # sends HEAD, not the merge, so it keeps the ordinary audit.
+  # sends HEAD, not the merge, so it keeps the ordinary audit. The base is
+  # resolved to a commit here first: in the temporary tree HEAD is the merge
+  # result, so a HEAD-relative FALLOW_AUDIT_BASE would name the wrong commit.
   AUDIT_DIR=""
+  MERGE_BASE=""
   MERGE_HEAD_FILE="$(git rev-parse --git-path MERGE_HEAD 2>/dev/null || true)"
   if [ "$STRICT_SUBCOMMAND" != push ] && [ -n "$MERGE_HEAD_FILE" ] && [ -f "$MERGE_HEAD_FILE" ] &&
     [ -n "${FALLOW_AUDIT_BASE:-}${DEFAULT_REF:-}" ]; then
+    MERGE_BASE="$(git rev-parse -q --verify "${FALLOW_AUDIT_BASE:-$DEFAULT_REF}^{commit}" 2>/dev/null || true)"
+  fi
+  if [ -n "$MERGE_BASE" ]; then
     if MERGE_SCRATCH="$(mktemp -d)" && ! build_merge_tree "$MERGE_HEAD_FILE" 2>"$MERGE_SCRATCH/error"; then
       MERGE_FAILURE="$(head -n 1 "$MERGE_SCRATCH/error" 2>/dev/null || true)"
       echo "fallow-gate: could not build the merge result (${MERGE_FAILURE:-unknown error}), auditing the working tree instead." >&2
     fi
   fi
 
-  run_fallow "$AUDIT_DIR"
+  if [ -n "$AUDIT_DIR" ]; then
+    run_fallow "$AUDIT_DIR" --base "$MERGE_BASE"
+  else
+    run_fallow "" ${BASE_ARGS[@]+"${BASE_ARGS[@]}"}
+  fi
   # A merge result the audit cannot run on (a runner that needs files the
   # temporary tree lacks, such as untracked Yarn Plug'n'Play state) must not
   # skip the gate: audit the working tree instead.
   if [ -n "$AUDIT_DIR" ] && [ "$VERDICT" != fail ] &&
     { [ "$STATUS" -ne 0 ] || [ "$IS_ERROR" = "true" ]; }; then
     echo "fallow-gate: the audit could not run on the merge result (exit $STATUS), auditing the working tree instead." >&2
-    run_fallow ""
+    run_fallow "" ${BASE_ARGS[@]+"${BASE_ARGS[@]}"}
   fi
 
   if [ "$VERDICT" = "fail" ]; then

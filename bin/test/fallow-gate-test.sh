@@ -8,6 +8,10 @@
 
 set -euo pipefail
 
+# An inherited repository variable would point the fixtures' git commands at
+# the caller's repository or index.
+unset GIT_INDEX_FILE GIT_DIR GIT_WORK_TREE
+
 SCRIPT_DIR="$(CDPATH='' cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 REPO_ROOT="$(CDPATH='' cd "$SCRIPT_DIR/../.." && pwd -P)"
 HOOK="${FALLOW_GATE_HOOK:-$REPO_ROOT/config/agents/claude/hooks/fallow-gate.sh}"
@@ -247,13 +251,38 @@ assert_status 0 "$status" "merge with FALLOW_AUDIT_BASE passes" "$TEST_DIR/h/tmp
 plant_problem "$TEST_DIR/h/repo"
 status="$(run_hook "$TEST_DIR/h/repo" "$TEST_DIR/h/tmp2" "git commit -m merge" "$HOOK_PATH" FALLOW_AUDIT_BASE=origin/main)"
 assert_status 2 "$status" "merge with FALLOW_AUDIT_BASE and a new problem is refused" "$TEST_DIR/h/tmp2.err"
-if grep -Fq '"base_description":"FALLOW_AUDIT_BASE=origin/main"' "$TEST_DIR/h/tmp2.err"; then
+if grep -Fq "\"base_ref\":\"$(fixture_git "$TEST_DIR/h/repo" rev-parse origin/main)\"" "$TEST_DIR/h/tmp2.err"; then
   pass "merge audit uses FALLOW_AUDIT_BASE"
 else
   fail "merge audit uses FALLOW_AUDIT_BASE" "stderr: $(head -c 600 "$TEST_DIR/h/tmp2.err")"
 fi
 assert_merge_result_audited "$TEST_DIR/h/tmp2.err" "merge audit with FALLOW_AUDIT_BASE reads the merge result"
 assert_clean "$TEST_DIR/h/repo" "$TEST_DIR/h/tmp2" "FALLOW_AUDIT_BASE audit leaves no temporary worktree or files"
+
+# (i) A HEAD-relative FALLOW_AUDIT_BASE names the branch tip, not the merge
+# result: a problem staged in the merge is still refused.
+make_fixture "$TEST_DIR/i"
+fixture_git "$TEST_DIR/i/repo" merge -q --no-ff --no-commit origin/main >/dev/null 2>&1
+plant_problem "$TEST_DIR/i/repo"
+status="$(run_hook "$TEST_DIR/i/repo" "$TEST_DIR/i/tmp" "git commit -m merge" "$HOOK_PATH" FALLOW_AUDIT_BASE=HEAD)"
+assert_status 2 "$status" "HEAD-relative FALLOW_AUDIT_BASE still refuses a staged problem" "$TEST_DIR/i/tmp.err"
+assert_merge_result_audited "$TEST_DIR/i/tmp.err" "HEAD-relative base audit reads the merge result"
+assert_clean "$TEST_DIR/i/repo" "$TEST_DIR/i/tmp" "HEAD-relative base audit leaves no temporary worktree or files"
+
+# (j) An untracked file that the same command stages before the commit is in
+# the merge result the hook audits.
+make_fixture "$TEST_DIR/j"
+fixture_git "$TEST_DIR/j/repo" merge -q --no-ff --no-commit origin/main >/dev/null 2>&1
+printf 'export const stray = 1;\n' >"$TEST_DIR/j/repo/src/stray.ts"
+status="$(run_hook "$TEST_DIR/j/repo" "$TEST_DIR/j/tmp" "git add src/stray.ts && git commit -m merge")"
+assert_status 2 "$status" "untracked file staged by the same command is refused" "$TEST_DIR/j/tmp.err"
+assert_merge_result_audited "$TEST_DIR/j/tmp.err" "untracked file audit reads the merge result"
+if [ -z "$(fixture_git "$TEST_DIR/j/repo" diff --cached --name-only -- src/stray.ts)" ]; then
+  pass "merge audit leaves the real index unchanged"
+else
+  fail "merge audit leaves the real index unchanged" "src/stray.ts was staged by the hook"
+fi
+assert_clean "$TEST_DIR/j/repo" "$TEST_DIR/j/tmp" "untracked file audit leaves no temporary worktree or files"
 
 echo "passed: $PASSED, failed: $FAILED"
 [ "$FAILED" -eq 0 ]

@@ -58,8 +58,11 @@ default branch keeps the upstream comparison; that a runner which cannot run
 in the temporary tree falls back to the working-tree audit instead of skipping;
 that a strict `git push` during a merge keeps the ordinary audit; that a stale
 `origin/HEAD` falls back to `origin/main` instead of an invalid base; that
-`FALLOW_AUDIT_BASE` pins the base inside the merge result; and that no
-temporary worktree or file is left behind. It runs this repository's pinned fallow, or the binary
+`FALLOW_AUDIT_BASE` pins the base inside the merge result, resolved before
+the temporary tree so a `HEAD`-relative value still means the branch tip; that
+an untracked file staged by `git add ... && git commit` is audited while the
+real index stays unchanged; and that no temporary worktree or file is left
+behind. It runs this repository's pinned fallow, or the binary
 named by `FALLOW_GATE_TEST_BIN`; `FALLOW_GATE_HOOK` runs another copy of the
 hook, such as the previous version. It does not prove a live session's hook
 wiring, Codex trust, or an unresolved conflict.
