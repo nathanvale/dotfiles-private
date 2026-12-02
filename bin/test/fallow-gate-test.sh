@@ -37,11 +37,19 @@ if [ ! -x "$FALLOW" ]; then
   exit 1
 fi
 
-# The hook finds fallow on PATH first, so a PATH with only this fallow, jq and
-# git makes the binary under test certain.
+for tool in jq git node; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    echo "fallow-gate-test: $tool is not on PATH. Repair: install $tool, then run this test again." >&2
+    exit 1
+  fi
+done
+
+# The hook finds fallow on PATH first, so a PATH with this fallow first, then
+# the folders of jq, git and node (the fallow launcher runs on node), makes
+# the binary under test certain.
 mkdir -p "$TEST_DIR/bin" "$TEST_DIR/home"
 ln -s "$FALLOW" "$TEST_DIR/bin/fallow"
-HOOK_PATH="$TEST_DIR/bin:$(dirname "$(command -v jq)"):$(dirname "$(command -v git)"):/usr/bin:/bin"
+HOOK_PATH="$TEST_DIR/bin:$(dirname "$(command -v jq)"):$(dirname "$(command -v git)"):$(dirname "$(command -v node)"):/usr/bin:/bin"
 
 fixture_git() {
   local dir="$1"
@@ -88,12 +96,13 @@ plant_problem() {
 
 # Prints the hook's exit status, then its stderr. The hook gets a private
 # TMPDIR so the leftover check below sees every temporary file it made.
+# Optional third and fourth arguments: the command and the PATH.
 run_hook() {
-  local repo="$1" tmp="$2" status
+  local repo="$1" tmp="$2" command="${3:-git commit -m merge}" path="${4:-$HOOK_PATH}" status
   mkdir -p "$tmp"
   set +e
-  printf '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"git commit -m merge"},"cwd":"%s"}' "$repo" |
-    env -i HOME="$TEST_DIR/home" PATH="$HOOK_PATH" TMPDIR="$tmp" GIT_CONFIG_NOSYSTEM=1 bash "$HOOK" >/dev/null 2>"$tmp.err"
+  printf '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"%s"},"cwd":"%s"}' "$command" "$repo" |
+    env -i HOME="$TEST_DIR/home" PATH="$path" TMPDIR="$tmp" GIT_CONFIG_NOSYSTEM=1 bash "$HOOK" >/dev/null 2>"$tmp.err"
   status=$?
   set -e
   printf '%s\n' "$status"
@@ -150,6 +159,14 @@ if grep -Fq 'stray' "$TEST_DIR/b/tmp.err"; then
 else
   fail "refusal names the staged problem" "stderr: $(head -c 600 "$TEST_DIR/b/tmp.err")"
 fi
+# The merge result differs from origin/main in the branch's own two files
+# only; the working-tree audit counts main's files too.
+changed="$(sed -n '/^{/p' "$TEST_DIR/b/tmp.err" | jq -r '.changed_files_count' 2>/dev/null || true)"
+if [ "$changed" = 2 ]; then
+  pass "refused merge audit compares the merge result with origin/main"
+else
+  fail "refused merge audit compares the merge result with origin/main" "changed_files_count: ${changed:-none}"
+fi
 assert_clean "$TEST_DIR/b/repo" "$TEST_DIR/b/tmp" "refused merge audit leaves no temporary worktree or files"
 
 # (c) An ordinary commit with a planted problem.
@@ -173,6 +190,42 @@ else
   fail "audit without a default branch compares with the upstream" "stderr: $(head -c 600 "$TEST_DIR/d/tmp.err")"
 fi
 assert_clean "$TEST_DIR/d/repo" "$TEST_DIR/d/tmp" "upstream audit leaves no temporary worktree or files"
+
+# (e) A runner that cannot run in the temporary tree does not skip the gate:
+# the hook audits the working tree as before, which still refuses here.
+mkdir -p "$TEST_DIR/broken-bin"
+cat >"$TEST_DIR/broken-bin/fallow" <<WRAPPER
+#!/usr/bin/env bash
+case "\$PWD" in
+  */tree | */tree/*)
+    if [ "\${1:-}" = audit ]; then
+      echo '{"error":true,"message":"runner cannot start here"}'
+      exit 2
+    fi
+    ;;
+esac
+exec "$FALLOW" "\$@"
+WRAPPER
+chmod +x "$TEST_DIR/broken-bin/fallow"
+make_fixture "$TEST_DIR/e"
+fixture_git "$TEST_DIR/e/repo" merge -q --no-ff --no-commit origin/main >/dev/null 2>&1
+status="$(run_hook "$TEST_DIR/e/repo" "$TEST_DIR/e/tmp" "git commit -m merge" "$TEST_DIR/broken-bin:$HOOK_PATH")"
+assert_status 2 "$status" "merge audit that cannot run falls back to the working-tree audit" "$TEST_DIR/e/tmp.err"
+if grep -Fq 'could not run on the merge result' "$TEST_DIR/e/tmp.err"; then
+  pass "fallback is announced"
+else
+  fail "fallback is announced" "stderr: $(head -c 600 "$TEST_DIR/e/tmp.err")"
+fi
+assert_clean "$TEST_DIR/e/repo" "$TEST_DIR/e/tmp" "fallback leaves no temporary worktree or files"
+
+# (f) A strict push sends HEAD, not the unfinished merge, so it keeps the
+# ordinary audit, which reads main's lines as new here.
+make_fixture "$TEST_DIR/f"
+fixture_git "$TEST_DIR/f/repo" merge -q --no-ff --no-commit origin/main >/dev/null 2>&1
+status="$(run_hook "$TEST_DIR/f/repo" "$TEST_DIR/f/tmp" "git push")"
+assert_status 2 "$status" "strict push during a merge keeps the ordinary audit" "$TEST_DIR/f/tmp.err"
+assert_merge_result_audited "$TEST_DIR/f/tmp.err" "strict push builds no merge result"
+assert_clean "$TEST_DIR/f/repo" "$TEST_DIR/f/tmp" "push audit leaves no temporary worktree or files"
 
 echo "passed: $PASSED, failed: $FAILED"
 [ "$FAILED" -eq 0 ]

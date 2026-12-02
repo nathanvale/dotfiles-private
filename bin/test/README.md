@@ -54,8 +54,10 @@ on after the branch was pushed. It proves that a merge of main in progress is
 audited as its merge result against the origin default branch, so main's own
 lines pass and a problem staged in the merge is still refused; that an ordinary
 commit with a planted problem is refused; that a repository without an origin
-default branch keeps the upstream comparison; and that no temporary worktree or
-file is left behind. It runs this repository's pinned fallow, or the binary
+default branch keeps the upstream comparison; that a runner which cannot run
+in the temporary tree falls back to the working-tree audit instead of skipping;
+that a strict `git push` during a merge keeps the ordinary audit; and that no
+temporary worktree or file is left behind. It runs this repository's pinned fallow, or the binary
 named by `FALLOW_GATE_TEST_BIN`; `FALLOW_GATE_HOOK` runs another copy of the
 hook, such as the previous version. It does not prove a live session's hook
 wiring, Codex trust, or an unresolved conflict.
