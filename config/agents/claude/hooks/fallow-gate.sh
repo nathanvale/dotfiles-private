@@ -495,6 +495,48 @@ else
   fi
 fi
 
+# Builds the merge result in "$MERGE_SCRATCH/tree" and sets MERGE_TREE once
+# the worktree exists (for the cleanup) and AUDIT_DIR only when every step
+# worked. The content is the index plus tracked working-tree edits, the same
+# content the ordinary audit reads. Each dependency folder is made visible as
+# in the repository's own pre-commit hook: the root node_modules as a link,
+# a workspace node_modules copied with its links kept, so the links still
+# resolve inside the tree. Returns 1, with the reason on stderr, when a step
+# fails; an unresolved conflict also returns 1, and git refuses that commit.
+build_merge_tree() {
+  local merge_head_file="$1" top prefix index tree commit merged manifest folder
+  local -a parents=(-p HEAD)
+  top="$(git rev-parse --show-toplevel)" || return 1
+  if [ -n "$(git -C "$top" ls-files --unmerged | head -n 1)" ]; then
+    echo "unresolved conflicts" >&2
+    return 1
+  fi
+  prefix="$(git rev-parse --show-prefix)" || return 1
+  index="$MERGE_SCRATCH/index"
+  cp "$(git rev-parse --git-path index)" "$index" || return 1
+  GIT_INDEX_FILE="$index" git -C "$top" add -u || return 1
+  tree="$(GIT_INDEX_FILE="$index" git write-tree)" || return 1
+  while IFS= read -r merged; do
+    [ -n "$merged" ] && parents+=(-p "$merged")
+  done <"$merge_head_file"
+  commit="$(GIT_AUTHOR_NAME=fallow-gate GIT_AUTHOR_EMAIL=fallow-gate@localhost \
+    GIT_COMMITTER_NAME=fallow-gate GIT_COMMITTER_EMAIL=fallow-gate@localhost \
+    git commit-tree --no-gpg-sign "${parents[@]}" -m "fallow-gate merge audit" "$tree")" || return 1
+  # No checkout hook runs in the temporary tree.
+  git -c core.hooksPath=/dev/null worktree add --quiet --detach "$MERGE_SCRATCH/tree" "$commit" >/dev/null || return 1
+  MERGE_TREE="$MERGE_SCRATCH/tree"
+  while IFS= read -r -d '' manifest; do
+    folder="$(dirname "$manifest")"
+    [ -d "$top/$folder/node_modules" ] && [ -d "$MERGE_TREE/$folder" ] || continue
+    if [ "$folder" = . ]; then
+      ln -s "$top/node_modules" "$MERGE_TREE/node_modules" || return 1
+    else
+      cp -RP "$top/$folder/node_modules" "$MERGE_TREE/$folder/node_modules" || return 1
+    fi
+  done < <(git -C "$top" ls-files -z -- package.json '*/package.json')
+  AUDIT_DIR="$MERGE_TREE/$prefix"
+}
+
 run_audit() {
   # A real installed Git hook keeps its caller's PATH and does not add
   # node_modules/.bin, so a project-local install is invisible to `command -v`.
@@ -505,7 +547,8 @@ run_audit() {
     RUNNER=(fallow)
     BIN_DESC="$(command -v fallow)"
   elif [ -x ./node_modules/.bin/fallow ]; then
-    RUNNER=(./node_modules/.bin/fallow)
+    # Absolute, because a merge audit runs in a temporary worktree.
+    RUNNER=("$PWD/node_modules/.bin/fallow")
     BIN_DESC="./node_modules/.bin/fallow"
   elif command -v yarn >/dev/null 2>&1 && YARN_BIN="$(yarn bin fallow 2>/dev/null)" && [ -n "$YARN_BIN" ]; then
     # Yarn Plug'n'Play has no node_modules/.bin at all, so neither the launcher
@@ -541,13 +584,65 @@ run_audit() {
 
   TMP_JSON="$(mktemp)"
   TMP_ERR="$(mktemp)"
+  MERGE_SCRATCH=""
+  MERGE_TREE=""
   # shellcheck disable=SC2329 # Called by the EXIT trap.
   cleanup() {
     rm -f "$TMP_JSON" "$TMP_ERR"
+    if [ -n "$MERGE_TREE" ]; then
+      # The tree is this hook's own detached copy; --force also drops the
+      # node_modules it linked or copied in.
+      if ! (unset GIT_INDEX_FILE GIT_DIR GIT_WORK_TREE; git worktree remove --force "$MERGE_TREE") >/dev/null 2>&1; then
+        echo "fallow-gate: could not remove the temporary worktree $MERGE_TREE. Repair: run git worktree prune." >&2
+      fi
+    fi
+    if [ -n "$MERGE_SCRATCH" ]; then
+      rm -rf "$MERGE_SCRATCH"
+    fi
   }
   trap cleanup EXIT
+  # A signal still runs the cleanup above.
+  trap 'exit 129' HUP
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
 
-  if "${RUNNER[@]}" audit --format json --quiet --explain --gate-marker agent >"$TMP_JSON" 2>"$TMP_ERR"; then
+  # Compare with the merge base against the remote default branch, as the
+  # hosted check does. Without a base, fallow compares with the branch's
+  # upstream, so a merge of main into a pushed branch reads main's own lines
+  # as new findings and the commit is refused. FALLOW_AUDIT_BASE still wins.
+  BASE_ARGS=()
+  if [ -z "${FALLOW_AUDIT_BASE:-}" ]; then
+    DEFAULT_REF="$(git symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null || true)"
+    if [ -z "$DEFAULT_REF" ] && git rev-parse -q --verify refs/remotes/origin/main >/dev/null 2>&1; then
+      DEFAULT_REF=origin/main
+    fi
+    if [ -n "$DEFAULT_REF" ]; then
+      BASE_ARGS=(--base "$DEFAULT_REF")
+    fi
+  fi
+
+  # During an unfinished merge HEAD is still the branch tip, so any base is
+  # folded through the old common ancestor and main's own lines still read as
+  # new. With a base to compare with, audit the merge result instead: a
+  # temporary commit of the tracked working-tree content with HEAD and every
+  # MERGE_HEAD as parents, checked out as a detached worktree.
+  AUDIT_DIR=""
+  MERGE_HEAD_FILE="$(git rev-parse --git-path MERGE_HEAD 2>/dev/null || true)"
+  if [ -n "$MERGE_HEAD_FILE" ] && [ -f "$MERGE_HEAD_FILE" ] &&
+    { [ "${#BASE_ARGS[@]}" -gt 0 ] || [ -n "${FALLOW_AUDIT_BASE:-}" ]; }; then
+    if MERGE_SCRATCH="$(mktemp -d)" && ! build_merge_tree "$MERGE_HEAD_FILE" 2>"$MERGE_SCRATCH/error"; then
+      MERGE_FAILURE="$(head -n 1 "$MERGE_SCRATCH/error" 2>/dev/null || true)"
+      echo "fallow-gate: could not build the merge result (${MERGE_FAILURE:-unknown error}), auditing the working tree as before." >&2
+    fi
+  fi
+
+  if (
+    if [ -n "$AUDIT_DIR" ]; then
+      unset GIT_INDEX_FILE GIT_DIR GIT_WORK_TREE
+      cd "$AUDIT_DIR"
+    fi
+    "${RUNNER[@]}" audit ${BASE_ARGS[@]+"${BASE_ARGS[@]}"} --format json --quiet --explain --gate-marker agent
+  ) >"$TMP_JSON" 2>"$TMP_ERR"; then
     STATUS=0
   else
     STATUS=$?
