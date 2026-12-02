@@ -5,5 +5,4 @@
 # @raycast.mode silent
 # @raycast.packageName HyperFlow
 
-export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-exec "$HOME/code/dotfiles/bin/hyperflow" H3
+exec "$HOME/code/hyperflow/bin/hyperflow" slot focus H3
