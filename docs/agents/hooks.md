@@ -93,4 +93,19 @@ own lines read as new.
   not ignored; the real index is not changed.
 - It falls back to the working tree when that commit cannot be built or
   audited.
+
+A repository with its own gate comes first: when an audit root's
+`package.json` defines `scripts["quality:fallow:gate"]`, the hook runs
+`bun run --silent quality:fallow:gate` there instead of its own audit, for a
+commit and a push alike. The template's gate reads a template upgrade's
+allowed skip-list entries from the upgrade commit body, which a plain audit
+reports as weakened tests.
+
+- Exit 0 allows and exit 1 blocks, with the gate's output on stderr.
+- Any other exit, a missing `bun` or an unreadable `package.json` allows,
+  with one notice, as a Fallow runtime error does.
+- It never passes `--staged`: the hook runs before the command, so the index
+  does not yet hold what the same command stages, and the template's staged
+  mode does not read the upgrade commit body.
+
 Proof: `bin/test/fallow-gate-test.sh`.
