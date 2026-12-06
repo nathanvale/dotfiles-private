@@ -857,6 +857,44 @@ fixture="$keychain_fixture" run_held_launches 'ops_KEYCHAIN_SENTINEL' "$keychain
 [[ ! -e "$keychain_argv_result" ]] || fail 'Keychain token never appears in process arguments during held op launches'
 pass 'Keychain token never appears in process arguments during held op launches'
 
+# Token profiles. The default stays the Connectors item; agent-browsing reads
+# only its own Keychain item and never falls back to the .env token.
+assert_contains "$keychain_check" '"token_profile":"connectors"' 'check names the default connectors token profile'
+
+profile_fixture="$TEST_ROOT/profile-agent-browsing"
+make_fixture "$profile_fixture"
+printf 'token' >"$profile_fixture/bin/security-mode"
+profile_check="$(DOTFILES_DIR="$profile_fixture" PATH="$profile_fixture/bin:$PATH" "$SUBJECT" --token-profile agent-browsing check 2>&1)"
+assert_contains "$profile_check" '"status":"ok","token_source":"login-keychain","keychain_status":"read"' 'agent-browsing profile reads its login Keychain token'
+assert_contains "$profile_check" '"token_profile":"agent-browsing"' 'check names the agent-browsing token profile'
+expected_profile_argv="find-generic-password -s agent-browsing -a service-account -w $HOME/Library/Keychains/login.keychain-db"
+[[ "$(cat "$profile_fixture/bin/security-argv")" == "$expected_profile_argv" ]] || fail 'agent-browsing profile reads only its own Keychain service and account'
+pass 'agent-browsing profile reads only its own Keychain service and account'
+profile_op="$(DOTFILES_DIR="$profile_fixture" PATH="$profile_fixture/bin:$PATH" "$SUBJECT" --token-profile agent-browsing op item get known-item --vault known-vault 2>&1)"
+assert_contains "$profile_op" 'keychain_token_matches=yes' 'agent-browsing profile gives op its Keychain token'
+assert_not_contains "$profile_op" 'KEYCHAIN_SENTINEL' 'agent-browsing profile output carries no token bytes'
+
+profile_missing_fixture="$TEST_ROOT/profile-agent-browsing-missing"
+make_fixture "$profile_missing_fixture"
+printf 'item-missing' >"$profile_missing_fixture/bin/security-mode"
+set +e
+profile_missing="$(DOTFILES_DIR="$profile_missing_fixture" PATH="$profile_missing_fixture/bin:$PATH" "$SUBJECT" --token-profile agent-browsing op item get known-item --vault known-vault 2>&1)"
+profile_missing_status=$?
+set -e
+[[ "$profile_missing_status" -eq 3 ]] || fail 'missing agent-browsing Keychain item exits with custody status'
+pass 'missing agent-browsing Keychain item exits with custody status'
+assert_contains "$profile_missing" 'token-profile-unavailable' 'missing agent-browsing Keychain item fails closed'
+assert_not_contains "$profile_missing" 'token_matches=yes' 'missing agent-browsing Keychain item never uses the .env token'
+assert_not_contains "$profile_missing" 'token_present=' 'missing agent-browsing Keychain item never starts op'
+
+set +e
+profile_unknown="$(DOTFILES_DIR="$profile_fixture" PATH="$profile_fixture/bin:$PATH" "$SUBJECT" --token-profile personal op vault list 2>&1)"
+profile_unknown_status=$?
+set -e
+[[ "$profile_unknown_status" -eq 2 ]] || fail 'unknown token profile exits with usage status'
+pass 'unknown token profile exits with usage status'
+assert_contains "$profile_unknown" 'token-profile-unknown' 'unknown token profile is refused before any Keychain read'
+
 # Fallback: each unavailable Keychain names its reason and keeps the .env route.
 assert_env_fallback() {
   local mode="$1"
