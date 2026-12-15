@@ -46,9 +46,10 @@
 - Authorized implementation includes isolated task branches/worktrees, focused
   checks, scoped local commits, pushing that task branch, and opening its pull
   request in the intended repository once the work is ready for bot review.
-  Never open a draft pull request. Prepare a concrete, reviewable change with
-  evidence and open decisions; report its link. Avoid a separate approval at
-  every step.
+  Prepare a concrete, reviewable change with evidence and open decisions;
+  report its link. Avoid a separate approval at every step.
+- Never open a draft pull request: review bots skip drafts, so open the pull
+  request only when the work is ready for them.
 - Ask for decisions that materially change the agreed outcome, ownership,
   privacy, cost, ongoing dependency burden, or recovery risk. Explain the real
   consequence rather than presenting implementation details as decisions.
