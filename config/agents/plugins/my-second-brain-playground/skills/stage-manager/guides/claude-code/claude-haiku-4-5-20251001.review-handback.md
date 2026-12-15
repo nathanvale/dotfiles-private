@@ -18,6 +18,6 @@ The exact file name, `harness: claude-code`, `model_id: claude-haiku-4-5-2025100
 
 ## Next safe action
 
-Have the author preserve this Handback and bind its committed bytes to an accepted review record, then run the required plugin checks and prepare the draft PR. Keep installation and Haiku casting separate from source acceptance.
+Have the author preserve this Handback and bind its committed bytes to an accepted review record, then run the required plugin checks and open the pull request (never as a draft). Keep installation and Haiku casting separate from source acceptance.
 
 GUIDE_VERDICT: accept guide_sha256=37fbc5f95e19256b7c5b630a175e99689cbcf34bbb0aac3f625ff9e41ddd23f2

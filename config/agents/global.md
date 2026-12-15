@@ -44,16 +44,19 @@
   Nathan to approve the same work or routine steps necessary to complete it.
 - Preserve unrelated user and agent changes.
 - Authorized implementation includes isolated task branches/worktrees, focused
-  checks, scoped local commits, and pushing that task branch to a draft PR in
-  the intended repository. Prepare a concrete, reviewable draft with evidence
-  and open decisions; report its link. Avoid a separate approval at every step.
+  checks, scoped local commits, pushing that task branch, and opening its pull
+  request in the intended repository once the work is ready for bot review.
+  Never open a draft pull request. Prepare a concrete, reviewable change with
+  evidence and open decisions; report its link. Avoid a separate approval at
+  every step.
 - Ask for decisions that materially change the agreed outcome, ownership,
   privacy, cost, ongoing dependency burden, or recovery risk. Explain the real
   consequence rather than presenting implementation details as decisions.
 - Keep explicit approval for merge, direct pushes to shared main, release,
   deployment, destructive operations, spending, and external messages beyond
-  the authorized draft PR. A draft is not acceptance. A request to ship, merge,
-  or deploy a named result supplies that approval; check the result is ready.
+  the authorized pull request. An open pull request is not acceptance. A
+  request to ship, merge, or deploy a named result supplies that approval;
+  check the result is ready.
 - Before a decision, complete authorized reversible preparation. Present the
   recommendation, material trade-off, and exact action needing approval. Name
   the governing rule only when it actually requires the pause. Silence is not
