@@ -164,8 +164,7 @@ Worker, in its unit worktree (`--sandbox workspace-write`):
 Coordinator, after the checks in the next section pass:
 
 3. Commit and push the branch, then open the pull request ready for review
-   with that body. Ready, not draft: this replaces the draft default for
-   these pull requests.
+   with that body.
 4. Drive it with the Babysit playbook of pstack's `poteto-mode` skill, in
    `drive` mode, until the forge reports it merge-ready. Merging stays
    Nathan's call.

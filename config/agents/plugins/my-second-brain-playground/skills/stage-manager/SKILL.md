@@ -184,7 +184,7 @@ writing the record leaves the guide unchanged.
   acceptance, Repair requests and Retirement of panes you cast.
 - Delegate: implementation, builds, tests and reviews that need a separate
   worker. Bounded read-only investigation may stay in this pane.
-- Keep in this pane: pushes, draft PRs and other external writes a worker
+- Keep in this pane: pushes, pull requests and other external writes a worker
   proposed. Merge, release, deletion and spending need Nathan's approval.
 - Leave alone: panes and sessions you did not cast, credentials and
   configuration. Write to a vault only through Vault Steward.
