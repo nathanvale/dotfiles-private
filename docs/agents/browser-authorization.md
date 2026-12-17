@@ -1,1 +1,1 @@
-Moved to setup:docs/agents/browser-authorization.md. This copy is frozen.
+Moved to setup:docs/agents/browser-authorization.md. Read and follow `$HOME/code/setup/docs/agents/browser-authorization.md` instead. This copy is frozen.
