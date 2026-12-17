@@ -32,7 +32,7 @@ infrastructure task is not a prerequisite for relaying a request.
 
 ## Bind the destination
 
-1. Read `$HOME/code/dotfiles/docs/agents/herdr-terminal.md` for external-app
+1. Read `$HOME/code/setup/docs/agents/herdr-terminal.md` for external-app
    permission and transport boundaries. Inspect installed help on the selected
    host before using unfamiliar commands.
 2. Discover running Herdr sessions and enabled saved machine profiles. Resolve

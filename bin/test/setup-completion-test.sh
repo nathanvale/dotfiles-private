@@ -529,7 +529,7 @@ for coordinator_profile in desktop server; do
   /usr/bin/python3 - "$FIXTURE_HOME/.herdr-projects/settings/config.json" <<'PYTEST'
 import json, sys
 value = json.load(open(sys.argv[1]))["coordinator"]["instructions"]
-assert "$HOME/code/dotfiles/docs/agents/herdr-projects.md" in value
+assert "$HOME/code/setup/docs/agents/herdr-projects.md" in value
 assert "/Users/" not in value and value.count("At coordinator startup") == 1
 PYTEST
   pass "$coordinator_profile installs the portable coordinator default"
@@ -645,7 +645,7 @@ for location_case in home config empty; do
     /usr/bin/python3 "$FIXTURE_DOTFILES/bin/dotfiles/herdr-defaults.py" --check >"$RUN_STDOUT"
   /usr/bin/python3 - "$selected" <<'PYTEST'
 import json, sys
-assert "$HOME/code/dotfiles/" in json.load(open(sys.argv[1]))["coordinator"]["instructions"]
+assert "$HOME/code/setup/docs/agents/herdr-projects.md" in json.load(open(sys.argv[1]))["coordinator"]["instructions"]
 PYTEST
   if [[ "$location_case" != empty ]]; then
     cmp -s "$TEST_ROOT/default-settings-before" "$FIXTURE_HOME/.herdr-projects/settings/config.json" || fail 'unselected default settings changed'
