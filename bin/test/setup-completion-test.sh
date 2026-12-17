@@ -645,7 +645,7 @@ for location_case in home config empty; do
     /usr/bin/python3 "$FIXTURE_DOTFILES/bin/dotfiles/herdr-defaults.py" --check >"$RUN_STDOUT"
   /usr/bin/python3 - "$selected" <<'PYTEST'
 import json, sys
-assert "$HOME/code/dotfiles/" in json.load(open(sys.argv[1]))["coordinator"]["instructions"]
+assert "$HOME/code/setup/docs/agents/herdr-projects.md" in json.load(open(sys.argv[1]))["coordinator"]["instructions"]
 PYTEST
   if [[ "$location_case" != empty ]]; then
     cmp -s "$TEST_ROOT/default-settings-before" "$FIXTURE_HOME/.herdr-projects/settings/config.json" || fail 'unselected default settings changed'
