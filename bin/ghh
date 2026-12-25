@@ -3,15 +3,26 @@
 
 set -euo pipefail
 
-VERSION="0.2.0"
-HOST="github.com"
-RUN_ID="ghh-$(date +%s)-$$-${RANDOM:-0}"
+ghh_version="0.2.0"
+ghh_host="github.com"
+ghh_now="$(date +%s)"
+ghh_run_id="ghh-$ghh_now-$$-${RANDOM:-0}"
+# How long exec and run trust a verified account before asking GitHub again.
+ghh_remember_seconds=86400
+# File that remembers this token's verification; empty when there is no safe one.
+ghh_identity_entry=""
+ghh_verified_live=false
+
+# Every global here starts with ghh_, so a caller's exported variables reach the
+# child unchanged. Assigning the token to an exported name would hand it to every
+# helper process, so its one name is never exported, whatever the caller did.
+export -n ghh_token
 
 # Any executable carrying this marker routes back into ghh. Resolution skips it.
-SHIM_MARKER="ghh-shim-v1"
+ghh_shim_marker="ghh-shim-v1"
 # Legitimate nesting is run -> shim -> exec, plus gh extensions that call gh
 # again. Beyond this, gh routing is looping and must fail instead of forking.
-MAX_DEPTH=8
+ghh_max_depth=8
 
 usage() {
   cat <<'EOF'
@@ -40,15 +51,27 @@ Behavior:
   Resolves the real gh binary and never calls a gh shim that routes into ghh.
   Refuses recursive gh routing instead of forking without bound.
 
+Verification:
+  check always asks GitHub which login the credential belongs to.
+  exec and run skip that request when the same token was verified as the same
+  account on the same host in the last 24 hours. A changed token, a failed
+  command after a skipped request, or any doubt about the remembered entry
+  means the next call asks again.
+  Commands inside a ghh run rely on that run's own check: exec and run do not
+  verify the same account again there, however long the run lasts.
+  Entries are in ${XDG_CACHE_HOME:-$HOME/.cache}/nathanvale.com/ghh. They hold
+  the time of the check, never the token, and are safe to delete.
+
 run:
   Prepends a private directory holding a gh shim to PATH for the child command.
   The shim calls this ghh by absolute path, so a restricted PATH still routes.
-  Verifies the account once per run; the child tree never receives the token.
+  Verifies the account at most once per run; the child tree never receives the token.
   Removes the shim directory when the child command exits.
   Use it for repository-owned scripts that call gh directly and cannot be edited.
 
 Environment:
   GHH_GH_BIN   Absolute path to the real gh binary. Overrides PATH resolution.
+  GHH_VERIFY   Set to always to ask GitHub on every call, also inside a run.
 
 Examples:
   ghh check --account nathanvale --json
@@ -65,7 +88,8 @@ Exit codes:
   other  Exit status from the forwarded gh or child command.
 
 Side effects:
-  check is read-only and safe to retry.
+  check changes nothing on GitHub and is safe to retry.
+  check, exec and run write the remembered entry described above.
   exec inherits the side effects and retry safety of the forwarded gh command.
   run inherits the side effects and retry safety of the child command.
 
@@ -84,17 +108,17 @@ emit_error() {
 
   if [[ "$json" == "true" ]]; then
     printf '{"status":"error","category":"%s","message":"%s","account":"%s","actual":"%s","run_id":"%s","retry_safe":true}\n' \
-      "$category" "$message" "$account" "$actual" "$RUN_ID" >&2
+      "$category" "$message" "$account" "$actual" "$ghh_run_id" >&2
   else
     echo "ghh: $message" >&2
-    echo "ghh: run_id=$RUN_ID" >&2
+    echo "ghh: run_id=$ghh_run_id" >&2
   fi
   exit "$status"
 }
 
 # A gh that routes back into ghh cannot serve ghh's own credential lookup.
 is_shim() {
-  head -c 4096 "$1" 2>/dev/null | LC_ALL=C grep -Fq -- "$SHIM_MARKER"
+  head -c 4096 "$1" 2>/dev/null | LC_ALL=C grep -Fq -- "$ghh_shim_marker"
 }
 
 # Resolve the real gh binary. Unlike command -v, this skips ghh shims and never
@@ -155,36 +179,136 @@ reject_recursive_status() {
 resolve_token() {
   local account="$1"
   local json="$2"
-  local token
+  local ghh_token
   local status=0
 
-  token="$(env -u GH_TOKEN -u GITHUB_TOKEN "$GH_BIN" auth token --hostname "$HOST" --user "$account" 2>/dev/null)" || status=$?
+  ghh_token="$(env -u GH_TOKEN -u GITHUB_TOKEN "$ghh_gh_bin" auth token --hostname "$ghh_host" --user "$account" 2>/dev/null)" || status=$?
   reject_recursive_status "$status" "$account" "$json"
   if (( status != 0 )); then
-    emit_error 69 "account_unavailable" "No stored credential for $account; run gh auth login --hostname $HOST, then retry" "$account" "" "$json"
+    emit_error 69 "account_unavailable" "No stored credential for $account; run gh auth login --hostname $ghh_host, then retry" "$account" "" "$json"
   fi
 
-  if [[ -z "$token" ]]; then
+  if [[ -z "$ghh_token" ]]; then
     emit_error 69 "account_unavailable" "Stored credential for $account was empty; authenticate again, then retry" "$account" "" "$json"
   fi
 
-  printf '%s' "$token"
+  printf '%s' "$ghh_token"
 }
 
+sha256_stdin() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum
+  elif command -v shasum >/dev/null 2>&1; then
+    shasum -a 256
+  else
+    return 1
+  fi
+}
+
+# Set ghh_identity_entry for this host, account and token, or leave it empty. The
+# token goes from a shell builtin to the hash program through a pipe, never
+# argv. NUL separates the fields because no shell value can contain it.
+locate_identity() {
+  local account="$1"
+  local ghh_token="$2"
+  local cache_home="${XDG_CACHE_HOME:-}"
+  local digest
+
+  ghh_identity_entry=""
+  [[ "${HOME:-}" == /* ]] || return 0
+  [[ "$cache_home" == /* ]] || cache_home="$HOME/.cache"
+  digest="$(printf '%s\0%s\0%s' "$ghh_host" "$account" "$ghh_token" | sha256_stdin 2>/dev/null)" || return 0
+  digest="${digest%% *}"
+  [[ "$digest" =~ ^[0-9a-f]{64}$ ]] || return 0
+  ghh_identity_entry="$cache_home/nathanvale.com/ghh/$digest"
+}
+
+# True when every path exists, belongs to this user, is not a symbolic link and
+# is not writable by others. One find answers for all of them, and reads modes
+# the same way on macOS and Linux; stat does not.
+only_user_writes() {
+  local unsafe
+
+  unsafe="$(find "$@" -prune \( ! -user "$EUID" -o -type l -o -perm -020 -o -perm -002 \) -print 2>/dev/null)" || return 1
+  [[ -z "$unsafe" ]]
+}
+
+identity_remembered() {
+  local entry="$ghh_identity_entry"
+  local store="${entry%/*}"
+  local content=""
+  local verified_at
+
+  [[ -n "$entry" && -f "$entry" && -r "$entry" ]] || return 1
+  only_user_writes "${store%/*}" "$store" "$entry" || return 1
+  # Reading up to a NUL succeeds only when the entry holds one, and an entry
+  # holds only digits and one newline.
+  if IFS= read -r -d '' content 2>/dev/null < "$entry"; then
+    return 1
+  fi
+  verified_at="${content%$'\n'}"
+  [[ "$content" == "$verified_at"$'\n' ]] || return 1
+  # The length bound keeps the arithmetic below from overflowing.
+  [[ "$verified_at" =~ ^[1-9][0-9]{0,11}$ && "$ghh_now" =~ ^[1-9][0-9]{0,11}$ ]] || return 1
+  (( verified_at <= ghh_now && ghh_now - verified_at <= ghh_remember_seconds ))
+}
+
+# Best effort: a verification that cannot be stored costs one more live check.
+remember_identity() {
+  local entry="$ghh_identity_entry"
+
+  [[ -n "$entry" && "$ghh_now" =~ ^[1-9][0-9]{0,11}$ ]] || return 0
+  (
+    store="${entry%/*}"
+    umask 077
+    # The outer folder first: nothing is created inside one that is not safe.
+    for folder in "${store%/*}" "$store"; do
+      [[ -e "$folder" || -L "$folder" ]] || mkdir -p "$folder" || exit 0
+      [[ -d "$folder" ]] && only_user_writes "$folder" || exit 0
+    done
+    [[ ! -d "$entry" ]] || exit 0
+    pending="$(mktemp "$store/.pending.XXXXXX")" || exit 0
+    if ! { printf '%s\n' "$ghh_now" > "$pending" && mv -f "$pending" "$entry"; }; then
+      rm -f "$pending"
+    fi
+  ) >/dev/null 2>&1 || true
+}
+
+forget_identity() {
+  local store="${ghh_identity_entry%/*}"
+
+  [[ -n "$ghh_identity_entry" && ! -L "$store" && ! -L "${store%/*}" ]] || return 0
+  [[ -f "$ghh_identity_entry" || -L "$ghh_identity_entry" ]] || return 0
+  rm -f "$ghh_identity_entry" >/dev/null 2>&1 || true
+}
+
+# mode is live (always ask GitHub) or remembered (a recent match is enough).
 verify_identity() {
   local account="$1"
-  local token="$2"
+  local ghh_token="$2"
   local json="$3"
+  local mode="$4"
   local actual
+
+  [[ -z "${GHH_VERIFY:-}" ]] || mode=live
 
   # ghh run verifies once and marks its own process tree, so a script making
   # many gh calls costs one identity round trip, not one per call.
-  if [[ -n "${GHH_VERIFIED_RUN:-}" && "${GHH_VERIFIED_ACCOUNT:-}" == "$account" ]]; then
+  if [[ "$mode" == "remembered" && -n "${GHH_VERIFIED_RUN:-}" && "${GHH_VERIFIED_ACCOUNT:-}" == "$account" ]]; then
     return 0
   fi
 
+  locate_identity "$account" "$ghh_token"
+  if [[ "$mode" == "remembered" ]] && identity_remembered; then
+    return 0
+  fi
+
+  ghh_verified_live=true
   local status=0
-  actual="$(env -u GITHUB_TOKEN GH_TOKEN="$token" GH_PROMPT_DISABLED=1 "$GH_BIN" api user --jq .login 2>/dev/null)" || status=$?
+  actual="$(env -u GITHUB_TOKEN GH_TOKEN="$ghh_token" GH_PROMPT_DISABLED=1 "$ghh_gh_bin" api user --jq .login 2>/dev/null)" || status=$?
+  if (( status != 0 )) || [[ "$actual" != "$account" ]]; then
+    forget_identity
+  fi
   reject_recursive_status "$status" "$account" "$json"
   if (( status != 0 )); then
     emit_error 69 "identity_unavailable" "Could not verify the stored credential for $account; check network access and retry" "$account" "" "$json"
@@ -193,38 +317,39 @@ verify_identity() {
   if [[ "$actual" != "$account" ]]; then
     emit_error 70 "identity_mismatch" "Credential identity does not match requested account" "$account" "$actual" "$json"
   fi
+  remember_identity
 }
 
 parse_account_flags() {
   local json_allowed="$1"
   shift
-  ACCOUNT=""
-  JSON_OUTPUT=false
-  FORWARDED_ARGS=()
+  ghh_account=""
+  ghh_json_output=false
+  ghh_forwarded_args=()
 
   while [[ $# -gt 0 ]]; do
     case "$1" in
       --account)
         if [[ $# -lt 2 || -z "$2" ]]; then
-          emit_error 64 "invalid_usage" "--account requires a login" "" "" "$JSON_OUTPUT"
+          emit_error 64 "invalid_usage" "--account requires a login" "" "" "$ghh_json_output"
         fi
-        ACCOUNT="$2"
+        ghh_account="$2"
         shift 2
         ;;
       --json)
         if [[ "$json_allowed" != "true" ]]; then
-          emit_error 64 "invalid_usage" "Place forwarded --json after the -- separator" "$ACCOUNT" "" false
+          emit_error 64 "invalid_usage" "Place forwarded --json after the -- separator" "$ghh_account" "" false
         fi
-        JSON_OUTPUT=true
+        ghh_json_output=true
         shift
         ;;
       --)
         shift
-        FORWARDED_ARGS=("$@")
+        ghh_forwarded_args=("$@")
         return
         ;;
       *)
-        emit_error 64 "invalid_usage" "Unknown argument: $1; run ghh --help" "$ACCOUNT" "" "$JSON_OUTPUT"
+        emit_error 64 "invalid_usage" "Unknown argument: $1; run ghh --help" "$ghh_account" "" "$ghh_json_output"
         ;;
     esac
   done
@@ -236,11 +361,11 @@ write_shim() {
 
   cat > "$shim_dir/gh" <<EOF
 #!/usr/bin/env bash
-# $SHIM_MARKER - route a bare gh call through ghh with a pinned account.
+# $ghh_shim_marker - route a bare gh call through ghh with a pinned account.
 # ghh resolution skips any executable carrying the marker above, so this shim
 # can sit first on PATH without ghh calling it back.
 set -euo pipefail
-exec "$GHH_BIN" exec --account "$account" -- "\$@"
+exec "$ghh_bin" exec --account "$account" -- "\$@"
 EOF
   chmod 700 "$shim_dir/gh"
 }
@@ -256,7 +381,7 @@ case "$1" in
     exit 0
     ;;
   --version)
-    echo "ghh $VERSION"
+    echo "ghh $ghh_version"
     exit 0
     ;;
 esac
@@ -265,93 +390,101 @@ esac
 # loop here: fail with a repair path instead of forking until the machine dies.
 GHH_DEPTH=$(( ${GHH_DEPTH:-0} + 1 ))
 export GHH_DEPTH
-if (( GHH_DEPTH > MAX_DEPTH )); then
+if (( GHH_DEPTH > ghh_max_depth )); then
   emit_error 71 "recursive_routing" "gh on PATH routes back into ghh; a gh shim reached depth $GHH_DEPTH. Set GHH_GH_BIN to the real gh binary, or remove that shim from PATH, then retry" "" "" false
 fi
 
-GHH_BIN="$(CDPATH='' cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/$(basename "${BASH_SOURCE[0]}")"
+ghh_bin="$(CDPATH='' cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/$(basename "${BASH_SOURCE[0]}")"
 
 case "$1" in
   check)
     shift
     parse_account_flags true "$@"
-    if [[ -z "$ACCOUNT" ]]; then
-      emit_error 64 "invalid_usage" "--account is required; run ghh --help" "" "" "$JSON_OUTPUT"
+    if [[ -z "$ghh_account" ]]; then
+      emit_error 64 "invalid_usage" "--account is required; run ghh --help" "" "" "$ghh_json_output"
     fi
-    if [[ ${#FORWARDED_ARGS[@]} -gt 0 ]]; then
-      emit_error 64 "invalid_usage" "check does not accept forwarded gh arguments" "$ACCOUNT" "" "$JSON_OUTPUT"
+    if [[ ${#ghh_forwarded_args[@]} -gt 0 ]]; then
+      emit_error 64 "invalid_usage" "check does not accept forwarded gh arguments" "$ghh_account" "" "$ghh_json_output"
     fi
-    require_login_shape "$ACCOUNT" "$JSON_OUTPUT"
-    GH_BIN="$(resolve_gh_binary "$JSON_OUTPUT" "$ACCOUNT")"
-    TOKEN="$(resolve_token "$ACCOUNT" "$JSON_OUTPUT")"
-    verify_identity "$ACCOUNT" "$TOKEN" "$JSON_OUTPUT"
-    if [[ "$JSON_OUTPUT" == "true" ]]; then
+    require_login_shape "$ghh_account" "$ghh_json_output"
+    ghh_gh_bin="$(resolve_gh_binary "$ghh_json_output" "$ghh_account")"
+    ghh_token="$(resolve_token "$ghh_account" "$ghh_json_output")"
+    verify_identity "$ghh_account" "$ghh_token" "$ghh_json_output" live
+    if [[ "$ghh_json_output" == "true" ]]; then
       printf '{"status":"ok","command":"check","account":"%s","host":"%s","side_effect":"read","retry_safe":true,"run_id":"%s"}\n' \
-        "$ACCOUNT" "$HOST" "$RUN_ID"
+        "$ghh_account" "$ghh_host" "$ghh_run_id"
     else
-      echo "ghh: verified $ACCOUNT on $HOST"
+      echo "ghh: verified $ghh_account on $ghh_host"
     fi
     ;;
   exec)
     shift
     parse_account_flags false "$@"
-    if [[ -z "$ACCOUNT" ]]; then
+    if [[ -z "$ghh_account" ]]; then
       emit_error 64 "invalid_usage" "--account is required; run ghh --help" "" "" false
     fi
-    if [[ ${#FORWARDED_ARGS[@]} -eq 0 ]]; then
-      emit_error 64 "invalid_usage" "A gh command is required after --" "$ACCOUNT" "" false
+    if [[ ${#ghh_forwarded_args[@]} -eq 0 ]]; then
+      emit_error 64 "invalid_usage" "A gh command is required after --" "$ghh_account" "" false
     fi
-    require_login_shape "$ACCOUNT" false
-    GH_BIN="$(resolve_gh_binary false "$ACCOUNT")"
-    TOKEN="$(resolve_token "$ACCOUNT" false)"
-    verify_identity "$ACCOUNT" "$TOKEN" false
+    require_login_shape "$ghh_account" false
+    ghh_gh_bin="$(resolve_gh_binary false "$ghh_account")"
+    ghh_token="$(resolve_token "$ghh_account" false)"
+    verify_identity "$ghh_account" "$ghh_token" false remembered
     set +e
-    env -u GITHUB_TOKEN GH_TOKEN="$TOKEN" GH_PROMPT_DISABLED=1 "$GH_BIN" "${FORWARDED_ARGS[@]}"
-    STATUS=$?
+    env -u GITHUB_TOKEN GH_TOKEN="$ghh_token" GH_PROMPT_DISABLED=1 "$ghh_gh_bin" "${ghh_forwarded_args[@]}"
+    ghh_status=$?
     set -e
-    if [[ "$STATUS" -ne 0 ]]; then
+    if [[ "$ghh_status" -ne 0 ]]; then
+      if [[ "$ghh_verified_live" != "true" ]]; then
+        # Inside a run the entry was not needed until now.
+        [[ -n "$ghh_identity_entry" ]] || locate_identity "$ghh_account" "$ghh_token"
+        forget_identity
+      fi
       echo "ghh: forwarded gh command failed; retry depends on the forwarded gh command" >&2
-      echo "ghh: run_id=$RUN_ID" >&2
+      echo "ghh: run_id=$ghh_run_id" >&2
     fi
-    exit "$STATUS"
+    exit "$ghh_status"
     ;;
   run)
     shift
     parse_account_flags false "$@"
-    if [[ -z "$ACCOUNT" ]]; then
+    if [[ -z "$ghh_account" ]]; then
       emit_error 64 "invalid_usage" "--account is required; run ghh --help" "" "" false
     fi
-    if [[ ${#FORWARDED_ARGS[@]} -eq 0 ]]; then
-      emit_error 64 "invalid_usage" "A command is required after --" "$ACCOUNT" "" false
+    if [[ ${#ghh_forwarded_args[@]} -eq 0 ]]; then
+      emit_error 64 "invalid_usage" "A command is required after --" "$ghh_account" "" false
     fi
-    require_login_shape "$ACCOUNT" false
-    GH_BIN="$(resolve_gh_binary false "$ACCOUNT")"
-    TOKEN="$(resolve_token "$ACCOUNT" false)"
-    verify_identity "$ACCOUNT" "$TOKEN" false
-    unset TOKEN
+    require_login_shape "$ghh_account" false
+    ghh_gh_bin="$(resolve_gh_binary false "$ghh_account")"
+    ghh_token="$(resolve_token "$ghh_account" false)"
+    verify_identity "$ghh_account" "$ghh_token" false remembered
+    # Inside another run the entry was not located, and a failure needs it.
+    [[ -n "$ghh_identity_entry" ]] || locate_identity "$ghh_account" "$ghh_token"
+    unset ghh_token
 
-    SHIM_DIR="$(mktemp -d "${TMPDIR:-/tmp}/ghh-shim.XXXXXX")"
+    ghh_shim_dir="$(mktemp -d "${TMPDIR:-/tmp}/ghh-shim.XXXXXX")"
     cleanup_shim() {
-      rm -rf "$SHIM_DIR"
+      rm -rf "$ghh_shim_dir"
     }
     trap cleanup_shim EXIT INT TERM
-    write_shim "$SHIM_DIR" "$ACCOUNT"
+    write_shim "$ghh_shim_dir" "$ghh_account"
 
     set +e
     env -u GH_TOKEN -u GITHUB_TOKEN \
-      PATH="$SHIM_DIR:${PATH:-}" \
-      GHH_GH_BIN="$GH_BIN" \
-      GHH_VERIFIED_ACCOUNT="$ACCOUNT" \
-      GHH_VERIFIED_RUN="$RUN_ID" \
+      PATH="$ghh_shim_dir:${PATH:-}" \
+      GHH_GH_BIN="$ghh_gh_bin" \
+      GHH_VERIFIED_ACCOUNT="$ghh_account" \
+      GHH_VERIFIED_RUN="$ghh_run_id" \
       GH_PROMPT_DISABLED=1 \
-      "${FORWARDED_ARGS[@]}"
-    STATUS=$?
+      "${ghh_forwarded_args[@]}"
+    ghh_status=$?
     set -e
-    if [[ "$STATUS" -ne 0 ]]; then
+    if [[ "$ghh_status" -ne 0 ]]; then
+      [[ "$ghh_verified_live" == "true" ]] || forget_identity
       echo "ghh: child command failed; retry depends on the child command" >&2
-      echo "ghh: run_id=$RUN_ID" >&2
+      echo "ghh: run_id=$ghh_run_id" >&2
     fi
-    exit "$STATUS"
+    exit "$ghh_status"
     ;;
   *)
     emit_error 64 "invalid_usage" "Unknown command: $1; run ghh --help" "" "" false
