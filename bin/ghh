@@ -3,7 +3,7 @@
 
 set -euo pipefail
 
-VERSION="0.3.0"
+VERSION="0.2.0"
 HOST="github.com"
 NOW="$(date +%s)"
 RUN_ID="ghh-$NOW-$$-${RANDOM:-0}"
