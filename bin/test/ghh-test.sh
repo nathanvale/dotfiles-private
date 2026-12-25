@@ -15,6 +15,10 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# Every ghh call in this file remembers accounts here, never in the real cache.
+export XDG_CACHE_HOME="$TEST_DIR/shared-cache"
+unset GHH_VERIFY GHH_VERIFIED_RUN GHH_VERIFIED_ACCOUNT GHH_GH_BIN GHH_DEPTH
+
 pass() {
   echo "ok - $1"
   PASSED=$((PASSED + 1))
@@ -94,6 +98,10 @@ if [[ "${1:-}" == "auth" && "${2:-}" == "token" ]]; then
     fi
     shift
   done
+  if [[ -n "${GHH_TEST_TOKEN:-}" ]]; then
+    printf '%s\n' "$GHH_TEST_TOKEN"
+    exit 0
+  fi
   case "$account" in
     nathanvale|myagentdojo) printf 'token-%s\n' "$account" ;;
     *) echo "no token for $account" >&2; exit 1 ;;
@@ -104,6 +112,10 @@ fi
 if [[ "${1:-}" == "api" && "${2:-}" == "user" ]]; then
   if [[ -n "${GHH_TEST_APILOG:-}" ]]; then
     echo "api-user" >> "$GHH_TEST_APILOG"
+  fi
+  if [[ -n "${GHH_TEST_LOGIN:-}" ]]; then
+    printf '%s\n' "$GHH_TEST_LOGIN"
+    exit 0
   fi
   case "${GHH_TEST_IDENTITY_OVERRIDE:-${GH_TOKEN:-}}" in
     token-nathanvale) echo "nathanvale" ;;
@@ -226,7 +238,9 @@ gh issue list
 CHILD
 chmod +x "$TEST_DIR/child.sh"
 
+# Its own empty cache, so the count below is the run's own live check.
 run_result="$(PATH="$RESTRICTED_PATH" GH_TOKEN=ambient GITHUB_TOKEN=ambient \
+  XDG_CACHE_HOME="$TEST_DIR/run-cache" \
   GHH_TEST_LOG="$run_log" GHH_TEST_APILOG="$TEST_DIR/apiuser.log" \
   GHH_TEST_SHIMDIR="$TEST_DIR/shimdir" GHH_TEST_SHIMCOPY="$TEST_DIR/shimcopy" \
   run_cmd "$CLI" run --account myagentdojo -- "$TEST_DIR/child.sh")"
@@ -327,6 +341,450 @@ standing_result="$(PATH="$STANDING_BIN:$FAKE_BIN:/usr/bin:/bin" GHH_TEST_LOG="$s
   run_cmd "$CLI" exec --account nathanvale -- pr view 305)"
 assert_equals "0" "$(sed -n '1p' <<< "$standing_result")" "a standing ghh shim on PATH does not capture ghh outside a run"
 assert_equals "token-nathanvale|1|pr view 305" "$(< "$standing_log")" "resolution walks past the shim to the real gh with the requested account"
+
+# --- remembered verification -------------------------------------------------
+#
+# exec and run skip `gh api user` when this token was verified as this account
+# on this host in the last 24 hours. The fake gh logs one line per live check,
+# so the number of lines says whether a call trusted what was remembered.
+
+assert_contains "$help_output" "GHH_VERIFY" "help documents the live check override"
+assert_contains "$help_output" "24 hours" "help documents how long a verification is remembered"
+
+SECRET="token-nathanvale"
+DAY=86400
+CLOCK=1800000000
+CLOCK_BIN="$TEST_DIR/clock"
+mkdir -p "$CLOCK_BIN"
+cat > "$CLOCK_BIN/date" <<'EOF'
+#!/usr/bin/env bash
+printf '%s\n' "${GHH_TEST_NOW:?}"
+EOF
+chmod +x "$CLOCK_BIN/date"
+
+# Start a case with its own empty cache and logs, at the same fixed time.
+begin_case() {
+  CASE="$TEST_DIR/case-$1"
+  CACHE="$CASE/cache"
+  STORE="$CACHE/ghh"
+  NOW="$CLOCK"
+  CASE_PATH="$CLOCK_BIN:$FAKE_BIN:$PATH"
+  mkdir -p "$CASE"
+  : > "$CASE/api"
+}
+
+# in_case [NAME=value...] <command...>: sets STATUS and OUTPUT (both streams).
+in_case() {
+  set +e
+  OUTPUT="$(env XDG_CACHE_HOME="$CACHE" PATH="$CASE_PATH" GHH_TEST_NOW="$NOW" \
+    GHH_TEST_LOG="$CASE/forward" GHH_TEST_APILOG="$CASE/api" "$@" 2>&1)"
+  STATUS=$?
+  set -e
+}
+
+exec_pr() {
+  in_case "$@" "$CLI" exec --account nathanvale -- pr view 1
+}
+
+# Status, complete output and total live checks, compared as one result.
+assert_result() {
+  local live
+  live="$(wc -l < "$CASE/api" | tr -d ' ')"
+  assert_equals "$1" "$STATUS;$OUTPUT;live=$live" "$2"
+}
+
+# The one remembered entry; fails when there is not exactly one file.
+only_entry() {
+  local files
+  mkdir -p "$STORE"
+  files="$(find "$STORE" -type f)"
+  if [[ -z "$files" || "$files" == *$'\n'* ]]; then
+    fail "the case holds exactly one entry" "found: ${files:-none}"
+    ENTRY="$CASE/no-entry"
+    : > "$ENTRY"
+    return 0
+  fi
+  ENTRY="$files"
+}
+
+count_files() {
+  if [[ -d "$1" ]]; then
+    find "$1" -type f | wc -l | tr -d ' '
+  else
+    echo 0
+  fi
+}
+
+mode_of() {
+  [[ -e "$1" ]] || { echo "missing"; return 0; }
+  # shellcheck disable=SC2012 # the path is this test's own
+  ls -ld "$1" | cut -c1-10
+}
+
+OK="0;forwarded:pr view 1"
+
+begin_case repeat
+exec_pr
+assert_result "$OK;live=1" "a first exec verifies live"
+exec_pr
+assert_result "$OK;live=1" "a second exec trusts the remembered verification"
+assert_equals "$SECRET|1|pr view 1
+$SECRET|1|pr view 1" "$(< "$CASE/forward")" "a remembered exec forwards the same token and arguments"
+in_case "$CLI" run --account nathanvale -- /usr/bin/env bash -c 'echo child'
+assert_result "0;child;live=1" "run trusts what exec remembered"
+in_case "$CLI" exec --account myagentdojo -- pr view 1
+assert_result "$OK;live=2" "another account is verified live"
+assert_equals "drwx------" "$(mode_of "$STORE")" "the store folder is private"
+assert_equals "2" "$(count_files "$STORE")" "the store holds one entry per account and no temporary file"
+
+begin_case run-first
+in_case "$CLI" run --account nathanvale -- /usr/bin/env bash -c 'gh pr view 1'
+assert_result "$OK;live=1" "a first run verifies live once"
+exec_pr
+assert_result "$OK;live=1" "exec trusts what run remembered"
+
+begin_case entry
+in_case bash -c 'umask 000; exec "$@"' _ "$CLI" exec --account nathanvale -- pr view 1
+only_entry
+assert_equals "drwx------" "$(mode_of "$STORE")" "an open umask still gives a private folder"
+assert_equals "-rw-------" "$(mode_of "$ENTRY")" "an open umask still gives a private entry"
+assert_equals "$CLOCK" "$(< "$ENTRY")" "the entry holds the time of the check and nothing else"
+if [[ "${ENTRY##*/}" =~ ^[0-9a-f]{64}$ ]]; then
+  pass "the entry is named by a SHA-256"
+else
+  fail "the entry is named by a SHA-256" "got: ${ENTRY##*/}"
+fi
+
+begin_case default-home
+in_case HOME="$CASE/home" env -u XDG_CACHE_HOME "$CLI" exec --account nathanvale -- pr view 1
+assert_equals "1" "$(count_files "$CASE/home/.cache/ghh")" "without XDG_CACHE_HOME the store is under HOME/.cache"
+CACHE="relative-cache"
+in_case HOME="$CASE/home" "$CLI" exec --account nathanvale -- pr view 1
+assert_result "$OK;live=1" "a relative XDG_CACHE_HOME falls back to HOME/.cache"
+
+begin_case changed-token
+exec_pr
+exec_pr GHH_TEST_TOKEN=rotated GHH_TEST_LOGIN=nathanvale
+assert_result "$OK;live=2" "a changed token is verified live"
+
+# Joined without a delimiter, both calls would hash the same text.
+begin_case delimiter
+in_case GHH_TEST_TOKEN=valetoken GHH_TEST_LOGIN=nathan "$CLI" exec --account nathan -- pr view 1
+in_case GHH_TEST_TOKEN=token GHH_TEST_LOGIN=nathanvale "$CLI" exec --account nathanvale -- pr view 1
+assert_result "$OK;live=2" "an account and token that join to the same text stay apart"
+
+# Age, on both sides of each boundary.
+while read -r age live name; do
+  begin_case "age-$age"
+  exec_pr
+  NOW=$((CLOCK + age))
+  exec_pr
+  assert_result "$OK;live=$live" "$name"
+done <<EOF
+0 1 an entry from this second is trusted
+$DAY 1 an entry exactly 24 hours old is trusted
+$((DAY + 1)) 2 an entry one second past 24 hours is verified live
+-1 2 an entry from the future is verified live
+EOF
+
+begin_case renewed
+exec_pr
+NOW=$((CLOCK + DAY + 1))
+exec_pr
+NOW=$((CLOCK + DAY + DAY))
+exec_pr
+assert_result "$OK;live=2" "a live check after expiry is remembered again"
+
+begin_case bad-clock
+exec_pr
+NOW="not-a-time"
+exec_pr
+assert_result "$OK;live=2" "an unreadable clock verifies live"
+
+# Malformed entries. Each value carries the current time where it can, so only
+# its shape can refuse it.
+malformed_number=0
+for content in '' ' ' "$CLOCK " " $CLOCK" "+$CLOCK" "-$CLOCK" "0$CLOCK" "$CLOCK.0" \
+  "${CLOCK}x" "x$CLOCK" "$CLOCK"$'\n'"$CLOCK" "$CLOCK"$'\n'x "$CLOCK"$'\n' \
+  "99999999999999999999$CLOCK" "NOW" "a[\$(echo injected >&2)]"; do
+  malformed_number=$((malformed_number + 1))
+  begin_case "malformed-$malformed_number"
+  exec_pr
+  only_entry
+  printf '%s\n' "$content" > "$ENTRY"
+  exec_pr
+  assert_result "$OK;live=2" "malformed entry $malformed_number is verified live"
+done
+assert_equals "16" "$malformed_number" "every malformed entry ran"
+
+begin_case unreadable
+exec_pr
+only_entry
+chmod 000 "$ENTRY"
+if [[ -r "$ENTRY" ]]; then
+  echo "skip - an unreadable entry is verified live: this user reads every file"
+else
+  exec_pr
+  assert_result "$OK;live=2" "an unreadable entry is verified live"
+fi
+
+begin_case linked-entry
+exec_pr
+only_entry
+mv "$ENTRY" "$CASE/elsewhere"
+ln -s "$CASE/elsewhere" "$ENTRY"
+exec_pr
+assert_result "$OK;live=2" "an entry that is a symbolic link is verified live"
+
+begin_case linked-folder
+exec_pr
+only_entry
+mv "$STORE" "$CASE/elsewhere"
+ln -s "$CASE/elsewhere" "$STORE"
+exec_pr
+assert_result "$OK;live=2" "a store folder that is a symbolic link is verified live"
+begin_case linked-empty-folder
+mkdir -p "$CACHE" "$CASE/elsewhere"
+ln -s "$CASE/elsewhere" "$STORE"
+exec_pr
+assert_equals "0" "$(count_files "$CASE/elsewhere")" "nothing is written through a linked store folder"
+
+begin_case folder-as-entry
+exec_pr
+only_entry
+rm "$ENTRY"
+mkdir "$ENTRY"
+exec_pr
+assert_result "$OK;live=2" "a folder in place of the entry is verified live"
+assert_equals "0" "$(count_files "$STORE")" "a folder in place of the entry collects no files"
+
+# Every mode that lets the group or others write, on the entry and the folder,
+# next to the read-only modes that stay trusted.
+for group in 0 2 4 6; do
+  for other in 0 2 4 6; do
+    expected=2
+    [[ "$group$other" == *[26]* ]] || expected=1
+    begin_case "entry-mode-6$group$other"
+    exec_pr
+    only_entry
+    chmod "6$group$other" "$ENTRY"
+    exec_pr
+    assert_result "$OK;live=$expected" "entry mode 6$group$other gives $expected live checks"
+    begin_case "folder-mode-7$group$other"
+    exec_pr
+    only_entry
+    chmod "7$group$other" "$STORE"
+    exec_pr
+    assert_result "$OK;live=$expected" "folder mode 7$group$other gives $expected live checks"
+  done
+done
+
+# Another owner needs root, which a hosted runner grants and a laptop does not.
+if [[ "${CI:-}" == "true" && "$(id -u)" != 0 ]] && sudo -n true 2>/dev/null; then
+  begin_case foreign-entry
+  exec_pr
+  only_entry
+  chmod 644 "$ENTRY"
+  sudo -n chown 0 "$ENTRY"
+  exec_pr
+  assert_result "$OK;live=2" "an entry owned by another user is verified live"
+  begin_case foreign-folder
+  exec_pr
+  chmod 755 "$STORE"
+  sudo -n chown 0 "$STORE"
+  exec_pr
+  assert_result "$OK;live=2" "a store folder owned by another user is verified live"
+  sudo -n chown "$(id -u)" "$STORE"
+else
+  echo "skip - an entry or folder owned by another user: needs a hosted runner with sudo"
+fi
+
+# A PATH holding only the named tools, so one can be missing or broken.
+# Each records its arguments and environment before running the system's own
+# tool: a wrapper earlier on the caller's PATH may need tools this PATH hides.
+make_tools() {
+  local tool real
+  TOOLS="$CASE/tools"
+  mkdir -p "$TOOLS"
+  for tool in env bash dirname basename head grep cat wc tr find mkdir mktemp mv chmod rm "$@"; do
+    real="$(PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH" command -v "$tool")"
+    {
+      echo '#!/bin/bash'
+      echo "{ printf 'ran $tool'; printf ' %s' \"\$@\"; echo; export -p; } >> '$CASE/spy'"
+      case "$tool" in
+        sha256sum|shasum) echo "'$(command -v tee)' '$CASE/hashed' | '$real' \"\$@\"" ;;
+        *) echo "exec '$real' \"\$@\"" ;;
+      esac
+    } > "$TOOLS/$tool"
+    chmod +x "$TOOLS/$tool"
+  done
+  # bash and env start gh with the token on purpose, so they are not recorded.
+  printf '#!/bin/bash\nexec %q "$@"\n' "$(command -v env)" > "$TOOLS/env"
+  printf '#!/bin/bash\nexec %q "$@"\n' "$BASH" > "$TOOLS/bash"
+  CASE_PATH="$CLOCK_BIN:$FAKE_BIN:$TOOLS"
+}
+
+hash_programs=0
+for hash_program in sha256sum shasum; do
+  if ! command -v "$hash_program" > /dev/null; then
+    echo "skip - $hash_program is not installed here"
+    continue
+  fi
+  hash_programs=$((hash_programs + 1))
+  begin_case "hash-$hash_program"
+  make_tools "$hash_program"
+  # The caller exports names ghh uses inside; the token must not ride on them.
+  exec_pr TOKEN=ambient token=ambient
+  exec_pr TOKEN=ambient token=ambient
+  assert_result "$OK;live=1" "$hash_program alone is enough to remember"
+  assert_contains "$(cat "$CASE/hashed" 2>/dev/null | tr '\0' '\n')" "$SECRET" "$hash_program reads the token from stdin"
+  assert_contains "$(< "$CASE/spy")" "ran $hash_program" "the recording covers $hash_program"
+  assert_contains "$(< "$CASE/spy")" "ran mv" "the recording covers the store"
+  assert_not_contains "$(< "$CASE/spy")" "$SECRET" "no helper gets the token in arguments or environment with $hash_program"
+  if grep -rFq -- "$SECRET" "$CASE/cache" 2>/dev/null; then
+    fail "the store holds no token with $hash_program" "token found under the cache"
+  else
+    pass "the store holds no token with $hash_program"
+  fi
+done
+if (( hash_programs == 0 )); then
+  fail "a hash program ran" "neither sha256sum nor shasum is installed"
+fi
+
+begin_case no-hash
+make_tools
+exec_pr
+exec_pr
+assert_result "$OK;live=2" "without a hash program every call verifies live"
+assert_equals "0" "$(count_files "$STORE")" "without a hash program nothing is stored"
+
+for broken in 'echo garbage' 'exit 1' 'echo ../../escape'; do
+  begin_case "broken-hash-${broken//[^a-z]/-}"
+  make_tools
+  printf '#!/bin/bash\n%s\n' "$broken" > "$TOOLS/sha256sum"
+  chmod +x "$TOOLS/sha256sum"
+  exec_pr
+  exec_pr
+  assert_result "$OK;live=2" "a hash program that runs '$broken' verifies live"
+  assert_equals "0" "$(count_files "$CACHE")" "a hash program that runs '$broken' stores nothing"
+done
+
+begin_case no-find
+make_tools shasum
+exec_pr
+printf '#!/bin/bash\nexit 1\n' > "$TOOLS/find"
+exec_pr
+assert_result "$OK;live=2" "a permission check that cannot run verifies live"
+
+begin_case no-home
+exec_pr
+in_case env -u HOME "$CLI" exec --account nathanvale -- pr view 1
+assert_result "$OK;live=2" "an unset HOME verifies live"
+begin_case no-home-store
+in_case env -u HOME "$CLI" exec --account nathanvale -- pr view 1
+assert_result "$OK;live=1" "an unset HOME still runs the command quietly"
+assert_equals "0" "$(count_files "$CACHE")" "an unset HOME stores nothing"
+
+# Store failures: the command still succeeds and prints only its own output.
+begin_case store-blocked
+: > "$CACHE"
+exec_pr
+assert_result "$OK;live=1" "a cache path that is a file changes nothing"
+for failing in mkdir mktemp mv; do
+  begin_case "store-$failing"
+  make_tools shasum
+  printf '#!/bin/bash\necho broken\necho broken >&2\nexit 1\n' > "$TOOLS/$failing"
+  exec_pr
+  assert_result "$OK;live=1" "a failing $failing stays silent"
+  assert_equals "0" "$(count_files "$CACHE")" "a failing $failing leaves no file behind"
+done
+
+# Only a live match is stored, and a failed live check drops what was there.
+begin_case mismatch
+exec_pr GHH_TEST_IDENTITY_OVERRIDE=token-myagentdojo
+assert_equals "70" "$STATUS" "exec still exits 70 on a mismatch"
+assert_equals "0" "$(count_files "$STORE")" "a mismatch is not stored"
+begin_case unverifiable
+exec_pr GHH_TEST_IDENTITY_OVERRIDE=nobody
+assert_equals "69" "$STATUS" "exec still exits 69 when the identity is unverifiable"
+assert_equals "0" "$(count_files "$STORE")" "an unverifiable identity is not stored"
+for override in token-myagentdojo nobody; do
+  begin_case "check-drops-$override"
+  exec_pr
+  in_case GHH_TEST_IDENTITY_OVERRIDE="$override" "$CLI" check --account nathanvale
+  exec_pr
+  assert_result "$OK;live=3" "a failed check ($override) is not hidden by an older match"
+done
+
+begin_case check
+in_case "$CLI" check --account nathanvale
+in_case "$CLI" check --account nathanvale
+assert_result "0;ghh: verified nathanvale on github.com;live=2" "check always verifies live"
+exec_pr
+assert_result "$OK;live=2" "exec trusts what check remembered"
+NOW=$((CLOCK + DAY))
+in_case "$CLI" check --account nathanvale
+NOW=$((CLOCK + DAY + DAY))
+exec_pr
+assert_result "$OK;live=3" "check refreshes the entry"
+begin_case check-in-run
+in_case "$CLI" run --account nathanvale -- "$CLI" check --account nathanvale
+assert_result "0;ghh: verified nathanvale on github.com;live=2" "check inside a run verifies live"
+
+begin_case verify-always
+exec_pr
+exec_pr GHH_VERIFY=always
+assert_result "$OK;live=2" "GHH_VERIFY=always forces a live check"
+in_case GHH_VERIFY=always "$CLI" run --account nathanvale -- /usr/bin/true
+assert_result "0;;live=3" "GHH_VERIFY=always forces a live check in run"
+
+begin_case verify-always-nested
+in_case GHH_VERIFY=always "$CLI" run --account nathanvale -- /usr/bin/env bash -c 'gh pr view 1'
+assert_result "$OK;live=2" "GHH_VERIFY=always forces a live check for each call inside a run"
+
+FAILED_OUTPUT="ghh: forwarded gh command failed; retry depends on the forwarded gh command"
+begin_case forward-fails
+exec_pr
+exec_pr GHH_TEST_FORWARD_STATUS=17
+assert_equals "17;forwarded:pr view 1
+$FAILED_OUTPUT" "$STATUS;$(grep -v 'run_id=' <<< "$OUTPUT")" "a remembered exec keeps the failing status and output"
+assert_equals "0" "$(count_files "$STORE")" "a failed remembered exec drops the entry"
+exec_pr
+assert_result "$OK;live=2" "the call after a failed remembered exec verifies live"
+
+begin_case forward-fails-live
+exec_pr GHH_TEST_FORWARD_STATUS=17
+exec_pr
+assert_result "$OK;live=1" "a command that fails after a live check keeps the entry"
+
+begin_case run-fails
+exec_pr
+in_case "$CLI" run --account nathanvale -- /usr/bin/env bash -c 'exit 23'
+assert_equals "23" "$STATUS" "a remembered run keeps the failing status"
+exec_pr
+assert_result "$OK;live=2" "the call after a failed remembered run verifies live"
+
+begin_case nested-fails
+exec_pr
+in_case GHH_TEST_FORWARD_STATUS=17 "$CLI" run --account nathanvale -- /usr/bin/env bash -c 'gh pr view 1 >/dev/null 2>&1 || true'
+assert_equals "0" "$STATUS" "a run whose script handles a gh failure succeeds"
+exec_pr
+assert_result "$OK;live=2" "a gh failure handled inside a remembered run drops the entry"
+
+begin_case parallel
+parallel_pids=()
+for _ in 1 2 3 4 5 6 7 8; do
+  XDG_CACHE_HOME="$CACHE" PATH="$CASE_PATH" GHH_TEST_NOW="$NOW" \
+    GHH_TEST_LOG="$CASE/forward" "$CLI" exec --account nathanvale -- pr view 1 > /dev/null 2>&1 &
+  parallel_pids+=("$!")
+done
+parallel_failures=0
+for pid in "${parallel_pids[@]}"; do
+  wait "$pid" || parallel_failures=$((parallel_failures + 1))
+done
+assert_equals "0" "$parallel_failures" "parallel first calls all succeed"
+only_entry
+assert_equals "$CLOCK" "$(< "$ENTRY")" "parallel first calls leave one whole entry"
 
 echo
 echo "$PASSED passed, $FAILED failed"
